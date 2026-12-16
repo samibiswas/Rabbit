@@ -68,7 +68,7 @@ export function Header() {
             href="/"
             className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2"
           >
-            <span className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5">
+            <span className="flex items-center">
               <Image
                 src={RABBIT_LOGO_FULL}
                 alt="Rabbit Service"
@@ -179,7 +179,7 @@ export function Header() {
                 alt="Rabbit Service"
                 width={32}
                 height={32}
-                className="h-8 w-8 rounded-lg object-cover"
+                className="h-8 w-8 object-contain"
               />
               <span className="font-display text-base font-bold text-[var(--text-primary)]">
                 Rabbit Service

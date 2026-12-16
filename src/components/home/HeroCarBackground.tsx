@@ -1,7 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
-import { RABBIT_LOGO_FULL, RABBIT_LOGO_ICON } from "@/lib/brand-logo";
+import { RABBIT_LOGO_FULL, RABBIT_LOGO_ICON, RABBIT_LOGO_ICON_WHITE } from "@/lib/brand-logo";
 import "./hero-car-background.css";
 
 /**
@@ -49,9 +49,6 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
           </radialGradient>
-          <clipPath id="hcb-logo-clip">
-            <rect x="60" y="260" width="176" height="58" rx="12" />
-          </clipPath>
         </defs>
 
         {/* ground */}
@@ -120,9 +117,8 @@ export default function HeroCarBackground({ className = "" }: Props) {
           {/* sliding-door panel line + chrome trim = premium finish */}
           <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
           <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
-          {/* real business logo, large and clearly readable on the van */}
-          <rect x="58" y="258" width="180" height="62" rx="14" fill="#ffffff" />
-          <image href={RABBIT_LOGO_FULL} x="66" y="264" width="164" height="50" clipPath="url(#hcb-logo-clip)" preserveAspectRatio="xMidYMid meet" />
+          {/* Sami's transparent PNG logo placed directly on the van body, no white box */}
+          <image href={RABBIT_LOGO_FULL} x="60" y="262" width="176" height="54" preserveAspectRatio="xMidYMid meet" />
           {/* headlight, grille, bumper */}
           <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
           <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
@@ -165,9 +161,8 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <path d="M-17 -96 q18-10 37 0 l4 44 q-22 8-45 0 Z" fill={PURPLE} />
             <path d="M-9 -98 l10 11 l10-11 l6 5 l-16 16 l-16-16 Z" fill="#5b3fd1" />
             <path d="M1 -83 v28" stroke="#ffffff" strokeWidth="3" opacity="0.7" />
-            {/* chest logo: real icon on white badge, clearly readable */}
-            <rect x="-15" y="-84" width="16" height="16" rx="4.5" fill="#ffffff" />
-            <image href={RABBIT_LOGO_ICON} x="-13.5" y="-82.5" width="13" height="13" preserveAspectRatio="xMidYMid meet" />
+            {/* chest logo: transparent white icon directly on the purple polo */}
+            <image href={RABBIT_LOGO_ICON_WHITE} x="-14.5" y="-83.5" width="15" height="15" preserveAspectRatio="xMidYMid meet" />
             {/* ID badge */}
             <rect x="9" y="-80" width="12" height="16" rx="2.5" fill="#ffffff" />
             <circle cx="15" cy="-74.5" r="3.2" fill="#f47c3c" />
@@ -190,8 +185,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
               <rect x="-24" y="11" width="54" height="3" fill="#123c49" opacity="0.55" />
               <rect x="-17" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
               <rect x="15" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
-              <rect x="-7" y="19" width="20" height="15" rx="4" fill="#ffffff" />
-              <image href={RABBIT_LOGO_ICON} x="-4" y="20.5" width="14" height="12" preserveAspectRatio="xMidYMid meet" />
+              <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="19.5" width="16" height="14" preserveAspectRatio="xMidYMid meet" />
             </g>
             {/* head: clean friendly face */}
             <circle cx="-15" cy="-112" r="5" fill="#e8a87c" />
@@ -201,8 +195,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
             {/* cap with real logo badge */}
             <path d="M-16 -120 a18 15 0 0 1 36 0 Z" fill="#f47c3c" />
             <path d="M12 -122 h24 q7 0 6 7 h-30 Z" fill="#e8641f" />
-            <circle cx="2" cy="-127" r="7" fill="#ffffff" />
-            <image href={RABBIT_LOGO_ICON} x="-3.5" y="-132.5" width="11" height="11" preserveAspectRatio="xMidYMid meet" />
+            <image href={RABBIT_LOGO_ICON} x="-4" y="-133" width="12" height="12" preserveAspectRatio="xMidYMid meet" />
             {/* brows, eyes, nose, smile */}
             <path d="M-9 -114 q4-2.5 8 0 M6 -114 q4-2.5 8 0" stroke="#2c2118" strokeWidth="2.4" strokeLinecap="round" fill="none" />
             <circle cx="-5" cy="-109" r="2.4" fill="#2c2118" />

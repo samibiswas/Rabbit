@@ -203,7 +203,7 @@ export function TechnicianPortalClient({
                 alt="Rabbit Service"
                 width={36}
                 height={36}
-                className="h-9 w-9 rounded-xl object-cover shadow-xs"
+                className="h-9 w-9 object-contain"
               />
               <div className="leading-tight">
                 <span className="font-display block text-base font-bold text-[var(--text-primary)]">

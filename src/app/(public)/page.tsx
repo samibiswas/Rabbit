@@ -126,11 +126,11 @@ export default function HomePage() {
     <div>
       {/* 1. Hero Banner with Integrated Animated Background Scene */}
       <section id="home-hero" className="hcb-hero pt-3 pb-10 sm:py-24">
-        <HeroCarBackground logoSrc="/images/logo-icon.jpeg" />
+        <HeroCarBackground />
 
         <div className="hcb-content mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
           <div className="max-w-2xl">
-            <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-[#15181e] sm:text-5xl sm:leading-[1.15]">
+            <h1 className="font-display text-[2.1rem] leading-[1.18] font-extrabold text-[#15181e] sm:text-6xl sm:leading-[1.12]">
               {t.home.heroTitle}
             </h1>
 

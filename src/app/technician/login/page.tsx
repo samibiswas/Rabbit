@@ -67,7 +67,7 @@ export default function TechnicianLoginPage() {
             alt="Rabbit Service"
             width={40}
             height={40}
-            className="h-10 w-10 rounded-xl object-cover shadow-xs"
+            className="h-10 w-10 object-contain"
           />
           <div className="leading-tight">
             <span className="font-display block text-lg font-bold text-[var(--text-primary)]">

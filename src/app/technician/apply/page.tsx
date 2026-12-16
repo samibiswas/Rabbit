@@ -111,7 +111,7 @@ export default function TechnicianApplyPage() {
               alt="Rabbit Service"
               width={42}
               height={42}
-              className="h-10 w-10 rounded-xl object-cover"
+              className="h-10 w-10 object-contain"
             />
             <div>
               <span className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">

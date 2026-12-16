@@ -62,15 +62,58 @@ html {
   }
 }
 
+/* ===== Premium typography system =====
+   Display/headings: Anek Bangla (Bengali) + Manrope (Latin)
+   Body/UI: Hind Siliguri (Bengali) + Manrope (Latin/numbers)
+   No negative letter-spacing on Bengali — it can disconnect the matra/conjuncts. */
 body {
   background-color: var(--bg-page);
   color: var(--text-primary);
-  font-family: var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif;
+  font-family: var(--font-hind-siliguri), var(--font-manrope), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.75;
+  font-weight: 400;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
 
 .font-display {
-  font-family: var(--font-baloo-da), var(--font-bricolage), var(--font-hind-siliguri), var(--font-poppins), system-ui, sans-serif; letter-spacing: .01em;
+  font-family: var(--font-anek-bangla), var(--font-manrope), var(--font-hind-siliguri), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-anek-bangla), var(--font-manrope), var(--font-hind-siliguri), system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: 0;
+  text-wrap: balance;
+}
+h1 { line-height: 1.16; font-weight: 800; }
+h2 { line-height: 1.2; }
+h3, h4 { line-height: 1.3; }
+
+p { line-height: 1.8; }
+
+/* Buttons, nav, labels: confident semibold, gentle spacing (Latin-safe) */
+button, nav a, .rabbit-btn, .rabbit-btn-outline {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* Prices/numbers align neatly */
+td, th, input, .tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Small uppercase eyebrows/labels (Latin) */
+.eyebrow {
+  font-family: var(--font-manrope), var(--font-hind-siliguri), sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .no-scrollbar::-webkit-scrollbar {

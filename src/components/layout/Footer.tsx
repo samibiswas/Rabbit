@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { RABBIT_LOGO_FULL } from "@/lib/brand-logo";
+import { RABBIT_LOGO_FULL_WHITE } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -70,9 +70,9 @@ export function Footer() {
             {/* Brand + Social Icons */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
-                <span className="flex items-center rounded-2xl bg-white px-3 py-2 shadow-sm">
+                <span className="flex items-center">
                   <Image
-                    src={RABBIT_LOGO_FULL}
+                    src={RABBIT_LOGO_FULL_WHITE}
                     alt="Rabbit Service"
                     width={720}
                     height={218}

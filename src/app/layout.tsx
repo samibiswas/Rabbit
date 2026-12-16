@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Bricolage_Grotesque, Hind_Siliguri, Poppins } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri, Manrope } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
 import "./globals.css";
@@ -11,24 +11,19 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-const balooDa = Baloo_Da_2({
-  subsets: ["bengali"],
+// Premium display: Anek Bangla — modern, confident Bengali headings (proper conjuncts)
+const anekBangla = Anek_Bangla({
+  subsets: ["bengali", "latin"],
   weight: ["500", "600", "700", "800"],
-  variable: "--font-baloo-da",
+  variable: "--font-anek-bangla",
   display: "swap",
 });
 
-const poppins = Poppins({
+// Clean Latin companion for English words, prices and numbers
+const manrope = Manrope({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-poppins",
-  display: "swap",
-});
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["600", "700"],
-  variable: "--font-bricolage",
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-manrope",
   display: "swap",
 });
 
@@ -64,7 +59,7 @@ export default function RootLayout({
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${hindSiliguri.variable} ${balooDa.variable} ${poppins.variable} ${bricolage.variable}`}
+      className={`${hindSiliguri.variable} ${anekBangla.variable} ${manrope.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[#7a5ae0] selection:text-white">
         <ThemeProvider>
