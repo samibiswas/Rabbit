@@ -11,8 +11,8 @@
   --text-primary: #14182b;
   --text-muted: #5a6470;
   --border-color: #e8e4f0;
-  --brand-primary: #7a5ce0;
-  --brand-primary-hover: #6848c8;
+  --brand-primary: #8668e6;
+  --brand-primary-hover: #7557d9;
 }
 
 .dark {
@@ -97,7 +97,7 @@ body {
   padding: 0.72rem 1.45rem;
   font-weight: 600;
   color: #ffffff;
-  background: linear-gradient(180deg, #8a6fe8 0%, #7a5ce0 58%, #6848c8 100%);
+  background: linear-gradient(180deg, #8a6fe8 0%, #8668e6 58%, #7557d9 100%);
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
     0 0 0 4px rgba(109, 79, 194, 0.14),
@@ -173,7 +173,7 @@ body {
 .faq-prm {
   --faq-primary: #14182b;
   --faq-accent: #8a6fe8;
-  --faq-accent-2: #7a5ce0;
+  --faq-accent-2: #8668e6;
   --faq-card: #ffffff;
   --faq-soft: #f3f0fa;
   --faq-text: #474d66;
@@ -284,7 +284,7 @@ body {
 }
 
 .faq-prm-item.is-open .faq-prm-num {
-  background: linear-gradient(135deg, #8a6fe8, #7a5ce0);
+  background: linear-gradient(135deg, #8a6fe8, #8668e6);
   color: #ffffff;
   transform: rotate(-6deg) scale(1.05);
   box-shadow: 0 8px 16px -6px rgba(109, 79, 194, 0.55);
@@ -333,7 +333,7 @@ body {
 }
 
 .faq-prm-item.is-open .faq-prm-icon {
-  background: linear-gradient(135deg, #8a6fe8, #7a5ce0);
+  background: linear-gradient(135deg, #8a6fe8, #8668e6);
   border-color: transparent;
   transform: rotate(180deg);
   box-shadow: 0 8px 16px -6px rgba(109, 79, 194, 0.55);

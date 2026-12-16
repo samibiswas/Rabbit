@@ -30,13 +30,13 @@ const buttons = [
   {
     label: "Call",
     href: SITE_CONFIG.contact.phoneHref,
-    bg: "#7a5ce0",
+    bg: "#8668e6",
     icon: <Phone className="h-5 w-5" aria-hidden="true" />,
     external: false,
   },
   {
     label: "Facebook",
-    href: "https://facebook.com",
+    href: SITE_CONFIG.contact.facebookHref,
     bg: "#1877f2",
     icon: <FacebookIcon />,
     external: true,

@@ -69,13 +69,13 @@ export function AdminBookingDetailClient({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xs">
         <div className="flex items-center gap-3.5">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
             <ServiceIcon name={srv?.iconName || "Wrench"} className="h-6 w-6" />
           </div>
           <div>
             <Link
               href="/admin/bookings"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7a5ce0] hover:underline dark:text-violet-300"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
             >
               <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
               <span>{t.admin.backToList}</span>
@@ -145,10 +145,10 @@ export function AdminBookingDetailClient({
             <h2 className="font-display mb-4 text-base font-bold text-[var(--text-primary)]">
               {t.admin.timelineHistory}
             </h2>
-            <ol className="space-y-4 border-l-2 border-[#7a5ce0]/30 pl-5">
+            <ol className="space-y-4 border-l-2 border-[#8668e6]/30 pl-5">
               {timeline.map((evt) => (
                 <li key={evt.event_id} className="relative">
-                  <span className="absolute -left-[27px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#7a5ce0] text-white">
+                  <span className="absolute -left-[27px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#8668e6] text-white">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   </span>
                   <div className="flex flex-wrap items-center gap-2">

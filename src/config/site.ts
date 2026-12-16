@@ -21,16 +21,19 @@ export const SITE_CONFIG = {
     bn: "নমুনা মূল্য ও ডেমো প্রোফাইল প্রদর্শিত | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
     en: "Sample prices & demo profiles shown | Repair • Maintenance • Technical Construction | 5-Day Free Service Guarantee",
   } satisfies LocalizedText,
-  // Demo contact details — pending final owner confirmation
+  // আসল contact details (owner-confirmed)
   contact: {
-    isDemo: true,
-    phoneDisplay: "01712-345678",
-    phoneHref: "tel:+8801712345678",
-    whatsappHref: "https://wa.me/8801712345678",
+    isDemo: false,
+    phoneDisplay: "+880 18 0585 0980",
+    phoneHref: "tel:+8801805850980",
+    whatsappDisplay: "+880 18 0585 0981",
+    whatsappHref: "https://wa.me/8801805850981",
+    facebookHref: "https://facebook.com/rabbitservice.bd",
+    instagramHref: "https://www.instagram.com/rabbitservice.bd",
     email: "info@rabbitservice.bd",
     address: {
-      bn: "রামপুরা, ঢাকা-১২১৯ (ডেমো অফিস ঠিকানা)",
-      en: "Rampura, Dhaka-1219 (Demo Office Address)",
+      bn: "House-11, Road-16, Block-C, Mirpur, Dhaka-1216",
+      en: "House-11, Road-16, Block-C, Mirpur, Dhaka-1216",
     } satisfies LocalizedText,
     hours: {
       bn: "প্রতিদিন সকাল ৮টা – রাত ১০টা",
@@ -55,25 +58,29 @@ export const SITE_CONFIG = {
       en: "5-Day Free Service Guarantee",
     } satisfies LocalizedText,
     summary: {
-      bn: "কাজ শেষ হওয়ার ৫ দিনের মধ্যে একই সমস্যা পুনরায় দেখা দিলে Rabbit Service কোনো লেবার চার্জ ছাড়াই ফলো-আপ সার্ভিস দেবে (শর্তসাপেক্ষে)।",
+      bn: "একই সমস্যা পুনরায় দেখা দিলে শর্তসাপেক্ষে ফ্রি লেবার সার্ভিস। সার্ভিস দেওয়ার ৫ দিনের মধ্যে একই সমস্যা আবার দেখা দিলে, দুর্ঘটনা, ভুল ব্যবহার বা বাইরের কোনো ক্ষতি না হলে Rabbit Service বিনামূল্যে পুনরায় সার্ভিস দেবে। টেকনিশিয়ানের শ্রমমূল্য দিতে হবে না।",
       en: "If the same issue recurs within five days of service completion, provided it is not caused by an accident, misuse or external damage, Rabbit Service will provide a follow-up service free of labour charges.",
     } satisfies LocalizedText,
     terms: [
       {
-        bn: "এই গ্যারান্টি শুধুমাত্র টেকনিশিয়ানের লেবার চার্জের ক্ষেত্রে প্রযোজ্য।",
+        bn: "কাজের খরচ ফ্রি — টেকনিশিয়ানের শ্রমমূল্য দিতে হবে না।",
         en: "The guarantee covers technician labour charges only.",
       },
       {
-        bn: "প্রয়োজনীয় যেকোনো পার্টস বা মালামালের মূল্য আলাদাভাবে প্রযোজ্য হবে।",
+        bn: "নতুন পার্টস/মালামালের দাম গ্রাহক দেবে।",
         en: "Any replacement parts or materials required will be charged separately.",
       },
       {
-        bn: "টেকনিশিয়ানের যাতায়াত খরচ গ্রাহককে বহন করতে হবে।",
+        bn: "যাতায়াত খরচ গ্রাহক বহন করবে।",
         en: "Technician transportation costs will be the customer's responsibility.",
       },
       {
-        bn: "এই গ্যারান্টি শুধুমাত্র মূল সার্ভিসের সময় রিপোর্ট করা একই সমস্যার জন্য প্রযোজ্য।",
+        bn: "শুধু আগের সার্ভিসে ঠিক করা একই সমস্যার জন্য প্রযোজ্য।",
         en: "This guarantee applies only to the same issue reported during the original service.",
+      },
+      {
+        bn: "দুর্ঘটনা, ভুল ব্যবহার বা বাইরের ক্ষতিতে এই গ্যারান্টি প্রযোজ্য নয়।",
+        en: "Not applicable to accidents, misuse, or external damage.",
       },
     ],
   },

@@ -102,7 +102,7 @@ export function ModernSelect({
             }}
             className={`flex min-h-[48px] w-full items-center justify-between rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-colors ${
               value === ""
-                ? "bg-[#7a5ce0]/10 font-semibold text-[#7a5ce0] dark:text-violet-300"
+                ? "bg-[#8668e6]/10 font-semibold text-[#8668e6] dark:text-violet-300"
                 : "text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-[#1a1a20]"
             }`}
           >
@@ -125,8 +125,8 @@ export function ModernSelect({
                 }}
                 className={`flex min-h-[48px] w-full items-center justify-between gap-2 rounded-xl px-4 py-2.5 text-left text-sm font-medium transition-colors ${
                   isSelected
-                    ? "bg-[#7a5ce0] font-semibold text-white"
-                    : "text-slate-800 hover:bg-[#f3f0fa] hover:text-[#7a5ce0] dark:text-slate-200 dark:hover:bg-[#1a1a20] dark:hover:text-violet-300"
+                    ? "bg-[#8668e6] font-semibold text-white"
+                    : "text-slate-800 hover:bg-[#f3f0fa] hover:text-[#8668e6] dark:text-slate-200 dark:hover:bg-[#1a1a20] dark:hover:text-violet-300"
                 }`}
               >
                 <span className="truncate">{opt.label}</span>
@@ -153,12 +153,12 @@ export function ModernSelect({
         aria-label={ariaLabel}
         className={`flex min-h-[48px] w-full items-center justify-between gap-3 rounded-xl border bg-white px-4 py-2.5 text-left text-base font-medium transition-all sm:text-sm dark:bg-[#121215] ${
           open
-            ? "border-[#7a5ce0] ring-2 ring-[#7a5ce0]/25"
-            : "border-white/20 hover:border-[#7a5ce0]/50 dark:border-[#27272d]"
+            ? "border-[#8668e6] ring-2 ring-[#8668e6]/25"
+            : "border-white/20 hover:border-[#8668e6]/50 dark:border-[#27272d]"
         }`}
       >
         <span className="flex min-w-0 items-center gap-2.5">
-          <Icon className="h-4 w-4 shrink-0 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
+          <Icon className="h-4 w-4 shrink-0 text-[#8668e6] dark:text-violet-400" aria-hidden="true" />
           <span
             className={`truncate ${
               selected ? "text-slate-900 dark:text-slate-100" : "text-slate-500 dark:text-slate-400"
@@ -169,7 +169,7 @@ export function ModernSelect({
         </span>
         <ChevronDown
           className={`h-4 w-4 shrink-0 text-slate-500 transition-transform duration-300 dark:text-slate-400 ${
-            open ? "rotate-180 text-[#7a5ce0]" : ""
+            open ? "rotate-180 text-[#8668e6]" : ""
           }`}
           aria-hidden="true"
         />

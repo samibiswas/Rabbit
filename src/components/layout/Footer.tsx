@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_FULL } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -69,19 +70,15 @@ export function Footer() {
             {/* Brand + Social Icons */}
             <div className="space-y-4">
               <div className="flex items-center gap-2.5">
-                <Image
-                  src="/images/logo-icon.jpeg"
-                  alt="Rabbit Service"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 rounded-xl object-cover"
-                />
-                <div>
-                  <span className="font-display block text-lg font-bold text-white">Rabbit</span>
-                  <span className="block text-[10px] font-semibold tracking-[0.2em] text-slate-300 uppercase">
-                    SERVICE
-                  </span>
-                </div>
+                <span className="flex items-center rounded-2xl bg-white px-3 py-2 shadow-sm">
+                  <Image
+                    src={RABBIT_LOGO_FULL}
+                    alt="Rabbit Service"
+                    width={720}
+                    height={218}
+                    className="object-contain" style={{ width: 160, height: "auto" }}
+                  />
+                </span>
               </div>
               <p className="text-sm leading-relaxed text-slate-300">
                 {pick({
@@ -91,20 +88,20 @@ export function Footer() {
               </p>
               <div className="flex items-center gap-2.5 pt-1">
                 <a
-                  href="https://facebook.com"
+                  href={SITE_CONFIG.contact.facebookHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ce0] hover:bg-[#7a5ce0] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#8668e6] hover:bg-[#8668e6] hover:text-white"
                 >
                   <Facebook className="h-4 w-4" aria-hidden="true" />
                 </a>
                 <a
-                  href="https://instagram.com"
+                  href={SITE_CONFIG.contact.instagramHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ce0] hover:bg-[#7a5ce0] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#8668e6] hover:bg-[#8668e6] hover:text-white"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -235,7 +232,7 @@ export function Footer() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#8668e6] dark:text-violet-400" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>
             </a>
             <Link

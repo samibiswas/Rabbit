@@ -20,7 +20,7 @@ export default function ContactPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-10">
-        <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
           {t.nav.contact}
         </p>
         <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -39,9 +39,9 @@ export default function ContactPage() {
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#7a5ce0]/50 hover:shadow-md"
+            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#8668e6]/50 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
               <Phone className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">
@@ -63,15 +63,15 @@ export default function ContactPage() {
             </div>
             <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">WhatsApp</p>
             <p className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
-              {SITE_CONFIG.contact.phoneDisplay}
+              {SITE_CONFIG.contact.whatsappDisplay}
             </p>
           </a>
 
           <a
             href={`mailto:${SITE_CONFIG.contact.email}`}
-            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#7a5ce0]/50 hover:shadow-md"
+            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#8668e6]/50 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
               <Mail className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">Email</p>
@@ -81,7 +81,7 @@ export default function ContactPage() {
           </a>
 
           <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
               <Clock className="h-5 w-5" aria-hidden="true" />
             </div>
             <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">
@@ -94,7 +94,7 @@ export default function ContactPage() {
 
           <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs sm:col-span-2">
             <div className="flex items-start gap-3">
-              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
+              <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#8668e6]" aria-hidden="true" />
               <div>
                 <p className="text-xs font-semibold text-[var(--text-muted)]">
                   {pick({ bn: "অফিস ঠিকানা", en: "Office Address" })}
@@ -105,6 +105,10 @@ export default function ContactPage() {
               </div>
             </div>
 
+            <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-4">
+              <a href={SITE_CONFIG.contact.facebookHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1877f2] px-4 py-2 text-xs font-bold text-white">Facebook</a>
+              <a href={SITE_CONFIG.contact.instagramHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#8668e6] px-4 py-2 text-xs font-bold text-white">Instagram</a>
+            </div>
             <div className="mt-4 border-t border-[var(--border-color)] pt-4">
               <p className="mb-2 text-xs font-semibold text-[var(--text-muted)]">
                 {t.home.coverageEyebrow}

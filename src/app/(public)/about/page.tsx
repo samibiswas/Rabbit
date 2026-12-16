@@ -14,7 +14,7 @@ export default function AboutPage() {
       {/* Intro Hero */}
       <section className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--border-color)] bg-linear-to-br from-[var(--bg-subtle)] to-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
-          <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             {t.nav.about} • RABBIT SERVICE
           </p>
           <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -26,7 +26,7 @@ export default function AboutPage() {
               en: "Rabbit Service is a professional Home Maintenance & Property Solutions company serving residential, commercial and newly constructed properties. We provide new installations, construction-related technical works, renovation, interior solutions, cleaning, shifting, repairs and routine maintenance—all under one roof.",
             })}
           </p>
-          <p className="mt-3 text-sm font-bold text-[#7a5ce0] dark:text-violet-300">
+          <p className="mt-3 text-sm font-bold text-[#8668e6] dark:text-violet-300">
             One Call. Complete Property Solutions.
           </p>
         </div>
@@ -44,10 +44,10 @@ export default function AboutPage() {
       {/* Mission, Vision, Commitment */}
       <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
             <Target className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             OUR MISSION • OUR PURPOSE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -62,10 +62,10 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
             <Eye className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             OUR VISION • OUR FUTURE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
@@ -80,10 +80,10 @@ export default function AboutPage() {
         </div>
 
         <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
             <HeartHandshake className="h-5 w-5" aria-hidden="true" />
           </div>
-          <p className="mt-4 text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="mt-4 text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             OUR COMMITMENT • OUR PROMISE
           </p>
           <h2 className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">

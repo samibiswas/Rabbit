@@ -67,7 +67,7 @@ export function LanguageToggle() {
       <span
         className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
           !isEn
-            ? "bg-[#7a5ce0] text-white shadow-xs"
+            ? "bg-[#8668e6] text-white shadow-xs"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
       >
@@ -76,7 +76,7 @@ export function LanguageToggle() {
       <span
         className={`rounded-full px-2.5 py-1 text-xs font-bold transition-colors ${
           isEn
-            ? "bg-[#7a5ce0] text-white shadow-xs"
+            ? "bg-[#8668e6] text-white shadow-xs"
             : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
         }`}
       >

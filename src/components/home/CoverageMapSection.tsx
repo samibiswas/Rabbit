@@ -83,10 +83,10 @@ export function CoverageMapSection() {
 
             <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[var(--bg-surface)] px-4 py-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold text-[var(--text-primary)]">
-                <MapPin className="h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#8668e6]" aria-hidden="true" />
                 {pick(selectedArea)}
               </span>
-              <span className="font-semibold text-[#7a5ce0] dark:text-violet-300">
+              <span className="font-semibold text-[#8668e6] dark:text-violet-300">
                 {pick({ bn: "সেবা সচল", en: "Service Active" })}
               </span>
             </div>
@@ -95,7 +95,7 @@ export function CoverageMapSection() {
 
         {/* Right: Interactive Area Pills + Dynamic Book CTA */}
         <div className="lg:col-span-7">
-          <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             {SITE_CONFIG.isDemo
               ? t.home.coverageEyebrow
               : pick({ bn: "সেবা এলাকা", en: "Service Area" })}
@@ -115,8 +115,8 @@ export function CoverageMapSection() {
                   onClick={() => setSelectedIndex(i)}
                   className={`min-h-[40px] shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 sm:text-xs ${
                     active
-                      ? "border-[#7a5ce0] bg-[#7a5ce0] text-white shadow-sm"
-                      : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[#7a5ce0]/50 hover:bg-[var(--bg-subtle)]"
+                      ? "border-[#8668e6] bg-[#8668e6] text-white shadow-sm"
+                      : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[#8668e6]/50 hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
                   {pick(area)}

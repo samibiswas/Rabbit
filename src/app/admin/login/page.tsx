@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
@@ -56,7 +57,7 @@ export default function AdminLoginPage() {
         {/* Brand */}
         <div className="flex items-center justify-center gap-2.5">
           <Image
-            src="/images/logo-icon.jpeg"
+            src={RABBIT_LOGO_ICON}
             alt="Rabbit Service"
             width={40}
             height={40}
@@ -150,7 +151,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#7a5ce0]">
+          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#8668e6]">
             ← {t.nav.home}
           </Link>
         </div>

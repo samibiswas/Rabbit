@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useReducedMotion } from "framer-motion";
+import { RABBIT_LOGO_FULL } from "@/lib/brand-logo";
 import "./hero-car-background.css";
 
 /**
@@ -11,7 +12,7 @@ import "./hero-car-background.css";
 type Props = { logoSrc?: string; className?: string };
 
 const TEAL = "#175263";
-const PURPLE = "#7a5ce0";
+const PURPLE = "#8668e6";
 
 export default function HeroCarBackground({ className = "" }: Props) {
   const reduceMotion = useReducedMotion();
@@ -48,6 +49,9 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
           </radialGradient>
+          <clipPath id="hcb-logo-clip">
+            <rect x="60" y="260" width="176" height="58" rx="12" />
+          </clipPath>
         </defs>
 
         {/* ground */}
@@ -58,11 +62,18 @@ export default function HeroCarBackground({ className = "" }: Props) {
         <g>
           <rect x="352" y="196" width="216" height="176" rx="4" fill="url(#hcb-wall)" stroke={TEAL} strokeWidth="7" />
           <path d="M330 202 L460 92 L590 202 Z" fill="url(#hcb-roof)" stroke={TEAL} strokeWidth="7" strokeLinejoin="round" />
-          <path d="M368 178 L460 104 L552 178" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" opacity="0.35" />
-          {/* window */}
+          {/* roof tiles + one slipped/broken tile = house needs repair */}
+          <path d="M386 166 h148 M410 142 h100" stroke="#d96f33" strokeWidth="4" strokeLinecap="round" opacity="0.55" />
+          <path d="M508 150 l26 22 l-14 8 l-24-20 Z" fill="#c95f27" stroke={TEAL} strokeWidth="3.5" strokeLinejoin="round" transform="rotate(9 512 165)" />
+          {/* wall cracks + chipped plaster */}
+          <path d="M470 214 l-8 16 l10 10 l-12 18 l7 12" fill="none" stroke="#b98a5e" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M462 240 l-16 6 M466 262 l14 8" stroke="#b98a5e" strokeWidth="3" strokeLinecap="round" />
+          <path d="M372 214 q14-8 24 2 q-4 12-16 12 q-12-2-8-14" fill="#eebd8f" opacity="0.8" />
+          <path d="M540 330 q16-6 24 6 q-6 12-18 10 q-12-4-6-16" fill="#eebd8f" opacity="0.75" />
+          {/* window: plain glass, small crack in one corner */}
           <rect x="384" y="232" width="66" height="66" rx="6" fill="url(#hcb-glass)" stroke={TEAL} strokeWidth="6" />
           <path d="M417 232 V298 M384 265 H450" stroke={TEAL} strokeWidth="5" />
-          <path d="M392 290 L424 240" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity="0.55" />
+          <path d="M450 232 l-14 14 M450 246 l-20 4 M436 246 l-2 16" stroke="#7fa3b5" strokeWidth="2.5" strokeLinecap="round" fill="none" />
           {/* door */}
           <rect x="492" y="262" width="52" height="110" rx="8" fill={TEAL} />
           <rect x="502" y="274" width="32" height="40" rx="5" fill="#ffffff" opacity="0.14" />
@@ -104,21 +115,14 @@ export default function HeroCarBackground({ className = "" }: Props) {
           <path d="M242 252 v102" stroke="#c65314" strokeWidth="3" opacity="0.55" />
           {/* cab window + mirror */}
           <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#c65314" strokeWidth="3" />
-          <path d="M262 294 L288 266" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
           <rect x="322" y="282" width="10" height="20" rx="4" fill={TEAL} />
           <rect x="256" y="310" width="20" height="6" rx="3" fill="#8a3d0d" opacity="0.7" />
-          {/* rabbit badge + branding */}
-          <circle cx="92" cy="292" r="21" fill="#ffffff" />
-          <path d="M86 282 q-4-14 3-15 q6 0 4 14 M96 282 q0-15 7-14 q6 2 0 15" fill="none" stroke="#e8641f" strokeWidth="4" strokeLinecap="round" />
-          <circle cx="93" cy="296" r="9" fill="#e8641f" />
-          <circle cx="90" cy="294" r="1.8" fill="#fff" />
-          <circle cx="97" cy="294" r="1.8" fill="#fff" />
-          <text x="122" y="292" fill="#ffffff" fontSize="27" fontWeight="800" style={{ fontFamily: "inherit" }}>
-            Rabbit
-          </text>
-          <text x="123" y="315" fill="#ffe3d3" fontSize="14" fontWeight="700" letterSpacing="5" style={{ fontFamily: "inherit" }}>
-            SERVICE
-          </text>
+          {/* sliding-door panel line + chrome trim = premium finish */}
+          <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
+          <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
+          {/* real business logo, large and clearly readable on the van */}
+          <rect x="58" y="258" width="180" height="62" rx="14" fill="#ffffff" />
+          <image href={RABBIT_LOGO_FULL} x="66" y="264" width="164" height="50" clipPath="url(#hcb-logo-clip)" preserveAspectRatio="xMidYMid meet" />
           {/* headlight, grille, bumper */}
           <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
           <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
@@ -155,10 +159,15 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <path d="M6 -46 L16 -24 L26 -6" fill="none" stroke="#38415e" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M-28 0 h18 q4 0 3-5 h-21 Z" fill="#1d2430" />
             <path d="M20 -4 h19 q5 1 3 6 h-22 Z" fill="#1d2430" />
-            {/* uniform polo */}
-            <path d="M-13 -92 q13-8 27 0 l5 46 q-18 7-37 0 Z" fill={PURPLE} />
-            <path d="M-13 -92 q13-8 27 0 l2 14 q-15-6-31 0 Z" fill="#8a6fe8" />
-            <path d="M1 -88 v34" stroke="#ffffff" strokeWidth="3" opacity="0.65" />
+            {/* neck */}
+            <rect x="-4" y="-100" width="12" height="14" rx="5" fill="#e8a87c" />
+            {/* uniform polo with collar + chest logo */}
+            <path d="M-14 -92 q14-9 29 0 l5 46 q-19 7-39 0 Z" fill={PURPLE} />
+            <path d="M-8 -94 l9 10 l9-10 l5 4 l-14 14 l-14-14 Z" fill="#5b3fd1" />
+            <path d="M1 -80 v26" stroke="#ffffff" strokeWidth="3" opacity="0.65" />
+            <rect x="-13" y="-82" width="13" height="13" rx="3.5" fill="#ffffff" />
+            <path d="M-10 -76 q-2-6 1-6 M-5 -76 q0-7 3-6" fill="none" stroke={PURPLE} strokeWidth="2.2" strokeLinecap="round" />
+            <circle cx="-6.5" cy="-72.5" r="2.6" fill={PURPLE} />
             <rect x="-16" y="-50" width="38" height="7" rx="3" fill="#2c3550" />
             <rect x="-3" y="-50" width="9" height="7" rx="2" fill="#ffb25e" />
             {/* ID badge */}
@@ -168,6 +177,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
             {/* left arm swinging */}
             <path d="M-12 -86 L-26 -60 L-20 -42" fill="none" stroke="#e8a87c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M-12 -86 L-20 -70" stroke={PURPLE} strokeWidth="13" strokeLinecap="round" />
+            <circle cx="-20" cy="-41" r="5" fill="#f0b98a" />
             {/* right arm holding toolbox */}
             <path d="M14 -86 L30 -64 L36 -48" fill="none" stroke="#e8a87c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
             <path d="M14 -86 L23 -72" stroke={PURPLE} strokeWidth="13" strokeLinecap="round" />
@@ -183,14 +193,20 @@ export default function HeroCarBackground({ className = "" }: Props) {
               <path d="M-1 9 q-3-8 1-9 M6 9 q0-9 4-8" fill="none" stroke="#e8641f" strokeWidth="3" strokeLinecap="round" />
               <circle cx="3" cy="16" r="4.5" fill="#e8641f" />
             </g>
-            {/* head, hair, cap, face */}
-            <circle cx="2" cy="-108" r="15" fill="#f0b98a" />
-            <path d="M-12 -112 q2-14 16-13 q12 1 11 12 q-8-7-15-6 q-8 0-12 7" fill="#2c2118" />
-            <path d="M-14 -116 a16 13 0 0 1 32 0 Z" fill="#f47c3c" />
-            <path d="M12 -118 h20 q5 0 4 5 h-24 Z" fill="#e8641f" />
-            <circle cx="9" cy="-106" r="2.2" fill="#2c2118" />
-            <path d="M7 -97 q5 4 10 1" fill="none" stroke="#a85f33" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M-6 -94 q8 5 16 0 l-2 8 h-12 Z" fill="#e8a87c" />
+            {/* head: ear, hair, cap with logo, friendly face */}
+            <circle cx="-13" cy="-106" r="4.5" fill="#e8a87c" />
+            <ellipse cx="2" cy="-107" rx="15.5" ry="16.5" fill="#f0b98a" />
+            <path d="M-13 -110 q0-15 15-15 q14 0 15 13 q-6-8-15-8 q-10 0-15 10" fill="#2c2118" />
+            <path d="M-15 -114 a17 14 0 0 1 34 0 Z" fill="#f47c3c" />
+            <path d="M-15 -114 a17 14 0 0 1 34 0" fill="none" stroke="#e8641f" strokeWidth="3" />
+            <path d="M13 -116 h21 q6 0 5 6 h-26 Z" fill="#e8641f" />
+            <circle cx="2" cy="-121" r="5" fill="#ffffff" />
+            <path d="M0 -122 q-2-5 1-5 M4 -122 q0-6 3-5" fill="none" stroke={PURPLE} strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M6 -111 q4-2 8 0" stroke="#2c2118" strokeWidth="2.2" strokeLinecap="round" fill="none" />
+            <circle cx="10" cy="-106" r="2.3" fill="#2c2118" />
+            <path d="M14 -104 q3 3 0 6" fill="none" stroke="#d18a52" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M6 -96 q6 5 12 1" fill="none" stroke="#a85f33" strokeWidth="2.6" strokeLinecap="round" />
+            <circle cx="4" cy="-100" r="3" fill="#f2a56b" opacity="0.55" />
           </g>
         </motion.g>
       </svg>

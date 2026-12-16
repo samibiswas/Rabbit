@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_FULL, RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -20,7 +21,7 @@ import { useI18n } from "@/lib/i18n/context";
 
 export function Header() {
   const pathname = usePathname();
-  const { t } = useI18n();
+  const { t, pick } = useI18n();
   const [drawerOpen, setDrawerOpen] = useState(false);
 
   const navItems = [
@@ -67,21 +68,16 @@ export function Header() {
             href="/"
             className="flex shrink-0 items-center gap-2.5 rounded-xl focus-visible:outline-2"
           >
-            <Image
-              src="/images/logo-icon.jpeg"
-              alt="Rabbit Service Logo"
-              width={36}
-              height={36}
-              className="h-9 w-9 rounded-xl object-cover shadow-sm"
-            />
-            <div className="leading-tight">
-              <span className="font-display block text-base font-bold tracking-tight text-[var(--text-primary)]">
-                Rabbit
-              </span>
-              <span className="block text-[10px] font-semibold tracking-[0.2em] text-[var(--text-muted)] uppercase">
-                SERVICE
-              </span>
-            </div>
+            <span className="flex items-center rounded-xl bg-white px-2.5 py-1.5 shadow-sm ring-1 ring-black/5">
+              <Image
+                src={RABBIT_LOGO_FULL}
+                alt="Rabbit Service"
+                width={720}
+                height={218}
+                className="h-8 object-contain sm:h-9" style={{ width: 132, height: "auto" }}
+                priority
+              />
+            </span>
           </Link>
 
           {/* Clean Desktop Navigation (no icons on labels per spec) */}
@@ -94,8 +90,8 @@ export function Header() {
                   href={item.href}
                   className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-[#7a5ce0] text-white shadow-xs dark:bg-violet-600"
-                      : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[#7a5ce0] dark:hover:text-violet-300"
+                      ? "bg-[#8668e6] text-white shadow-xs dark:bg-violet-600"
+                      : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[#8668e6] dark:hover:text-violet-300"
                   }`}
                 >
                   {item.label}
@@ -111,6 +107,11 @@ export function Header() {
               <AppearanceToggle />
             </div>
 
+            <div className="hidden xl:block">
+              <RabbitButtonLink href="/technician/apply" icon={Wrench} variant="outline" className="!py-2 !px-4 !text-xs">
+                {pick({ bn: "টেকনিশিয়ান হিসেবে যুক্ত হোন", en: "Become a Technician" })}
+              </RabbitButtonLink>
+            </div>
             <div className="hidden sm:block">
               <RabbitButtonLink href="/booking" icon={CalendarCheck} className="!py-2 !px-4 !text-xs">
                 {t.nav.bookNow}
@@ -132,7 +133,7 @@ export function Header() {
                   }`}
                 />
                 <span
-                  className={`h-[2px] rounded-full bg-[#7a5ce0] transition-all duration-300 dark:bg-violet-400 ${
+                  className={`h-[2px] rounded-full bg-[#8668e6] transition-all duration-300 dark:bg-violet-400 ${
                     drawerOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"
                   }`}
                 />
@@ -174,7 +175,7 @@ export function Header() {
           <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
             <div className="flex items-center gap-2.5">
               <Image
-                src="/images/logo-icon.jpeg"
+                src={RABBIT_LOGO_ICON}
                 alt="Rabbit Service"
                 width={32}
                 height={32}
@@ -210,7 +211,7 @@ export function Header() {
                     drawerOpen ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"
                   } ${
                     active
-                      ? "bg-[#7a5ce0] text-white shadow-sm dark:bg-violet-600"
+                      ? "bg-[#8668e6] text-white shadow-sm dark:bg-violet-600"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
@@ -228,6 +229,9 @@ export function Header() {
               </span>
               <AppearanceToggle />
             </div>
+            <RabbitButtonLink href="/technician/apply" icon={Wrench} variant="outline" className="w-full">
+              {pick({ bn: "টেকনিশিয়ান হিসেবে যুক্ত হোন", en: "Become a Technician" })}
+            </RabbitButtonLink>
             <RabbitButtonLink href="/booking" icon={CalendarCheck} className="w-full">
               {t.nav.bookNow}
             </RabbitButtonLink>
@@ -235,7 +239,7 @@ export function Header() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline w-full text-sm"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#8668e6] dark:text-violet-400" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
@@ -90,14 +91,14 @@ export default function TechnicianApplyPage() {
         <div className="mb-5 flex items-center justify-between">
           <Link
             href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[#7a5ce0]"
+            className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--text-muted)] hover:text-[#8668e6]"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             <span>{pick({ bn: "হোমে ফিরে যান", en: "Back to Home" })}</span>
           </Link>
           <Link
             href="/technician/login"
-            className="text-xs font-semibold text-[#7a5ce0] hover:underline dark:text-violet-300"
+            className="text-xs font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
           >
             {pick({ bn: "আগেই অ্যাকাউন্ট আছে? লগইন করুন", en: "Already registered? Sign In" })}
           </Link>
@@ -106,14 +107,14 @@ export default function TechnicianApplyPage() {
         <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xl sm:p-9">
           <div className="flex items-center gap-3">
             <Image
-              src="/images/logo-icon.jpeg"
+              src={RABBIT_LOGO_ICON}
               alt="Rabbit Service"
               width={42}
               height={42}
               className="h-10 w-10 rounded-xl object-cover"
             />
             <div>
-              <span className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+              <span className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
                 {pick({ bn: "টেকনিশিয়ান পার্টনার", en: "Technician Onboarding" })}
               </span>
               <h1 className="font-display text-2xl font-bold text-[var(--text-primary)]">
@@ -257,8 +258,8 @@ export default function TechnicianApplyPage() {
                       onClick={() => toggleItem(selectedSkills, setSelectedSkills, s.slug)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? "border-[#7a5ce0] bg-[#7a5ce0] text-white"
-                          : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[#7a5ce0]/50"
+                          ? "border-[#8668e6] bg-[#8668e6] text-white"
+                          : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[#8668e6]/50"
                       }`}
                     >
                       {active && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}
@@ -284,8 +285,8 @@ export default function TechnicianApplyPage() {
                       onClick={() => toggleItem(selectedAreas, setSelectedAreas, area.en)}
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
                         active
-                          ? "border-[#7a5ce0] bg-[#7a5ce0] text-white"
-                          : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[#7a5ce0]/50"
+                          ? "border-[#8668e6] bg-[#8668e6] text-white"
+                          : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)] hover:border-[#8668e6]/50"
                       }`}
                     >
                       {active && <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />}

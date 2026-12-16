@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState } from "react";
@@ -82,7 +83,7 @@ export function AdminShell({
             {/* Brand */}
             <Link href="/admin" className="flex items-center gap-2.5 px-2 py-1">
               <Image
-                src="/images/logo-icon.jpeg"
+                src={RABBIT_LOGO_ICON}
                 alt="Rabbit Service"
                 width={36}
                 height={36}
@@ -113,7 +114,7 @@ export function AdminShell({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[var(--bg-subtle)] font-semibold text-[#7a5ce0] dark:text-violet-300"
+                        ? "bg-[var(--bg-subtle)] font-semibold text-[#8668e6] dark:text-violet-300"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-page)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -190,7 +191,7 @@ export function AdminShell({
 
               {/* Admin Profile Chip */}
               <div className="hidden items-center gap-2.5 rounded-full border border-[var(--border-color)] bg-[var(--bg-page)] py-1 pr-3.5 pl-1.5 md:flex">
-                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#7a5ce0] text-white">
+                <div className="flex h-8 w-8 items-center justify-center rounded-full bg-[#8668e6] text-white">
                   <UserRound className="h-4 w-4" aria-hidden="true" />
                 </div>
                 <div className="leading-tight">

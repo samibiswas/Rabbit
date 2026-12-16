@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import {
   ArrowRight,
   CalendarCheck,
@@ -123,7 +124,7 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Banner with Integrated Animated Background Scene */}
-      <section id="home-hero" className="hcb-hero py-3 sm:py-24">
+      <section id="home-hero" className="hcb-hero pt-3 pb-10 sm:py-24">
         <HeroCarBackground logoSrc="/images/logo-icon.jpeg" />
 
         <div className="hcb-content mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
@@ -141,18 +142,18 @@ export default function HomePage() {
                 {t.home.heroCtaPrimary}
               </RabbitButtonLink>
               <RabbitButtonLink
-                href="/services"
-                icon={Wrench}
+                href={SITE_CONFIG.contact.phoneHref}
+                icon={Phone}
                 variant="outline"
                 className="!border-[#d8d2e6] !bg-white/70 !text-[#2e2a4a] backdrop-blur-xs hover:!bg-white"
               >
-                {t.home.viewAllServices}
+                {pick({ bn: "কল করুন", en: "Call Us" })}
               </RabbitButtonLink>
             </div>
 
             <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
-                <p className="font-display text-2xl font-bold text-[#7a5ce0]">
+                <p className="font-display text-2xl font-bold text-[#8668e6]">
                   {fmtNum("21+")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -160,7 +161,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#7a5ce0]">
+                <p className="font-display text-2xl font-bold text-[#8668e6]">
                   {locale === "bn" ? "৫ দিন" : "5 Days"}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -168,7 +169,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#7a5ce0]">
+                <p className="font-display text-2xl font-bold text-[#8668e6]">
                   {fmtNum("3")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -188,15 +189,15 @@ export default function HomePage() {
 
       {/* 4. Single 5-Day Free Service Guarantee Highlight */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#7a5ce0]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
+        <div className="relative overflow-hidden rounded-3xl border border-[#8668e6]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#7a5ce0] text-white shadow-md shadow-[#7a5ce0]/25">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#8668e6] text-white shadow-md shadow-[#8668e6]/25">
                 <ShieldCheck className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#7a5ce0]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7a5ce0] dark:bg-violet-500/20 dark:text-violet-300">
+                  <span className="inline-flex items-center rounded-full bg-[#8668e6]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#8668e6] dark:bg-violet-500/20 dark:text-violet-300">
                     {pick({ bn: "সার্ভিস সুরক্ষা", en: "Service Protection" })}
                   </span>
                 </div>
@@ -226,7 +227,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+              <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
                 {t.home.popularEyebrow}
               </p>
               <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -252,7 +253,7 @@ export default function HomePage() {
       <section className="bg-[var(--bg-warm)] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+            <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
               {t.home.categoriesEyebrow}
             </p>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -264,11 +265,11 @@ export default function HomePage() {
             {SERVICE_CATEGORIES.map((cat, i) => (
               <div
                 key={cat.id}
-                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ce0]/40 hover:shadow-lg"
+                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#8668e6]/40 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ce0] dark:text-violet-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
                     </div>
                     <span className="rounded-full bg-[#232838] px-3 py-1 text-xs font-semibold text-white">
@@ -285,7 +286,7 @@ export default function HomePage() {
                     {SERVICES.filter((sv) => sv.categoryId === cat.id)
                       .slice(0, 5)
                       .map((sv) => (
-                        <span key={sv.slug} className="rounded-full bg-[#7a5ce0]/10 px-2.5 py-1 text-[11px] font-semibold text-[#6848c8] dark:text-violet-200">
+                        <span key={sv.slug} className="rounded-full bg-[#8668e6]/10 px-2.5 py-1 text-[11px] font-semibold text-[#7557d9] dark:text-violet-200">
                           {pick(sv.title)}
                         </span>
                       ))}
@@ -314,7 +315,7 @@ export default function HomePage() {
       {/* 8. How It Works (Compact 2x2 on mobile) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mb-6 text-center sm:mb-8">
-          <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             {t.servicesPage.workProcessTitle}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -334,10 +335,10 @@ export default function HomePage() {
                 className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3.5 shadow-xs sm:rounded-3xl sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7a5ce0]/10 text-[#7a5ce0] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8668e6]/10 text-[#8668e6] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-display text-base font-bold text-[#7a5ce0]/40 sm:text-xl dark:text-violet-400/40">
+                  <span className="font-display text-base font-bold text-[#8668e6]/40 sm:text-xl dark:text-violet-400/40">
                     {fmtNum(item.step)}
                   </span>
                 </div>
@@ -399,7 +400,7 @@ export default function HomePage() {
       {/* 12. Animated FAQ Section */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
             {t.home.faqEyebrow}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -427,76 +428,13 @@ export default function HomePage() {
               {t.home.heroCtaPrimary}
             </RabbitButtonLink>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#8668e6]" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>
         </div>
       </section>
 
-      {/* 14. Become a Technician & Technician Portal Section (Bottom of page) */}
-      <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#7a5ce0]/25 bg-linear-to-br from-[#232838] via-[#2E2A4A] to-[#3D3570] p-7 text-white shadow-xl sm:p-10">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">
-                <Users className="h-3.5 w-3.5" aria-hidden="true" />
-                {pick({ bn: "টেকনিশিয়ান পার্টনারশিপ", en: "Technician Partnership" })}
-              </span>
-              <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">
-                {pick({
-                  bn: "আপনি কি দক্ষ টেকনিশিয়ান? র‍্যাবিট সার্ভিসে যোগ দিন",
-                  en: "Are You a Skilled Technician? Join Rabbit Service",
-                })}
-              </h2>
-              <p className="mt-2.5 max-w-2xl text-sm leading-relaxed text-slate-300">
-                {pick({
-                  bn: "এসি, ফ্রিজ, ইলেকট্রিক্যাল, প্লাম্বিং, গ্যাস, লক, গ্লাস, পেইন্টিং বা কনস্ট্রাকশন কাজে দক্ষ হলে আজই আবেদন করুন। আপনার নিজের টেকনিশিয়ান পোর্টাল থেকে সব কাজ, শিডিউল ও আয় ম্যানেজ করুন।",
-                  en: "If you are skilled in AC, fridge, electrical, plumbing, gas, lock, glass, painting, or construction work, apply today and manage your jobs, schedule, and earnings from your Technician Portal.",
-                })}
-              </p>
-              <div className="mt-6 flex flex-wrap items-center gap-3">
-                <RabbitButtonLink href="/technician/apply" icon={Wrench}>
-                  {pick({ bn: "Become a Technician", en: "Become a Technician" })}
-                </RabbitButtonLink>
-                <RabbitButtonLink
-                  href="/technician"
-                  icon={ArrowRight}
-                  variant="outline"
-                  className="!border-white/25 !bg-white/10 !text-white backdrop-blur-xs hover:!bg-white/20"
-                >
-                  {pick({ bn: "টেকনিশিয়ান পোর্টাল", en: "Technician Portal" })}
-                </RabbitButtonLink>
-              </div>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:col-span-4 lg:grid-cols-1">
-              {[
-                {
-                  bn: "নিয়মিত ভেরিফাইড কাজের সুযোগ",
-                  en: "Consistent Verified Job Requests",
-                },
-                {
-                  bn: "নিজস্ব টেকনিশিয়ান ড্যাশবোর্ড ও শিডিউল",
-                  en: "Dedicated Portal & Schedule Control",
-                },
-                {
-                  bn: "স্বচ্ছ পেমেন্ট ও কাজের রেকর্ড",
-                  en: "Transparent Payouts & Work History",
-                },
-              ].map((perk, idx) => (
-                <div
-                  key={idx}
-                  className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-xs font-medium text-slate-200 backdrop-blur-xs"
-                >
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-violet-400" />
-                  <span>{pick(perk)}</span>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }
