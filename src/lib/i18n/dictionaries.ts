@@ -207,9 +207,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       submitting: "জমা হচ্ছে...",
     },
     propertyTypes: {
-      residential: "আবাসিক প্রপার্টি (Residential)",
-      commercial: "কমার্শিয়াল ও অফিস (Commercial)",
-      "new-construction": "নতুন নির্মাণাধীন ভবন (New Construction)",
+      residential: "আবাসিক (Residential)",
+      commercial: "কমার্শিয়াল (Commercial)",
+      "new-construction": "নতুন নির্মাণ (New Construction)",
     },
     statuses: {
       Pending: "অপেক্ষমান (Pending)",

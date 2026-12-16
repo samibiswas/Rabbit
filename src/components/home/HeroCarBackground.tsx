@@ -12,7 +12,7 @@ import "./hero-car-background.css";
 type Props = { logoSrc?: string; className?: string };
 
 const TEAL = "#175263";
-const ORANGE = "#f07a45";
+const ORANGE = "#6d4fc2";
 
 export default function HeroCarBackground({ className = "" }: Props) {
   const reduceMotion = useReducedMotion();
@@ -33,11 +33,11 @@ export default function HeroCarBackground({ className = "" }: Props) {
         {/* house (static) */}
         <g>
           {/* body */}
-          <rect x="352" y="196" width="216" height="176" fill="#f8d7bd" stroke={TEAL} strokeWidth="7" />
+          <rect x="352" y="196" width="216" height="176" fill="#e9e2fb" stroke={TEAL} strokeWidth="7" />
           {/* pitched roof */}
           <path
             d="M330 202 L460 92 L590 202 Z"
-            fill="#ef8a52"
+            fill="#7a5fc7"
             stroke={TEAL}
             strokeWidth="7"
             strokeLinejoin="round"

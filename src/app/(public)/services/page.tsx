@@ -194,65 +194,8 @@ function ServicesCatalogContent() {
           </div>
         </div>
 
-        {/* Category Tabs */}
-        <div className="flex flex-wrap gap-2.5 border-t border-[var(--border-color)] pt-4">
-          <button
-            type="button"
-            onClick={() => handleCategorySelect("all")}
-            aria-pressed={selectedCategory === "all"}
-            className={`${
-              selectedCategory === "all" ? "rabbit-btn" : "rabbit-btn-outline"
-            } !rounded-full !px-4 !py-2 text-xs`}
-          >
-            <Layers className="rabbit-btn-icon h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <span>
-              {t.servicesPage.allTab} ({fmtNum(categoryCounts.all ?? SERVICES.length)})
-            </span>
-          </button>
-          {SERVICE_CATEGORIES.map((cat) => {
-            const active = selectedCategory === cat.id;
-            const count = categoryCounts[cat.id] ?? 0;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => handleCategorySelect(cat.id)}
-                aria-pressed={active}
-                className={`${
-                  active ? "rabbit-btn" : "rabbit-btn-outline"
-                } !rounded-full !px-4 !py-2 text-xs`}
-              >
-                <Layers className="rabbit-btn-icon h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-                <span>
-                  {fmtNum(cat.code)}. {pick(cat.title)} ({fmtNum(count)})
-                </span>
-              </button>
-            );
-          })}
-        </div>
       </div>
 
-      {/* Active Category Details Banner */}
-      {activeCategoryObj && (
-        <div className="mb-6 rounded-2xl border border-[#6D4FC2]/20 bg-[var(--bg-subtle)]/70 p-5">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <p className="text-xs font-bold text-[#6D4FC2] dark:text-violet-300">
-                {pick(activeCategoryObj.subtitle)}
-              </p>
-              <h2 className="font-display mt-0.5 text-lg font-bold text-[var(--text-primary)]">
-                {pick(activeCategoryObj.title)}
-              </h2>
-              <p className="mt-1 max-w-3xl text-sm text-[var(--text-muted)]">
-                {pick(activeCategoryObj.description)}
-              </p>
-            </div>
-            <span className="rounded-full bg-[#6D4FC2] px-3.5 py-1 text-xs font-semibold text-white">
-              {fmtNum(filtered.length)} {pick({ bn: "টি সার্ভিস", en: "Services" })}
-            </span>
-          </div>
-        </div>
-      )}
 
       {/* Results Count Bar */}
       <div className="mb-5 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">

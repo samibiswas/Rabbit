@@ -123,10 +123,10 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Banner with Integrated Animated Background Scene */}
-      <section id="home-hero" className="hcb-hero py-8 sm:py-24">
+      <section id="home-hero" className="hcb-hero py-3 sm:py-24">
         <HeroCarBackground logoSrc="/images/logo-icon.jpeg" />
 
-        <div className="hcb-content mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
+        <div className="hcb-content mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
           <div className="max-w-2xl">
             <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-[#15181e] sm:text-5xl sm:leading-[1.15]">
               {t.home.heroTitle}
@@ -261,7 +261,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
-            {SERVICE_CATEGORIES.map((cat) => (
+            {SERVICE_CATEGORIES.map((cat, i) => (
               <div
                 key={cat.id}
                 className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D4FC2]/40 hover:shadow-lg"
@@ -285,7 +285,7 @@ export default function HomePage() {
 
                 <div className="mt-6">
                   <RabbitButtonLink
-                    href={`/services?category=${cat.id}`}
+                    href={`/services?property=${["residential", "commercial", "new-construction"][i]}`}
                     icon={ArrowRight}
                     className="w-full !text-xs"
                   >

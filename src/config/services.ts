@@ -5,33 +5,33 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "home-repair-care",
     code: "01",
     title: {
-      bn: "হোম রিপেয়ার ও কেয়ার",
-      en: "Home Repair & Care",
+      bn: "আবাসিক (Residential)",
+      en: "Residential",
     },
     subtitle: {
-      bn: "নির্ভরযোগ্য মেরামত ও মানসম্মত কারিগরি সেবা।",
-      en: "Reliable Repairs. Quality Workmanship.",
+      bn: "বাসাবাড়ির সব কাজ এক জায়গায়।",
+      en: "All home services in one place.",
     },
     description: {
-      bn: "বাসা ও অফিসের দৈনন্দিন ইলেকট্রিক্যাল, এসি, ফ্রিজ, গ্যাস স্টোভ, লক, গ্লাস এবং প্লাম্বিং মেরামত।",
-      en: "Everyday AC, refrigerator, electrical, gas stove, lock, glass, plumbing, and water purifier repairs.",
+      bn: "বাসাবাড়ির এসি, ফ্রিজ, ইলেকট্রিক্যাল, প্লাম্বিং, ক্লিনিংসহ সব মেরামত ও সার্ভিসিং যত্নে করা হয়।",
+      en: "AC, fridge, electrical, plumbing, cleaning and all home repairs, done with care.",
     },
-    iconName: "Wrench",
+    iconName: "Home",
   },
   {
     id: "property-maintenance-support",
     code: "02",
     title: {
-      bn: "প্রপার্টি মেইনটেন্যান্স ও সাপোর্ট",
-      en: "Property Maintenance & Support",
+      bn: "কমার্শিয়াল (Commercial)",
+      en: "Commercial",
     },
     subtitle: {
-      bn: "আপনার প্রপার্টি সচল, পরিচ্ছন্ন ও সুসজ্জিত রাখুন।",
-      en: "Keeping Your Property Functional, Clean & Well-Maintained.",
+      bn: "অফিস ও ব্যবসার জন্য নির্ভরযোগ্য সার্ভিস।",
+      en: "Reliable service for offices & business.",
     },
     description: {
-      bn: "আবাসিক ও কমার্শিয়াল ক্লিনিং, শিফটিং, ইন্টেরিয়র রেনোভেশন, পেইন্টিং ও নিয়মিত মেইনটেন্যান্স।",
-      en: "Residential & commercial cleaning, relocation, renovation, painting, and routine property support.",
+      bn: "অফিস, দোকান ও কমার্শিয়াল স্পেসের ক্লিনিং, শিফটিং, ইন্টেরিয়র, পেইন্টিং ও নিয়মিত মেইনটেন্যান্স।",
+      en: "Cleaning, shifting, interior, painting and regular maintenance for offices and commercial spaces.",
     },
     iconName: "Building2",
   },
@@ -39,16 +39,16 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "new-construction-installation",
     code: "03",
     title: {
-      bn: "নিউ কনস্ট্রাকশন ও ইন্সটলেশন",
-      en: "New Construction & Installation",
+      bn: "নতুন নির্মাণ (New Construction)",
+      en: "New Construction",
     },
     subtitle: {
-      bn: "পেশাদার ইন্সটলেশন ও সম্পূর্ণ প্রপার্টি সলিউশন।",
-      en: "Professional Installation. Complete Property Solutions.",
+      bn: "নতুন ভবনের সম্পূর্ণ টেকনিক্যাল কাজ।",
+      en: "Complete technical work for new buildings.",
     },
     description: {
-      bn: "নতুন ভবনের ইলেকট্রিক্যাল ও প্লাম্বিং লাইন, থাই অ্যালুমিনিয়াম, এসএস, গ্লাস এবং ইন্টেরিয়র ফিনিশিং।",
-      en: "Complete electrical wiring, plumbing setup, SS & Thai aluminium, glass fitting, and interior finishing.",
+      bn: "নতুন ভবনের ইলেকট্রিক্যাল ওয়্যারিং, প্লাম্বিং লাইন, থাই অ্যালুমিনিয়াম, গ্লাস ফিটিং ও ইন্টেরিয়র ফিনিশিং।",
+      en: "Electrical wiring, plumbing lines, Thai aluminium, glass fitting and interior finishing for new buildings.",
     },
     iconName: "HardHat",
   },
@@ -59,10 +59,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "ac-servicing-repair",
     categoryId: "home-repair-care",
-    image: "/images/services/ac-servicing-repair.webp",
+    image: "/images/services/ac-servicing-repair.svg",
     title: {
-      bn: "এয়ার কন্ডিশনিং (AC) সার্ভিসিং ও রিপেয়ার",
-      en: "Air Conditioning (AC) Servicing & Repair",
+      bn: "AC সার্ভিসিং",
+      en: "AC Servicing",
     },
     chipLabel: { bn: "এসি সার্ভিস", en: "AC Service" },
     shortDescription: {
@@ -85,10 +85,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "refrigerator-freezer-repair",
     categoryId: "home-repair-care",
-    image: "/images/services/refrigerator-freezer-repair.webp",
+    image: "/images/services/refrigerator-freezer-repair.svg",
     title: {
-      bn: "রেফ্রিজারেটর ও ফ্রিজার রিপেয়ার",
-      en: "Refrigerator & Freezer Repair",
+      bn: "ফ্রিজ রিপেয়ার",
+      en: "Fridge Repair",
     },
     chipLabel: { bn: "ফ্রিজ রিপেয়ার", en: "Fridge Repair" },
     shortDescription: {
@@ -111,7 +111,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "electrical-servicing",
     categoryId: "home-repair-care",
-    image: "/images/services/electrical-servicing.webp",
+    image: "/images/services/electrical-servicing.svg",
     title: {
       bn: "ইলেকট্রিক্যাল সার্ভিসিং",
       en: "Electrical Servicing",
@@ -137,7 +137,7 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "gas-stove-servicing",
     categoryId: "home-repair-care",
-    image: "/images/services/gas-stove-servicing.webp",
+    image: "/images/services/gas-stove-servicing.svg",
     title: {
       bn: "গ্যাস স্টোভ সার্ভিসিং",
       en: "Gas Stove Servicing",
@@ -162,10 +162,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "door-lock-repair-unlocking",
     categoryId: "home-repair-care",
-    image: "/images/services/door-lock-repair-unlocking.webp",
+    image: "/images/services/door-lock-repair-unlocking.svg",
     title: {
-      bn: "ডোর লক রিপেয়ার, রিপ্লেসমেন্ট ও আনলকিং",
-      en: "Door Lock Repair, Replacement & Unlocking",
+      bn: "ডোর লক রিপেয়ার",
+      en: "Door Lock Repair",
     },
     chipLabel: { bn: "ডোর লক", en: "Door Lock" },
     shortDescription: {
@@ -186,10 +186,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "glass-installation-repair",
     categoryId: "home-repair-care",
-    image: "/images/services/glass-installation-repair.webp",
+    image: "/images/services/glass-installation-repair.svg",
     title: {
-      bn: "গ্লাস ইন্সটলেশন ও রিপেয়ার",
-      en: "Glass Installation & Repair",
+      bn: "গ্লাস রিপেয়ার",
+      en: "Glass Repair",
     },
     chipLabel: { bn: "গ্লাস রিপেয়ার", en: "Glass Repair" },
     shortDescription: {
@@ -211,10 +211,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "plumbing-water-line-repair",
     categoryId: "home-repair-care",
-    image: "/images/services/plumbing-water-line-repair.webp",
+    image: "/images/services/plumbing-water-line-repair.svg",
     title: {
-      bn: "প্লাম্বিং ও ওয়াটার লাইন রিপেয়ার",
-      en: "Plumbing & Water Line Repair",
+      bn: "প্লাম্বিং রিপেয়ার",
+      en: "Plumbing Repair",
     },
     chipLabel: { bn: "প্লাম্বিং", en: "Plumbing" },
     shortDescription: {
@@ -237,10 +237,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "sanitary-fittings-repair",
     categoryId: "home-repair-care",
-    image: "/images/services/sanitary-fittings-repair.webp",
+    image: "/images/services/sanitary-fittings-repair.svg",
     title: {
-      bn: "স্যানিটারি ফিটিংস ইন্সটলেশন ও রিপেয়ার",
-      en: "Sanitary Fittings Installation & Repair",
+      bn: "স্যানিটারি ফিটিংস",
+      en: "Sanitary Fittings",
     },
     chipLabel: { bn: "স্যানিটারি", en: "Sanitary" },
     shortDescription: {
@@ -261,10 +261,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "water-purifier-servicing",
     categoryId: "home-repair-care",
-    image: "/images/services/water-purifier-servicing.webp",
+    image: "/images/services/water-purifier-servicing.svg",
     title: {
-      bn: "ওয়াটার পিউরিফায়ার ইন্সটলেশন, সার্ভিসিং ও মেইনটেন্যান্স",
-      en: "Water Purifier Installation, Servicing & Maintenance",
+      bn: "ওয়াটার পিউরিফায়ার",
+      en: "Water Purifier",
     },
     chipLabel: { bn: "পিউরিফায়ার", en: "Purifier" },
     shortDescription: {
@@ -287,10 +287,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "residential-commercial-cleaning",
     categoryId: "property-maintenance-support",
-    image: "/images/services/residential-commercial-cleaning.webp",
+    image: "/images/services/residential-commercial-cleaning.svg",
     title: {
-      bn: "রেসিডেনশিয়াল ও কমার্শিয়াল ক্লিনিং",
-      en: "Residential & Commercial Cleaning",
+      bn: "ক্লিনিং সার্ভিস",
+      en: "Cleaning Service",
     },
     chipLabel: { bn: "ক্লিনিং", en: "Cleaning" },
     shortDescription: {
@@ -313,10 +313,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "home-office-relocation",
     categoryId: "property-maintenance-support",
-    image: "/images/services/home-office-relocation.webp",
+    image: "/images/services/home-office-relocation.svg",
     title: {
-      bn: "হোম ও অফিস রিলোকেশন সার্ভিস",
-      en: "Home & Office Relocation Services",
+      bn: "বাসা শিফটিং",
+      en: "Home Shifting",
     },
     chipLabel: { bn: "শিফটিং", en: "Relocation" },
     shortDescription: {
@@ -337,10 +337,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-decoration-renovation",
     categoryId: "property-maintenance-support",
-    image: "/images/services/interior-decoration-renovation.webp",
+    image: "/images/services/interior-decoration-renovation.svg",
     title: {
-      bn: "ইন্টেরিয়র ডেকোরেশন ও রেনোভেশন",
-      en: "Interior Decoration & Renovation",
+      bn: "ইন্টেরিয়র রেনোভেশন",
+      en: "Interior Renovation",
     },
     chipLabel: { bn: "ইন্টেরিয়র", en: "Interior" },
     shortDescription: {
@@ -362,10 +362,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-exterior-wall-painting",
     categoryId: "property-maintenance-support",
-    image: "/images/services/interior-exterior-wall-painting.webp",
+    image: "/images/services/interior-exterior-wall-painting.svg",
     title: {
-      bn: "ইন্টেরিয়র ও এক্সটেরিয়র ওয়াল পেইন্টিং",
-      en: "Interior & Exterior Wall Painting",
+      bn: "ওয়াল পেইন্টিং",
+      en: "Wall Painting",
     },
     chipLabel: { bn: "পেইন্টিং", en: "Painting" },
     shortDescription: {
@@ -387,10 +387,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "general-repairs-property-maintenance",
     categoryId: "property-maintenance-support",
-    image: "/images/services/general-repairs-property-maintenance.webp",
+    image: "/images/services/general-repairs-property-maintenance.svg",
     title: {
-      bn: "জেনারেল রিপেয়ার ও প্রপার্টি মেইনটেন্যান্স",
-      en: "General Repairs & Property Maintenance",
+      bn: "জেনারেল রিপেয়ার",
+      en: "General Repair",
     },
     chipLabel: { bn: "হ্যান্ডিম্যান", en: "Handyman" },
     shortDescription: {
@@ -413,10 +413,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "electrical-wiring-line-installation",
     categoryId: "new-construction-installation",
-    image: "/images/services/electrical-wiring-line-installation.webp",
+    image: "/images/services/electrical-wiring-line-installation.svg",
     title: {
-      bn: "ইলেকট্রিক্যাল ওয়্যারিং ও লাইন ইন্সটলেশন",
-      en: "Electrical Wiring & Line Installation",
+      bn: "ইলেকট্রিক্যাল ওয়্যারিং",
+      en: "Electrical Wiring",
     },
     chipLabel: { bn: "নতুন ওয়্যারিং", en: "New Wiring" },
     shortDescription: {
@@ -437,10 +437,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "plumbing-water-supply-installation",
     categoryId: "new-construction-installation",
-    image: "/images/services/plumbing-water-supply-installation.webp",
+    image: "/images/services/plumbing-water-supply-installation.svg",
     title: {
-      bn: "প্লাম্বিং ও ওয়াটার সাপ্লাই লাইন ইন্সটলেশন",
-      en: "Plumbing & Water Supply Line Installation",
+      bn: "প্লাম্বিং ইন্সটলেশন",
+      en: "Plumbing Installation",
     },
     chipLabel: { bn: "প্লাম্বিং সেটআপ", en: "Plumbing Setup" },
     shortDescription: {
@@ -461,10 +461,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "ss-thai-aluminium-works",
     categoryId: "new-construction-installation",
-    image: "/images/services/ss-thai-aluminium-works.webp",
+    image: "/images/services/ss-thai-aluminium-works.svg",
     title: {
-      bn: "স্টেইনলেস স্টিল (SS) ও থাই অ্যালুমিনিয়াম ওয়ার্কস",
-      en: "Stainless Steel (SS) & Thai Aluminium Works",
+      bn: "থাই অ্যালুমিনিয়াম",
+      en: "Thai Aluminium",
     },
     chipLabel: { bn: "এসএস ও থাই", en: "SS & Thai" },
     shortDescription: {
@@ -485,10 +485,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "glass-installation-fitting",
     categoryId: "new-construction-installation",
-    image: "/images/services/glass-installation-fitting.webp",
+    image: "/images/services/glass-installation-fitting.svg",
     title: {
-      bn: "গ্লাস ইন্সটলেশন ও ফিটিং",
-      en: "Glass Installation & Fitting",
+      bn: "গ্লাস ফিটিং",
+      en: "Glass Fitting",
     },
     chipLabel: { bn: "গ্লাস ফিটিং", en: "Glass Fitting" },
     shortDescription: {
@@ -509,10 +509,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "new-construction-painting",
     categoryId: "new-construction-installation",
-    image: "/images/services/new-construction-painting.webp",
+    image: "/images/services/new-construction-painting.svg",
     title: {
-      bn: "নতুন ভবনের ইন্টেরিয়র ও এক্সটেরিয়র পেইন্টিং",
-      en: "Interior & Exterior Painting",
+      bn: "নতুন ভবন পেইন্টিং",
+      en: "Building Painting",
     },
     chipLabel: { bn: "ভবন পেইন্টিং", en: "Building Paint" },
     shortDescription: {
@@ -533,10 +533,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "interior-decoration-finishing",
     categoryId: "new-construction-installation",
-    image: "/images/services/interior-decoration-finishing.webp",
+    image: "/images/services/interior-decoration-finishing.svg",
     title: {
-      bn: "ইন্টেরিয়র ডেকোরেশন ও ফিনিশিং",
-      en: "Interior Decoration & Finishing",
+      bn: "ইন্টেরিয়র ফিনিশিং",
+      en: "Interior Finishing",
     },
     chipLabel: { bn: "ফিনিশিং", en: "Finishing" },
     shortDescription: {
@@ -557,10 +557,10 @@ export const SERVICES: ServiceItem[] = [
   {
     slug: "other-construction-technical-services",
     categoryId: "new-construction-installation",
-    image: "/images/services/other-construction-technical-services.webp",
+    image: "/images/services/other-construction-technical-services.svg",
     title: {
-      bn: "অন্যান্য কনস্ট্রাকশন-রিলেটেটেড টেকনিক্যাল সার্ভিস",
-      en: "Other Construction-Related Technical Services",
+      bn: "টেকনিক্যাল সার্ভিস",
+      en: "Technical Service",
     },
     chipLabel: { bn: "কনস্ট্রাকশন", en: "Construction" },
     shortDescription: {

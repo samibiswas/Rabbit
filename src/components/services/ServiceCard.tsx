@@ -56,7 +56,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
     <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D4FC2]/45 hover:shadow-xl">
       <div>
         {/* Edge-to-edge flush image */}
-        <div className="relative h-44 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
+        <div className="relative h-40 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
           <Image
             src={imgSrc}
             alt={pick(service.title)}
@@ -97,7 +97,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
 
         {/* Title + Short Price Line (Stretched link makes entire card clickable) */}
         <div className="px-4 pt-4 sm:px-5">
-          <h3 className="font-display text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-[#6D4FC2] dark:group-hover:text-violet-300">
+          <h3 className="font-display text-lg sm:text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-[#6D4FC2] dark:group-hover:text-violet-300">
             <Link
               href={`/services/${service.slug}`}
               className="after:absolute after:inset-0 focus:outline-none"
