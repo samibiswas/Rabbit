@@ -39,7 +39,7 @@ export function HomeTeamSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
-            <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
+            <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
               {SITE_CONFIG.isDemo
                 ? pick({ bn: "বিশেষজ্ঞ টিম (নমুনা প্রোফাইল)", en: "Expert Team (Demo Profiles)" })
                 : pick({ bn: "বিশেষজ্ঞ টিম", en: "Expert Team" })}
@@ -51,7 +51,7 @@ export function HomeTeamSection() {
 
           <Link
             href="/team"
-            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#6D4FC2] hover:underline dark:text-violet-300"
+            className="inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-[#7a5ce0] hover:underline dark:text-violet-300"
           >
             <span>{pick({ bn: "পুরো টিম দেখুন", en: "View Full Team" })}</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -72,7 +72,7 @@ export function HomeTeamSection() {
               <div>
                 {/* Dark Navy Top Header */}
                 <div className="flex items-center gap-3 bg-[#232838] px-4 py-3.5 text-white sm:py-4">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#6D4FC2] text-xs font-bold text-white shadow-sm sm:h-11 sm:w-11">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#7a5ce0] text-xs font-bold text-white shadow-sm sm:h-11 sm:w-11">
                     {getInitials(pick(member.name))}
                   </div>
                   <div className="min-w-0">
@@ -91,7 +91,7 @@ export function HomeTeamSection() {
                     {member.skills.slice(0, 3).map((skill, sIdx) => (
                       <span
                         key={sIdx}
-                        className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-medium text-[#6D4FC2] dark:text-violet-300"
+                        className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-xs font-medium text-[#7a5ce0] dark:text-violet-300"
                       >
                         {pick(skill)}
                       </span>
@@ -129,7 +129,7 @@ export function HomeTeamSection() {
         {/* Slim mobile carousel progress bar */}
         <div className="mt-3 h-1 w-full overflow-hidden rounded-full bg-[var(--border-color)] sm:hidden">
           <div
-            className="h-full rounded-full bg-[#6D4FC2] transition-all duration-200"
+            className="h-full rounded-full bg-[#7a5ce0] transition-all duration-200"
             style={{ width: `${scrollPct}%` }}
           />
         </div>

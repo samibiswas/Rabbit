@@ -95,7 +95,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#6D4FC2] hover:bg-[#6D4FC2] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ce0] hover:bg-[#7a5ce0] hover:text-white"
                 >
                   <Facebook className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -104,7 +104,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#6D4FC2] hover:bg-[#6D4FC2] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ce0] hover:bg-[#7a5ce0] hover:text-white"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -220,31 +220,6 @@ export function Footer() {
         </div>
       </footer>
 
-      {/* Two Sticky Floating Action Buttons (Desktop/Tablet md+ only) */}
-      <div className="fixed right-5 bottom-5 z-40 hidden flex-col items-center gap-3 md:flex">
-        <a
-          href={SITE_CONFIG.contact.phoneHref}
-          aria-label={SITE_CONFIG.isDemo ? "Call Rabbit Service (Demo)" : "Call Rabbit Service"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-[#6D4FC2] bg-linear-to-b from-[#7A5FC7] to-[#6D4FC2] text-white shadow-[0_0_0_4px_rgba(109,79,194,0.16),0_10px_24px_-4px_rgba(109,79,194,0.55)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <Phone
-            className="h-5 w-5 transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
-            aria-hidden="true"
-          />
-        </a>
-        <a
-          href={SITE_CONFIG.contact.whatsappHref}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={SITE_CONFIG.isDemo ? "WhatsApp Support (Demo)" : "WhatsApp Support"}
-          className="group inline-flex h-12 w-12 items-center justify-center rounded-full border border-white/25 bg-emerald-600 bg-linear-to-b from-emerald-500 to-emerald-600 text-white shadow-[0_0_0_4px_rgba(16,185,129,0.16),0_10px_24px_-4px_rgba(5,150,105,0.5)] transition-transform duration-300 hover:-translate-y-1"
-        >
-          <MessageCircle
-            className="h-6 w-6 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:scale-110"
-            aria-hidden="true"
-          />
-        </a>
-      </div>
 
       {/* Mobile Sticky Bottom 2-Button Bar: Call | Book (hidden on /booking & /track-booking) */}
       {!hideMobileStickyBar && (
@@ -260,7 +235,7 @@ export function Footer() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#6D4FC2] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>
             </a>
             <Link

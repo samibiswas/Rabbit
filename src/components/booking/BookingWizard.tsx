@@ -518,7 +518,7 @@ export function BookingWizard() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 pb-28 sm:px-6 md:py-12 md:pb-12 lg:px-8">
       <div className="mb-5 md:mb-8">
-        <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
           {t.booking.eyebrow}
         </p>
         <h1 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -553,7 +553,7 @@ export function BookingWizard() {
                   {t.booking.bookingIdLabel}
                 </p>
                 <div className="mt-1.5 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-display text-3xl font-bold tracking-wide text-[#6D4FC2] dark:text-violet-300">
+                  <p className="font-display text-3xl font-bold tracking-wide text-[#7a5ce0] dark:text-violet-300">
                     {createdBooking.booking_id}
                   </p>
                   <button
@@ -630,7 +630,7 @@ export function BookingWizard() {
                       <span
                         className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-bold transition-colors ${
                           step === s.num
-                            ? "bg-[#6D4FC2] text-white shadow-sm"
+                            ? "bg-[#7a5ce0] text-white shadow-sm"
                             : step > s.num
                               ? "bg-emerald-600 text-white"
                               : "bg-[var(--bg-subtle)] text-[var(--text-muted)]"
@@ -644,14 +644,14 @@ export function BookingWizard() {
                     </button>
                   ))}
                 </div>
-                <p className="mb-2 text-xs font-bold text-[#6D4FC2] sm:hidden dark:text-violet-300">
+                <p className="mb-2 text-xs font-bold text-[#7a5ce0] sm:hidden dark:text-violet-300">
                   {locale === "bn"
                     ? `ধাপ ${fmtNum(step)}/${fmtNum(3)} · ${activeStepLabel}`
                     : `Step ${step} of 3 · ${activeStepLabel}`}
                 </p>
                 <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
                   <div
-                    className="h-full rounded-full bg-linear-to-r from-[#6D4FC2] to-violet-400 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                    className="h-full rounded-full bg-linear-to-r from-[#7a5ce0] to-violet-400 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
                     style={{ width: `${(step / 3) * 100}%` }}
                   />
                 </div>
@@ -711,7 +711,7 @@ export function BookingWizard() {
                               onClick={() => setPropertyType(pt.id)}
                               className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-center text-xs font-semibold transition-all sm:flex-row sm:justify-start sm:gap-2.5 sm:px-4 sm:py-3.5 sm:text-left ${
                                 active
-                                  ? "border-[#6D4FC2] bg-[#6D4FC2] text-white shadow-sm"
+                                  ? "border-[#7a5ce0] bg-[#7a5ce0] text-white shadow-sm"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                               }`}
                             >
@@ -738,11 +738,11 @@ export function BookingWizard() {
                               onClick={() => handleCategoryChange(cat.id)}
                               className={`shrink-0 snap-start rounded-2xl border px-3.5 py-2.5 text-left transition-all sm:p-3.5 ${
                                 categoryId === cat.id
-                                  ? "border-[#6D4FC2] bg-[var(--bg-subtle)] ring-1 ring-[#6D4FC2]"
+                                  ? "border-[#7a5ce0] bg-[var(--bg-subtle)] ring-1 ring-[#7a5ce0]"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
                               }`}
                             >
-                              <span className="block text-[10px] font-bold text-[#6D4FC2] dark:text-violet-300">
+                              <span className="block text-[10px] font-bold text-[#7a5ce0] dark:text-violet-300">
                                 CAT {fmtNum(cat.code)}
                               </span>
                               <span className="mt-0.5 block whitespace-nowrap text-xs font-bold text-[var(--text-primary)] sm:whitespace-normal">
@@ -773,19 +773,19 @@ export function BookingWizard() {
                               onClick={() => setServiceSlug(srv.slug)}
                               className={`flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                                 active
-                                  ? "border-[#6D4FC2] bg-[var(--bg-subtle)] ring-1 ring-[#6D4FC2]"
+                                  ? "border-[#7a5ce0] bg-[var(--bg-subtle)] ring-1 ring-[#7a5ce0]"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
                               }`}
                             >
                               <div className="flex min-w-0 items-start gap-3">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#6D4FC2] shadow-xs dark:text-violet-300">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#7a5ce0] shadow-xs dark:text-violet-300">
                                   <ServiceIcon name={srv.iconName} className="h-4 w-4" />
                                 </div>
                                 <div className="min-w-0">
                                   <span className="block text-xs font-bold text-[var(--text-primary)]">
                                     {pick(srv.title)}
                                   </span>
-                                  <span className="mt-1 block text-[11px] font-semibold text-[#6D4FC2] dark:text-violet-300">
+                                  <span className="mt-1 block text-[11px] font-semibold text-[#7a5ce0] dark:text-violet-300">
                                     {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
                                     {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
                                   </span>
@@ -793,7 +793,7 @@ export function BookingWizard() {
                               </div>
                               {active && (
                                 <CheckCircle2
-                                  className="h-5 w-5 shrink-0 text-[#6D4FC2] dark:text-violet-300"
+                                  className="h-5 w-5 shrink-0 text-[#7a5ce0] dark:text-violet-300"
                                   aria-hidden="true"
                                 />
                               )}
@@ -826,16 +826,16 @@ export function BookingWizard() {
                     className="space-y-5"
                   >
                     {/* Compact Selected Service Card */}
-                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#6D4FC2]/25 bg-[var(--bg-subtle)]/70 p-3.5">
+                    <div className="flex items-center justify-between gap-3 rounded-2xl border border-[#7a5ce0]/25 bg-[var(--bg-subtle)]/70 p-3.5">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6D4FC2] text-white">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7a5ce0] text-white">
                           <ServiceIcon name={selectedService.iconName} className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
                           <p className="truncate text-xs font-bold text-[var(--text-primary)] sm:text-sm">
                             {pick(selectedService.title)}
                           </p>
-                          <p className="text-[11px] font-semibold text-[#6D4FC2] dark:text-violet-300">
+                          <p className="text-[11px] font-semibold text-[#7a5ce0] dark:text-violet-300">
                             {t.common.startingFrom} {selectedService.demoStartingPriceBdt}{" "}
                             {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
                           </p>
@@ -844,7 +844,7 @@ export function BookingWizard() {
                       <button
                         type="button"
                         onClick={() => goToStep(1)}
-                        className="shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[#6D4FC2] hover:bg-[var(--bg-subtle)] dark:text-violet-300"
+                        className="shrink-0 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[#7a5ce0] hover:bg-[var(--bg-subtle)] dark:text-violet-300"
                       >
                         {pick({ bn: "পরিবর্তন", en: "Change" })}
                       </button>
@@ -868,7 +868,7 @@ export function BookingWizard() {
                               }}
                               className={`min-h-[40px] shrink-0 snap-start rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                 active
-                                  ? "border-[#6D4FC2] bg-[#6D4FC2] text-white"
+                                  ? "border-[#7a5ce0] bg-[#7a5ce0] text-white"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                               }`}
                             >
@@ -884,7 +884,7 @@ export function BookingWizard() {
                           }}
                           className={`min-h-[40px] shrink-0 snap-start rounded-full border px-3.5 py-2 text-xs font-semibold transition-colors ${
                             selectedArea === "other"
-                              ? "border-[#6D4FC2] bg-[#6D4FC2] text-white"
+                              ? "border-[#7a5ce0] bg-[#7a5ce0] text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                           }`}
                         >
@@ -921,7 +921,7 @@ export function BookingWizard() {
                         aria-invalid={Boolean(fieldErrors.address)}
                         aria-describedby={fieldErrors.address ? "err-address" : undefined}
                         placeholder={t.booking.propertyAddressPlaceholder}
-                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                       />
                       {fieldErrors.address && (
                         <p
@@ -964,7 +964,7 @@ export function BookingWizard() {
                               aria-describedby={
                                 fieldErrors.scheduleDate ? "err-schedule-date" : undefined
                               }
-                              className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] py-2.5 pr-4 pl-10 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                              className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] py-2.5 pr-4 pl-10 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                             />
                           </div>
                           {fieldErrors.scheduleDate && (
@@ -994,7 +994,7 @@ export function BookingWizard() {
                                 }}
                                 className={`min-h-[40px] rounded-xl border px-3.5 py-2 text-xs font-semibold transition-colors ${
                                   active
-                                    ? "border-[#6D4FC2] bg-[#6D4FC2] text-white"
+                                    ? "border-[#7a5ce0] bg-[#7a5ce0] text-white"
                                     : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                                 }`}
                               >
@@ -1036,7 +1036,7 @@ export function BookingWizard() {
                         aria-invalid={Boolean(fieldErrors.issue)}
                         aria-describedby={fieldErrors.issue ? "err-issue" : undefined}
                         placeholder={t.booking.issueDescriptionPlaceholder}
-                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                       />
                       {fieldErrors.issue && (
                         <p
@@ -1120,7 +1120,7 @@ export function BookingWizard() {
                           aria-invalid={Boolean(fieldErrors.name)}
                           aria-describedby={fieldErrors.name ? "err-name" : undefined}
                           placeholder={t.booking.customerNamePlaceholder}
-                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                         />
                         {fieldErrors.name && (
                           <p
@@ -1156,7 +1156,7 @@ export function BookingWizard() {
                           aria-invalid={Boolean(fieldErrors.phone)}
                           aria-describedby={fieldErrors.phone ? "err-phone" : undefined}
                           placeholder={t.booking.phonePlaceholder}
-                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                          className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                         />
                         {fieldErrors.phone && (
                           <p
@@ -1195,7 +1195,7 @@ export function BookingWizard() {
                         aria-invalid={Boolean(fieldErrors.email)}
                         aria-describedby={fieldErrors.email ? "err-email" : undefined}
                         placeholder={t.booking.emailPlaceholder}
-                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#6D4FC2] focus:ring-2 focus:ring-[#6D4FC2]/25 focus:outline-none sm:text-sm"
+                        className="min-h-[48px] w-full scroll-mt-24 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] px-4 py-3 text-base text-[var(--text-primary)] focus:border-[#7a5ce0] focus:ring-2 focus:ring-[#7a5ce0]/25 focus:outline-none sm:text-sm"
                       />
                       {fieldErrors.email && (
                         <p
@@ -1243,7 +1243,7 @@ export function BookingWizard() {
         <aside className="space-y-4 lg:col-span-4 lg:space-y-5">
           {!createdBooking && (
             <div
-              className={`rounded-3xl border border-[#6D4FC2]/25 bg-[var(--bg-subtle)] p-4 shadow-xs sm:p-5 ${
+              className={`rounded-3xl border border-[#7a5ce0]/25 bg-[var(--bg-subtle)] p-4 shadow-xs sm:p-5 ${
                 step === 1 ? "hidden md:block" : ""
               }`}
             >
@@ -1253,11 +1253,11 @@ export function BookingWizard() {
                 className="flex w-full items-center justify-between md:pointer-events-none"
                 aria-expanded={summaryOpen}
               >
-                <span className="text-[11px] font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
+                <span className="text-[11px] font-bold tracking-wider text-[#7a5ce0] uppercase dark:text-violet-300">
                   {pick({ bn: "আপনার বুকিং সারাংশ", en: "Booking Summary" })}
                 </span>
                 <ChevronDown
-                  className={`h-4 w-4 text-[#6D4FC2] transition-transform md:hidden dark:text-violet-300 ${
+                  className={`h-4 w-4 text-[#7a5ce0] transition-transform md:hidden dark:text-violet-300 ${
                     summaryOpen ? "rotate-180" : ""
                   }`}
                   aria-hidden="true"
@@ -1266,7 +1266,7 @@ export function BookingWizard() {
 
               <div className={`${summaryOpen ? "mt-3 block" : "hidden"} md:mt-3 md:block`}>
                 <div className="flex items-center gap-3">
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#6D4FC2] text-white">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#7a5ce0] text-white">
                     <ServiceIcon name={selectedService.iconName} className="h-5 w-5" />
                   </div>
                   <div>
@@ -1308,7 +1308,7 @@ export function BookingWizard() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline min-h-[44px] flex-1 !rounded-xl !px-3 !py-2 text-xs"
             >
-              <Phone className="h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+              <Phone className="h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call" })}</span>
             </a>
             <a
@@ -1329,7 +1329,7 @@ export function BookingWizard() {
             </h2>
             <ul className="mt-4 space-y-4 text-sm">
               <li className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">{t.nav.callForService}</p>
                   <a
@@ -1341,7 +1341,7 @@ export function BookingWizard() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">Email</p>
                   <p className="font-semibold text-[var(--text-primary)]">
@@ -1350,7 +1350,7 @@ export function BookingWizard() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">Office</p>
                   <p className="font-medium text-[var(--text-primary)]">
@@ -1359,7 +1359,7 @@ export function BookingWizard() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
                 <div>
                   <p className="text-xs text-[var(--text-muted)]">Hours</p>
                   <p className="font-medium text-[var(--text-primary)]">

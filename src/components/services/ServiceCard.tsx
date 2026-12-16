@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CalendarCheck, Check, Eye, Share2 } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Clock3, Eye, Share2 } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import type { ServiceItem } from "@/types/booking";
@@ -53,7 +53,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
   };
 
   return (
-    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D4FC2]/45 hover:shadow-xl">
+    <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ce0]/45 hover:shadow-xl">
       <div>
         {/* Edge-to-edge flush image */}
         <div className="relative h-40 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
@@ -76,7 +76,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
               aria-label="Share service"
               className="inline-flex h-11 w-11 items-center justify-center rounded-full"
             >
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#6D4FC2] dark:bg-[#121215]/90 dark:text-slate-200">
+              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#7a5ce0] dark:bg-[#121215]/90 dark:text-slate-200">
                 {copied ? (
                   <Check className="h-4 w-4 text-emerald-600" aria-hidden="true" />
                 ) : (
@@ -88,7 +88,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             <Link
               href={`/services/${service.slug}`}
               aria-label={t.common.viewDetails}
-              className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#6D4FC2] sm:inline-flex dark:bg-[#121215]/90 dark:text-slate-200"
+              className="hidden h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-700 shadow-sm backdrop-blur-xs transition-transform hover:scale-105 hover:text-[#7a5ce0] sm:inline-flex dark:bg-[#121215]/90 dark:text-slate-200"
             >
               <Eye className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -97,7 +97,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
 
         {/* Title + Short Price Line (Stretched link makes entire card clickable) */}
         <div className="px-4 pt-4 sm:px-5">
-          <h3 className="font-display text-lg sm:text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-[#6D4FC2] dark:group-hover:text-violet-300">
+          <h3 className="font-display text-lg sm:text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-[#7a5ce0] dark:group-hover:text-violet-300">
             <Link
               href={`/services/${service.slug}`}
               className="after:absolute after:inset-0 focus:outline-none"
@@ -109,11 +109,12 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             {pick(service.shortDescription)}
           </p>
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
-            <span className="font-semibold text-[#6D4FC2] dark:text-violet-300">
+            <span className="font-semibold text-[#7a5ce0] dark:text-violet-300">
               {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
               {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
             </span>
-            <span className="rounded-full bg-[var(--bg-subtle)] px-2.5 py-0.5 text-[11px]">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7a5ce0]/10 px-3 py-1 text-[12px] font-semibold tracking-wide text-[#6848c8] ring-1 ring-[#7a5ce0]/20 dark:bg-violet-400/10 dark:text-violet-200">
+              <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
               {pick(service.demoDuration)}
             </span>
           </div>

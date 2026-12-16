@@ -1,9 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CheckCircle2, Clock, Phone, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, CheckCircle2, Clock, Phone, ShieldCheck, Wallet } from "lucide-react";
 import { ServiceCard } from "@/components/services/ServiceCard";
-import { ServiceIcon } from "@/components/ui/ServiceIcon";
 import { getCategoryById, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
@@ -55,11 +55,11 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
       {/* Breadcrumb */}
       <nav aria-label="Breadcrumb" className="mb-6 flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
-        <Link href="/" className="hover:text-[#6D4FC2]">
+        <Link href="/" className="hover:text-[#7a5ce0]">
           {t.nav.home}
         </Link>
         <span>/</span>
-        <Link href="/services" className="hover:text-[#6D4FC2]">
+        <Link href="/services" className="hover:text-[#7a5ce0]">
           {t.nav.services}
         </Link>
         {category && (
@@ -72,58 +72,66 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
         <span className="font-semibold text-[var(--text-primary)]">{pick(service.title)}</span>
       </nav>
 
-      {/* Hero Card */}
-      <section className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-subtle)] bg-linear-to-br from-[var(--bg-subtle)] to-[var(--bg-surface)] p-6 sm:p-10">
-        <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-3xl">
-            <div className="mb-3 flex flex-wrap items-center gap-2">
-              {category && (
-                <span className="rounded-full bg-[#6D4FC2] px-3 py-1 text-xs font-semibold text-white">
-                  {pick(category.title)}
-                </span>
-              )}
-              {service.propertyTypes.map((pt) => (
-                <span
-                  key={pt}
-                  className="rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-1 text-xs font-medium text-[var(--text-muted)]"
-                >
-                  {t.propertyTypes[pt]}
-                </span>
-              ))}
-            </div>
-
-            <h1 className="font-display text-2xl font-bold text-[var(--text-primary)] sm:text-4xl">
+      {/* Hero: ছবি + তথ্য */}
+      <section className="overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-sm">
+        <div className="grid lg:grid-cols-2">
+          <div className="relative min-h-64 sm:min-h-80 lg:min-h-full">
+            <Image src={service.image ?? "/images/services/ac-servicing-repair.svg"} alt={pick(service.title)} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" priority />
+            <div className="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent" />
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#6848c8] shadow">
+              <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {pick(service.demoDuration)}
+            </span>
+          </div>
+          <div className="p-6 sm:p-10">
+            {category && (
+              <span className="rounded-full bg-[#7a5ce0] px-3 py-1 text-xs font-semibold text-white">
+                {pick(category.title)}
+              </span>
+            )}
+            <h1 className="font-display mt-4 text-3xl font-bold leading-tight text-[var(--text-primary)] sm:text-4xl">
               {pick(service.title)}
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
               {pick(service.shortDescription)}
             </p>
-
-            <div className="mt-5 flex flex-wrap items-center gap-5 text-sm">
-              <span className="font-bold text-[#6D4FC2] dark:text-violet-300">
-                {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
-                {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
-              </span>
-              <span className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
-                <Clock className="h-4 w-4" aria-hidden="true" />
-                {t.common.estimatedTime}: {pick(service.demoDuration)}
-              </span>
+            <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+              <div className="rounded-2xl bg-[var(--bg-subtle)] px-2 py-3">
+                <Wallet className="mx-auto h-5 w-5 text-[#7a5ce0]" aria-hidden="true" />
+                <p className="mt-1 text-sm font-bold text-[var(--text-primary)]">{service.demoStartingPriceBdt}{SITE_CONFIG.isDemo ? ` ${t.common.demoLabel}` : ""}</p>
+                <p className="text-[11px] text-[var(--text-muted)]">{t.common.startingFrom}</p>
+              </div>
+              <div className="rounded-2xl bg-[var(--bg-subtle)] px-2 py-3">
+                <Clock className="mx-auto h-5 w-5 text-[#7a5ce0]" aria-hidden="true" />
+                <p className="mt-1 text-sm font-bold text-[var(--text-primary)]">{pick(service.demoDuration)}</p>
+                <p className="text-[11px] text-[var(--text-muted)]">{t.common.estimatedTime}</p>
+              </div>
+              <div className="rounded-2xl bg-[var(--bg-subtle)] px-2 py-3">
+                <ShieldCheck className="mx-auto h-5 w-5 text-[#7a5ce0]" aria-hidden="true" />
+                <p className="mt-1 text-sm font-bold text-[var(--text-primary)]">{pick({ bn: "৫ দিন", en: "5 days" })}</p>
+                <p className="text-[11px] text-[var(--text-muted)]">{pick({ bn: "ফ্রি ফলো-আপ গ্যারান্টি", en: "Free follow-up" })}</p>
+              </div>
             </div>
-
-            <div className="mt-6 flex flex-wrap gap-3">
+            <ul className="mt-5 space-y-2 text-sm text-[var(--text-muted)]">
+              {[
+                { bn: "Rabbit Service uniform-পরা যাচাইকৃত technician", en: "Verified technician in Rabbit Service uniform" },
+                { bn: "কাজ শুরুর আগে খরচ পরিষ্কার করে জানানো হয়", en: "Clear cost shared before work begins" },
+                { bn: "বাসা, অফিস ও নতুন ভবন — সব জায়গায় সেবা", en: "Homes, offices and new buildings covered" },
+              ].map((x, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <BadgeCheck className="h-4 w-4 shrink-0 text-emerald-500" aria-hidden="true" /> {pick(x)}
+                </li>
+              ))}
+            </ul>
+            <div className="mt-7 flex flex-wrap gap-3">
               <Link href={`/booking?service=${service.slug}`} className="rabbit-btn text-sm">
                 <span>{t.common.bookThisService}</span>
                 <ArrowRight className="rabbit-btn-icon h-4 w-4" aria-hidden="true" />
               </Link>
               <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-                <Phone className="rabbit-btn-icon h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+                <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
                 <span>{t.common.callNow}</span>
               </a>
             </div>
-          </div>
-
-          <div className="order-first flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-[#6D4FC2] text-white shadow-lg sm:h-24 sm:w-24 lg:order-last">
-            <ServiceIcon name={service.iconName} className="h-10 w-10 sm:h-12 sm:w-12" />
           </div>
         </div>
       </section>
@@ -134,13 +142,13 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
           <h2 className="font-display text-xl font-bold text-[var(--text-primary)] sm:text-2xl">
             {t.servicesPage.tasksIncluded}
           </h2>
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {service.tasks.map((task, idx) => (
               <div
                 key={idx}
-                className="flex items-center gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4"
+                className="flex items-start gap-3 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 transition hover:border-[#7a5ce0]/40 hover:shadow-md"
               >
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#6D4FC2] dark:text-violet-400" aria-hidden="true" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
                 <span className="text-sm font-medium text-[var(--text-primary)]">{pick(task)}</span>
               </div>
             ))}
@@ -210,7 +218,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
               key={step.num}
               className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5"
             >
-              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-subtle)] text-xs font-bold text-[#6D4FC2] dark:text-violet-300">
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--bg-subtle)] text-xs font-bold text-[#7a5ce0] dark:text-violet-300">
                 {step.num}
               </span>
               <h3 className="font-display mt-3 text-base font-bold text-[var(--text-primary)]">
@@ -241,7 +249,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
       <div className="mt-10">
         <Link
           href="/services"
-          className="inline-flex items-center gap-2 text-sm font-semibold text-[#6D4FC2] hover:underline dark:text-violet-300"
+          className="inline-flex items-center gap-2 text-sm font-semibold text-[#7a5ce0] hover:underline dark:text-violet-300"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>{t.common.backToServices}</span>

@@ -150,7 +150,7 @@ export default function AdminLoginPage() {
         </form>
 
         <div className="mt-6 text-center">
-          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#6D4FC2]">
+          <Link href="/" className="text-xs font-medium text-[var(--text-muted)] hover:text-[#7a5ce0]">
             ← {t.nav.home}
           </Link>
         </div>

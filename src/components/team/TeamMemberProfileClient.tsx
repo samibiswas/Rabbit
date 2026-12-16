@@ -40,7 +40,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/team"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#6D4FC2] hover:underline dark:text-violet-300"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7a5ce0] hover:underline dark:text-violet-300"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{pick({ bn: "সকল টেকনিশিয়ান", en: "All Technicians" })}</span>
@@ -124,7 +124,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <Briefcase className="h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+                <Briefcase className="h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
                 <span>{pick({ bn: "অভিজ্ঞতা", en: "Experience" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -134,7 +134,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <Calendar className="h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
                 <span>{pick({ bn: "যোগদানের তারিখ", en: "Joined Date" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -144,7 +144,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <CheckCircle2 className="h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
                 <span>{pick({ bn: "সম্পন্ন কাজ (ডেমো)", en: "Completed Jobs (Demo)" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -163,7 +163,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                 {member.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[#6D4FC2] dark:text-violet-300"
+                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[#7a5ce0] dark:text-violet-300"
                   >
                     {pick(skill)}
                   </span>
@@ -176,7 +176,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                 {pick({ bn: "সেবা এলাকা", en: "Service Areas" })}
               </h2>
               <p className="mt-3 flex items-start gap-2 text-sm text-[var(--text-muted)]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ce0]" aria-hidden="true" />
                 <span>{pick(member.areas)}</span>
               </p>
             </div>
@@ -189,7 +189,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
               <span>{pick({ bn: "এই টেকনিশিয়ান বুক করুন", en: "Book This Technician" })}</span>
             </Link>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ce0]" aria-hidden="true" />
               <span>
                 {pick({ bn: "অফিস ভেরিফিকেশন কল", en: "Office Verification Call" })} (
                 {SITE_CONFIG.contact.phoneDisplay})

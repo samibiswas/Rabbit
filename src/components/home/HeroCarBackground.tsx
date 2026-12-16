@@ -4,15 +4,14 @@ import { motion, useReducedMotion } from "framer-motion";
 import "./hero-car-background.css";
 
 /**
- * হিরো সেকশনের minimal scene (Figma design অনুযায়ী)।
- * - ডেস্কটপ: হিরোর ডানদিকে, headline-এর পাশে
- * - মোবাইল: হেডিংয়ের ওপরে সাধারণ ব্লক হিসেবে বসে
- * সাদা ঘর স্থির থাকে, কমলা van বাম দিক থেকে এসে ঘরের সামনে থামে — একবারই, loop নয়।
+ * Hero scene: ভাঙা-কমলা বাড়ি, premium কমলা van এসে থামে,
+ * uniform-পরা technician unique toolbox নিয়ে বাড়ির দিকে যায়।
+ * বাড়ির দেয়ালে AC থেকে পানি ফোঁটা — সমস্যার ছোট ইঙ্গিত।
  */
 type Props = { logoSrc?: string; className?: string };
 
 const TEAL = "#175263";
-const ORANGE = "#6d4fc2";
+const PURPLE = "#7a5ce0";
 
 export default function HeroCarBackground({ className = "" }: Props) {
   const reduceMotion = useReducedMotion();
@@ -25,120 +24,173 @@ export default function HeroCarBackground({ className = "" }: Props) {
         className="hcb-svg"
         xmlns="http://www.w3.org/2000/svg"
         role="img"
-        aria-label="Rabbit Service van arriving at a house"
+        aria-label="Rabbit Service technician arriving at a house"
       >
-        {/* ground line */}
-        <line x1="24" y1="372" x2="616" y2="372" stroke="#9aa3b5" strokeWidth="2.5" strokeLinecap="round" opacity="0.55" />
+        <defs>
+          <linearGradient id="hcb-van" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffa25e" />
+            <stop offset="55%" stopColor="#f47c3c" />
+            <stop offset="100%" stopColor="#e8641f" />
+          </linearGradient>
+          <linearGradient id="hcb-roof" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f79a5f" />
+            <stop offset="100%" stopColor="#ec7c3e" />
+          </linearGradient>
+          <linearGradient id="hcb-wall" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#fbe3cb" />
+            <stop offset="100%" stopColor="#f6cfab" />
+          </linearGradient>
+          <linearGradient id="hcb-glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#e6f2f7" />
+            <stop offset="100%" stopColor="#b9d6e2" />
+          </linearGradient>
+          <radialGradient id="hcb-shadow" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-        {/* house (static) */}
+        {/* ground */}
+        <ellipse cx="320" cy="376" rx="300" ry="14" fill="url(#hcb-shadow)" />
+        <line x1="24" y1="372" x2="616" y2="372" stroke="#b6a58f" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />
+
+        {/* house */}
         <g>
-          {/* body */}
-          <rect x="352" y="196" width="216" height="176" fill="#e9e2fb" stroke={TEAL} strokeWidth="7" />
-          {/* pitched roof */}
-          <path
-            d="M330 202 L460 92 L590 202 Z"
-            fill="#7a5fc7"
-            stroke={TEAL}
-            strokeWidth="7"
-            strokeLinejoin="round"
-          />
-          {/* window with cross mullion */}
-          <rect x="384" y="238" width="66" height="66" fill="#dbe7ec" stroke={TEAL} strokeWidth="6" />
-          <path d="M417 238 V304 M384 271 H450" stroke={TEAL} strokeWidth="5" />
+          <rect x="352" y="196" width="216" height="176" rx="4" fill="url(#hcb-wall)" stroke={TEAL} strokeWidth="7" />
+          <path d="M330 202 L460 92 L590 202 Z" fill="url(#hcb-roof)" stroke={TEAL} strokeWidth="7" strokeLinejoin="round" />
+          <path d="M368 178 L460 104 L552 178" fill="none" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" opacity="0.35" />
+          {/* window */}
+          <rect x="384" y="232" width="66" height="66" rx="6" fill="url(#hcb-glass)" stroke={TEAL} strokeWidth="6" />
+          <path d="M417 232 V298 M384 265 H450" stroke={TEAL} strokeWidth="5" />
+          <path d="M392 290 L424 240" stroke="#ffffff" strokeWidth="6" strokeLinecap="round" opacity="0.55" />
           {/* door */}
-          <rect x="492" y="262" width="52" height="110" fill={TEAL} />
-          <circle cx="532" cy="320" r="5" fill="#ffffff" />
-          {/* clock badge on right eave */}
+          <rect x="492" y="262" width="52" height="110" rx="8" fill={TEAL} />
+          <rect x="502" y="274" width="32" height="40" rx="5" fill="#ffffff" opacity="0.14" />
+          <circle cx="532" cy="324" r="5" fill="#ffd9a8" />
+          {/* AC unit with drip = problem cue */}
+          <g>
+            <rect x="368" y="308" width="58" height="34" rx="6" fill="#f4f7f9" stroke={TEAL} strokeWidth="4" />
+            <path d="M376 318 h42 M376 326 h42 M376 334 h26" stroke="#9fb6c2" strokeWidth="3.5" strokeLinecap="round" />
+            <circle cx="416" cy="334" r="3.5" fill="#e8641f" className="hcb-blink" />
+            <path d="M388 342 q-5 8 0 12 q5-4 0-12" fill="#5fb3d9" className="hcb-drip" />
+            <path d="M406 342 q-5 8 0 12 q5-4 0-12" fill="#5fb3d9" className="hcb-drip hcb-drip2" />
+            <ellipse cx="397" cy="369" rx="20" ry="3.5" fill="#5fb3d9" opacity="0.35" />
+          </g>
+          {/* clock badge */}
           <g>
             <circle cx="562" cy="196" r="32" fill="#ffffff" stroke={TEAL} strokeWidth="6" />
-            <path
-              d="M562 179 V196 L575 204"
-              fill="none"
-              stroke={ORANGE}
-              strokeWidth="6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
+            <path d="M562 179 V196 L575 204" fill="none" stroke="#e8641f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="562" cy="196" r="4" fill={TEAL} />
-            <text
-              x="562"
-              y="256"
-              textAnchor="middle"
-              fill={TEAL}
-              fontSize="21"
-              fontWeight="700"
-              style={{ fontFamily: "inherit" }}
-            >
+            <text x="562" y="256" textAnchor="middle" fill={TEAL} fontSize="21" fontWeight="700" style={{ fontFamily: "inherit" }}>
               ২ ঘণ্টা
             </text>
           </g>
         </g>
 
-        {/* van: drives in from the left once, stops in front of the house */}
+        {/* premium van */}
         <motion.g
-          initial={reduceMotion ? { x: -36 } : { x: -460 }}
+          initial={reduceMotion ? { x: -36 } : { x: -470 }}
           animate={{ x: -36 }}
           transition={{ duration: reduceMotion ? 0 : 2.6, ease: [0.16, 0.8, 0.28, 1] }}
         >
-          {/* cargo box */}
-          <path d="M58 252 q0-16 16-16 h168 v118 H58 Z" fill={ORANGE} />
+          <ellipse cx="205" cy="372" rx="165" ry="10" fill="url(#hcb-shadow)" />
+          {/* cargo body with rounded premium shape */}
+          <path d="M52 268 q0-26 26-26 h150 q14 0 14 14 v98 H66 q-14 0-14-14 Z" fill="url(#hcb-van)" />
           {/* cab */}
-          <path d="M242 262 h44 q18 0 30 16 l20 28 q6 9 6 20 v28 H242 Z" fill={ORANGE} />
-          <path d="M254 274 h30 q12 0 20 11 l14 20 h-64 Z" fill="#dbe7ec" />
-          {/* branding */}
-          <text x="82" y="292" fill="#ffffff" fontSize="25" fontWeight="800" style={{ fontFamily: "inherit" }}>
+          <path d="M242 252 h34 q20 0 34 18 l24 32 q8 11 8 24 v28 H242 Z" fill="url(#hcb-van)" />
+          {/* glossy highlight + side stripe */}
+          <path d="M52 258 q90-14 190-6 v14 q-100-8-190 4 Z" fill="#ffffff" opacity="0.28" />
+          <path d="M52 330 h290 v10 H52 Z" fill="#ffffff" opacity="0.22" />
+          <path d="M242 252 v102" stroke="#c65314" strokeWidth="3" opacity="0.55" />
+          {/* cab window + mirror */}
+          <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#c65314" strokeWidth="3" />
+          <path d="M262 294 L288 266" stroke="#ffffff" strokeWidth="5" strokeLinecap="round" opacity="0.6" />
+          <rect x="322" y="282" width="10" height="20" rx="4" fill={TEAL} />
+          <rect x="256" y="310" width="20" height="6" rx="3" fill="#8a3d0d" opacity="0.7" />
+          {/* rabbit badge + branding */}
+          <circle cx="92" cy="292" r="21" fill="#ffffff" />
+          <path d="M86 282 q-4-14 3-15 q6 0 4 14 M96 282 q0-15 7-14 q6 2 0 15" fill="none" stroke="#e8641f" strokeWidth="4" strokeLinecap="round" />
+          <circle cx="93" cy="296" r="9" fill="#e8641f" />
+          <circle cx="90" cy="294" r="1.8" fill="#fff" />
+          <circle cx="97" cy="294" r="1.8" fill="#fff" />
+          <text x="122" y="292" fill="#ffffff" fontSize="27" fontWeight="800" style={{ fontFamily: "inherit" }}>
             Rabbit
           </text>
-          <text
-            x="82"
-            y="316"
-            fill="#ffe3d3"
-            fontSize="14"
-            fontWeight="700"
-            letterSpacing="4"
-            style={{ fontFamily: "inherit" }}
-          >
+          <text x="123" y="315" fill="#ffe3d3" fontSize="14" fontWeight="700" letterSpacing="5" style={{ fontFamily: "inherit" }}>
             SERVICE
           </text>
-          {/* lights + bumper */}
-          <rect x="330" y="322" width="13" height="13" rx="4" fill="#fff3c9" />
-          <path d="M316 352 h28 q4 0 4 4 v6 h-32 Z" fill="#c9d4dc" />
-          {/* wheels */}
-          <g transform="translate(118 356)">
-            <circle r="24" fill="#232838" />
-            <g className="hcb-wheel">
-              <circle r="13" fill="#e8edf1" />
-              <path d="M0 -12 V12 M-12 0 H12" stroke="#232838" strokeWidth="3" />
+          {/* headlight, grille, bumper */}
+          <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
+          <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+          <path d="M312 354 h32 q6 0 6 6 v4 h-38 Z" fill="#d7dee5" />
+          {/* wheel arches + alloy wheels */}
+          <path d="M84 354 a34 34 0 0 1 68 0 Z" fill="#7a3410" opacity="0.35" />
+          <path d="M254 354 a34 34 0 0 1 68 0 Z" fill="#7a3410" opacity="0.35" />
+          {[
+            [118, 356],
+            [288, 356],
+          ].map(([cx, cy]) => (
+            <g key={cx} transform={`translate(${cx} ${cy})`}>
+              <circle r="25" fill="#1d2430" />
+              <circle r="25" fill="none" stroke="#39424f" strokeWidth="3" />
+              <g className="hcb-wheel">
+                <circle r="14" fill="#eef2f6" />
+                <path d="M0 -13 V13 M-11 -7 L11 7 M11 -7 L-11 7" stroke="#8b98a6" strokeWidth="4" strokeLinecap="round" />
+                <circle r="4.5" fill={PURPLE} />
+              </g>
             </g>
-          </g>
-          <g transform="translate(288 356)">
-            <circle r="24" fill="#232838" />
-            <g className="hcb-wheel">
-              <circle r="13" fill="#e8edf1" />
-              <path d="M0 -12 V12 M-12 0 H12" stroke="#232838" strokeWidth="3" />
-            </g>
-          </g>
+          ))}
         </motion.g>
 
-        {/* technician steps out after the van stops */}
+        {/* technician: steps out, walks toward house */}
         <motion.g
-          initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -26, y: -18 }}
+          initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -34, y: -14 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 0.9, delay: reduceMotion ? 0 : 2.75, ease: "easeOut" }}
+          transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 2.7, ease: "easeOut" }}
         >
-          <g transform="translate(340 372)">
-            {/* legs */}
-            <path d="M-7 -34 L-9 0 M7 -34 L10 0" stroke="#2e3a45" strokeWidth="8" strokeLinecap="round" />
-            {/* body */}
-            <path d="M0 -72 V-32" stroke={TEAL} strokeWidth="17" strokeLinecap="round" />
-            {/* arm holding toolbox */}
-            <path d="M4 -64 L20 -42" stroke={TEAL} strokeWidth="7" strokeLinecap="round" />
-            <rect x="12" y="-42" width="24" height="17" rx="3" fill={ORANGE} />
-            <path d="M18 -42 v-5 h12 v5" fill="none" stroke="#2e3a45" strokeWidth="3" />
-            {/* head + cap */}
-            <circle cx="0" cy="-86" r="12" fill="#f2c49b" />
-            <path d="M-13 -90 a13 13 0 0 1 26 0 Z" fill={ORANGE} />
-            <rect x="6" y="-92" width="14" height="4" rx="2" fill={ORANGE} />
+          <g transform="translate(338 372)">
+            <ellipse cx="4" cy="2" rx="30" ry="5" fill="url(#hcb-shadow)" />
+            {/* walking legs + shoes */}
+            <path d="M-2 -46 L-16 -18 L-20 -2" fill="none" stroke="#2c3550" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M6 -46 L16 -24 L26 -6" fill="none" stroke="#38415e" strokeWidth="11" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M-28 0 h18 q4 0 3-5 h-21 Z" fill="#1d2430" />
+            <path d="M20 -4 h19 q5 1 3 6 h-22 Z" fill="#1d2430" />
+            {/* uniform polo */}
+            <path d="M-13 -92 q13-8 27 0 l5 46 q-18 7-37 0 Z" fill={PURPLE} />
+            <path d="M-13 -92 q13-8 27 0 l2 14 q-15-6-31 0 Z" fill="#8a6fe8" />
+            <path d="M1 -88 v34" stroke="#ffffff" strokeWidth="3" opacity="0.65" />
+            <rect x="-16" y="-50" width="38" height="7" rx="3" fill="#2c3550" />
+            <rect x="-3" y="-50" width="9" height="7" rx="2" fill="#ffb25e" />
+            {/* ID badge */}
+            <rect x="8" y="-76" width="11" height="15" rx="2" fill="#ffffff" />
+            <circle cx="13.5" cy="-71" r="3" fill="#f47c3c" />
+            <path d="M10.5 -65 h6" stroke="#9aa3b5" strokeWidth="2" strokeLinecap="round" />
+            {/* left arm swinging */}
+            <path d="M-12 -86 L-26 -60 L-20 -42" fill="none" stroke="#e8a87c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M-12 -86 L-20 -70" stroke={PURPLE} strokeWidth="13" strokeLinecap="round" />
+            {/* right arm holding toolbox */}
+            <path d="M14 -86 L30 -64 L36 -48" fill="none" stroke="#e8a87c" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M14 -86 L23 -72" stroke={PURPLE} strokeWidth="13" strokeLinecap="round" />
+            {/* unique toolbox: rabbit-ear handle, tools peeking */}
+            <g transform="translate(38 -46)">
+              <path d="M-6 -8 q-6-18 2-19 q7 0 4 18 M8 -8 q1-19 9-17 q7 2 0 17" fill="none" stroke="#e8641f" strokeWidth="5" strokeLinecap="round" />
+              <path d="M-14 -12 l-6-14 M22 -12 l8-12" stroke="#8b98a6" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="-22" cy="-28" r="5" fill="none" stroke="#8b98a6" strokeWidth="4" />
+              <rect x="-20" y="-10" width="46" height="34" rx="9" fill={TEAL} />
+              <rect x="-20" y="-10" width="46" height="12" rx="6" fill="#1f6a7d" />
+              <rect x="-5" y="-4" width="16" height="10" rx="3" fill="#ffb25e" />
+              <circle cx="3" cy="14" r="8" fill="#ffffff" />
+              <path d="M-1 9 q-3-8 1-9 M6 9 q0-9 4-8" fill="none" stroke="#e8641f" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="3" cy="16" r="4.5" fill="#e8641f" />
+            </g>
+            {/* head, hair, cap, face */}
+            <circle cx="2" cy="-108" r="15" fill="#f0b98a" />
+            <path d="M-12 -112 q2-14 16-13 q12 1 11 12 q-8-7-15-6 q-8 0-12 7" fill="#2c2118" />
+            <path d="M-14 -116 a16 13 0 0 1 32 0 Z" fill="#f47c3c" />
+            <path d="M12 -118 h20 q5 0 4 5 h-24 Z" fill="#e8641f" />
+            <circle cx="9" cy="-106" r="2.2" fill="#2c2118" />
+            <path d="M7 -97 q5 4 10 1" fill="none" stroke="#a85f33" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M-6 -94 q8 5 16 0 l-2 8 h-12 Z" fill="#e8a87c" />
           </g>
         </motion.g>
       </svg>

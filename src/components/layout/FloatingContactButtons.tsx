@@ -30,7 +30,7 @@ const buttons = [
   {
     label: "Call",
     href: SITE_CONFIG.contact.phoneHref,
-    bg: "#6d4fc2",
+    bg: "#7a5ce0",
     icon: <Phone className="h-5 w-5" aria-hidden="true" />,
     external: false,
   },

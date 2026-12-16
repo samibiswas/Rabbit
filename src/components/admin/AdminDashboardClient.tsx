@@ -21,7 +21,7 @@ const STATUS_PROGRESS: Record<BookingStatus, { pct: number; color: string }> = {
   Pending: { pct: 20, color: "bg-amber-400" },
   Reviewed: { pct: 40, color: "bg-sky-400" },
   Approved: { pct: 60, color: "bg-indigo-500" },
-  "In Progress": { pct: 80, color: "bg-[#6D4FC2]" },
+  "In Progress": { pct: 80, color: "bg-[#7a5ce0]" },
   Completed: { pct: 100, color: "bg-emerald-500" },
   Cancelled: { pct: 100, color: "bg-rose-400" },
 };
@@ -86,7 +86,7 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
             >
               <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
                 <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Icon className="h-3.5 w-3.5 text-[#6D4FC2] dark:text-violet-400" aria-hidden="true" />
+                  <Icon className="h-3.5 w-3.5 text-[#7a5ce0] dark:text-violet-400" aria-hidden="true" />
                   {card.label}
                 </span>
                 <MoreHorizontal className="h-4 w-4 opacity-50" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
                 onClick={() => setTab(item.id)}
                 className={`rounded-xl px-4 py-2 text-xs font-semibold transition-colors ${
                   tab === item.id
-                    ? "bg-[var(--bg-subtle)] text-[#6D4FC2] ring-1 ring-[#6D4FC2]/30 dark:text-violet-300"
+                    ? "bg-[var(--bg-subtle)] text-[#7a5ce0] ring-1 ring-[#7a5ce0]/30 dark:text-violet-300"
                     : "text-[var(--text-muted)] hover:bg-[var(--bg-page)] hover:text-[var(--text-primary)]"
                 }`}
               >
@@ -149,13 +149,13 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
               return (
                 <article
                   key={b.booking_id}
-                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#6D4FC2]/40 hover:shadow-md"
+                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#7a5ce0]/40 hover:shadow-md"
                 >
                   <div>
                     {/* Top: Service Icon + Name + Status */}
                     <div className="flex items-start justify-between gap-2">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#6D4FC2] shadow-xs dark:text-violet-300">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-[#7a5ce0] shadow-xs dark:text-violet-300">
                           <ServiceIcon name={srv?.iconName || "Wrench"} className="h-5 w-5" />
                         </div>
                         <div className="min-w-0">
@@ -210,7 +210,7 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
                     <Link
                       href={`/admin/bookings/${encodeURIComponent(b.booking_id)}`}
                       aria-label={`Open ${b.booking_id}`}
-                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors group-hover:border-[#6D4FC2] group-hover:bg-[#6D4FC2] group-hover:text-white"
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] text-[var(--text-primary)] transition-colors group-hover:border-[#7a5ce0] group-hover:bg-[#7a5ce0] group-hover:text-white"
                     >
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </Link>

@@ -13,7 +13,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       en: "All home services in one place.",
     },
     description: {
-      bn: "বাসাবাড়ির এসি, ফ্রিজ, ইলেকট্রিক্যাল, প্লাম্বিং, ক্লিনিংসহ সব মেরামত ও সার্ভিসিং যত্নে করা হয়।",
+      bn: "আপনার বাসার প্রতিদিনের সব কাজ — এসি, ফ্রিজ, ইলেকট্রিক্যাল, প্লাম্বিং, লক, গ্লাস ও ক্লিনিং। সমস্যা যেটাই হোক, technician বাসায় এসে ঠিক করে দেবে।",
       en: "AC, fridge, electrical, plumbing, cleaning and all home repairs, done with care.",
     },
     iconName: "Home",
@@ -30,7 +30,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       en: "Reliable service for offices & business.",
     },
     description: {
-      bn: "অফিস, দোকান ও কমার্শিয়াল স্পেসের ক্লিনিং, শিফটিং, ইন্টেরিয়র, পেইন্টিং ও নিয়মিত মেইনটেন্যান্স।",
+      bn: "অফিস, দোকান ও ব্যবসার জায়গার জন্য — ক্লিনিং, শিফটিং, ইন্টেরিয়র, পেইন্টিং আর নিয়মিত মেইনটেন্যান্স, কাজের ব্যাঘাত ছাড়াই।",
       en: "Cleaning, shifting, interior, painting and regular maintenance for offices and commercial spaces.",
     },
     iconName: "Building2",
@@ -47,7 +47,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       en: "Complete technical work for new buildings.",
     },
     description: {
-      bn: "নতুন ভবনের ইলেকট্রিক্যাল ওয়্যারিং, প্লাম্বিং লাইন, থাই অ্যালুমিনিয়াম, গ্লাস ফিটিং ও ইন্টেরিয়র ফিনিশিং।",
+      bn: "নতুন ভবন তৈরির টেকনিক্যাল কাজ — ইলেকট্রিক্যাল ওয়্যারিং, প্লাম্বিং লাইন, থাই অ্যালুমিনিয়াম, গ্লাস ফিটিং ও ইন্টেরিয়র ফিনিশিং।",
       en: "Electrical wiring, plumbing lines, Thai aluminium, glass fitting and interior finishing for new buildings.",
     },
     iconName: "HardHat",
