@@ -68,7 +68,7 @@ export function CoverageMapSection() {
                     en: "Tap to use map",
                   })}
                 >
-                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#0E1428]/90 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-xs">
+                  <span className="inline-flex min-h-[40px] items-center gap-2 rounded-full bg-[#232838]/90 px-4 py-2 text-xs font-semibold text-white shadow-lg backdrop-blur-xs">
                     <Hand className="h-3.5 w-3.5 text-violet-300" aria-hidden="true" />
                     <span>
                       {pick({
@@ -83,10 +83,10 @@ export function CoverageMapSection() {
 
             <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[var(--bg-surface)] px-4 py-2.5 text-xs">
               <span className="inline-flex items-center gap-1.5 font-bold text-[var(--text-primary)]">
-                <MapPin className="h-4 w-4 text-[#5B14E6]" aria-hidden="true" />
+                <MapPin className="h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
                 {pick(selectedArea)}
               </span>
-              <span className="font-semibold text-[#5B14E6] dark:text-violet-300">
+              <span className="font-semibold text-[#6D4FC2] dark:text-violet-300">
                 {pick({ bn: "সেবা সচল", en: "Service Active" })}
               </span>
             </div>
@@ -95,7 +95,7 @@ export function CoverageMapSection() {
 
         {/* Right: Interactive Area Pills + Dynamic Book CTA */}
         <div className="lg:col-span-7">
-          <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
             {SITE_CONFIG.isDemo
               ? t.home.coverageEyebrow
               : pick({ bn: "সেবা এলাকা", en: "Service Area" })}
@@ -115,8 +115,8 @@ export function CoverageMapSection() {
                   onClick={() => setSelectedIndex(i)}
                   className={`min-h-[40px] shrink-0 snap-start rounded-full border px-4 py-2 text-sm font-semibold transition-all duration-200 sm:text-xs ${
                     active
-                      ? "border-[#5B14E6] bg-[#5B14E6] text-white shadow-sm"
-                      : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[#5B14E6]/50 hover:bg-[var(--bg-subtle)]"
+                      ? "border-[#6D4FC2] bg-[#6D4FC2] text-white shadow-sm"
+                      : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:border-[#6D4FC2]/50 hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
                   {pick(area)}

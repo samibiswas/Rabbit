@@ -59,7 +59,7 @@ export default function RootLayout({
       suppressHydrationWarning
       className={`${hindSiliguri.variable} ${poppins.variable} ${bricolage.variable}`}
     >
-      <body className="min-h-screen antialiased selection:bg-[#5B14E6] selection:text-white">
+      <body className="min-h-screen antialiased selection:bg-[#6D4FC2] selection:text-white">
         <ThemeProvider>
           <I18nProvider>{children}</I18nProvider>
         </ThemeProvider>

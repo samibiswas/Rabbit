@@ -123,16 +123,16 @@ export default function HomePage() {
   return (
     <div>
       {/* 1. Hero Banner with Integrated Animated Background Scene */}
-      <section id="home-hero" className="hcb-hero py-8 text-white sm:py-24">
+      <section id="home-hero" className="hcb-hero py-8 sm:py-24">
         <HeroCarBackground logoSrc="/images/logo-icon.jpeg" />
 
         <div className="hcb-content mx-auto mt-4 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
           <div className="max-w-2xl">
-            <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-white sm:text-5xl sm:leading-[1.15]">
+            <h1 className="font-display text-3xl leading-tight font-bold tracking-tight text-[#15181e] sm:text-5xl sm:leading-[1.15]">
               {t.home.heroTitle}
             </h1>
 
-            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-slate-200 sm:mt-4 sm:line-clamp-none sm:text-lg">
+            <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#5a6470] sm:mt-4 sm:line-clamp-none sm:text-lg">
               {t.home.heroSubtitle}
             </p>
 
@@ -144,34 +144,34 @@ export default function HomePage() {
                 href="/services"
                 icon={Wrench}
                 variant="outline"
-                className="!border-white/25 !bg-white/10 !text-white backdrop-blur-xs hover:!bg-white/20"
+                className="!border-[#d8d2e6] !bg-white/70 !text-[#2e2a4a] backdrop-blur-xs hover:!bg-white"
               >
                 {t.home.viewAllServices}
               </RabbitButtonLink>
             </div>
 
-            <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6 sm:grid">
+            <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">
+                <p className="font-display text-2xl font-bold text-[#6d4fc2]">
                   {fmtNum("21+")}
                 </p>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-[#5a6470]">
                   {pick({ bn: "বিশেষায়িত সার্ভিস", en: "Core Services" })}
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">
+                <p className="font-display text-2xl font-bold text-[#6d4fc2]">
                   {locale === "bn" ? "৫ দিন" : "5 Days"}
                 </p>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-[#5a6470]">
                   {pick({ bn: "ফ্রি সার্ভিস গ্যারান্টি", en: "Service Guarantee" })}
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-violet-300">
+                <p className="font-display text-2xl font-bold text-[#6d4fc2]">
                   {fmtNum("3")}
                 </p>
-                <p className="text-xs text-slate-300">
+                <p className="text-xs text-[#5a6470]">
                   {pick({ bn: "প্রপার্টি সেগমেন্ট", en: "Property Segments" })}
                 </p>
               </div>
@@ -188,15 +188,15 @@ export default function HomePage() {
 
       {/* 4. Single 5-Day Free Service Guarantee Highlight */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#5B14E6]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
+        <div className="relative overflow-hidden rounded-3xl border border-[#6D4FC2]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#5B14E6] text-white shadow-md shadow-[#5B14E6]/25">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#6D4FC2] text-white shadow-md shadow-[#6D4FC2]/25">
                 <ShieldCheck className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#5B14E6]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#5B14E6] dark:bg-violet-500/20 dark:text-violet-300">
+                  <span className="inline-flex items-center rounded-full bg-[#6D4FC2]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#6D4FC2] dark:bg-violet-500/20 dark:text-violet-300">
                     {pick({ bn: "সার্ভিস সুরক্ষা", en: "Service Protection" })}
                   </span>
                 </div>
@@ -226,7 +226,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+              <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
                 {t.home.popularEyebrow}
               </p>
               <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -252,7 +252,7 @@ export default function HomePage() {
       <section className="bg-[var(--bg-warm)] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+            <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
               {t.home.categoriesEyebrow}
             </p>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -264,14 +264,14 @@ export default function HomePage() {
             {SERVICE_CATEGORIES.map((cat) => (
               <div
                 key={cat.id}
-                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#5B14E6]/40 hover:shadow-lg"
+                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D4FC2]/40 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#5B14E6] dark:text-violet-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#6D4FC2] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
                     </div>
-                    <span className="rounded-full bg-[#0E1428] px-3 py-1 text-xs font-semibold text-white">
+                    <span className="rounded-full bg-[#232838] px-3 py-1 text-xs font-semibold text-white">
                       {fmtNum(cat.code)}
                     </span>
                   </div>
@@ -302,7 +302,7 @@ export default function HomePage() {
       {/* 8. How It Works (Compact 2x2 on mobile) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mb-6 text-center sm:mb-8">
-          <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
             {t.servicesPage.workProcessTitle}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -322,10 +322,10 @@ export default function HomePage() {
                 className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3.5 shadow-xs sm:rounded-3xl sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#5B14E6]/10 text-[#5B14E6] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#6D4FC2]/10 text-[#6D4FC2] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-display text-base font-bold text-[#5B14E6]/40 sm:text-xl dark:text-violet-400/40">
+                  <span className="font-display text-base font-bold text-[#6D4FC2]/40 sm:text-xl dark:text-violet-400/40">
                     {fmtNum(item.step)}
                   </span>
                 </div>
@@ -347,7 +347,7 @@ export default function HomePage() {
 
       {/* 10. 5-Day Guarantee Spotlight */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[#0E1428] text-white lg:grid-cols-12">
+        <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[#232838] text-white lg:grid-cols-12">
           <div className="p-7 sm:p-10 lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">
               <ShieldCheck className="h-4 w-4" aria-hidden="true" />
@@ -387,7 +387,7 @@ export default function HomePage() {
       {/* 12. Animated FAQ Section */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
             {t.home.faqEyebrow}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -400,7 +400,7 @@ export default function HomePage() {
 
       {/* 13. Bottom Conversion CTA */}
       <section className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:px-8">
-        <div className="rounded-3xl bg-[#0E1428] bg-linear-to-r from-[#0E1428] via-[#1B143D] to-[#0E1428] px-6 py-12 text-center text-white sm:px-12">
+        <div className="rounded-3xl bg-[#232838] bg-linear-to-r from-[#232838] via-[#2E2A4A] to-[#232838] px-6 py-12 text-center text-white sm:px-12">
           <p className="text-xs font-semibold tracking-wider text-violet-300 uppercase">
             One Call. Complete Property Solutions.
           </p>
@@ -415,7 +415,7 @@ export default function HomePage() {
               {t.home.heroCtaPrimary}
             </RabbitButtonLink>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#5B14E6]" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#6D4FC2]" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>
@@ -424,7 +424,7 @@ export default function HomePage() {
 
       {/* 14. Become a Technician & Technician Portal Section (Bottom of page) */}
       <section className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#5B14E6]/25 bg-linear-to-br from-[#0E1428] via-[#1B143D] to-[#2B1768] p-7 text-white shadow-xl sm:p-10">
+        <div className="relative overflow-hidden rounded-3xl border border-[#6D4FC2]/25 bg-linear-to-br from-[#232838] via-[#2E2A4A] to-[#3D3570] p-7 text-white shadow-xl sm:p-10">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">

@@ -1,72 +1,27 @@
-/* Rabbit Service – Hero Background Scene (brand #5b14e6)
-   হিরো সেকশনের ব্যাকগ্রাউন্ডের অংশ: ফ্রেম/কার্ড নেই, রাতের আকাশের সাথে মিশে থাকে। */
+/* Rabbit Service – Hero minimal scene (Figma design অনুযায়ী)
+   নরম, muted hero background; ঘর স্থির, van একবার এসে থামে। */
 
-/* হিরো সেকশনে এই ক্লাস দিন (ব্যাকগ্রাউন্ড ছবি ও ওভারলে সরিয়ে) */
 .hcb-hero{
   position:relative; overflow:hidden; isolation:isolate;
   background:
-    radial-gradient(70% 60% at 80% 70%, rgba(91,20,230,.38) 0%, rgba(91,20,230,0) 70%),
-    radial-gradient(120% 90% at 50% 0%, #3a0fa3 0%, #1b0750 55%, #0e0330 100%);
+    radial-gradient(70% 60% at 82% 72%, rgba(239,106,53,.10) 0%, rgba(239,106,53,0) 70%),
+    radial-gradient(120% 90% at 50% 0%, #fff7ef 0%, #fff4ec 55%, #fdfaf6 100%);
 }
-/* হিরোর বাকি কনটেন্ট এই ক্লাসে রাখুন যাতে অ্যানিমেশনের ওপরে থাকে */
 .hcb-content{position:relative; z-index:2}
 
-.hcb-root{--hcb-t:3s; position:relative; width:100%; aspect-ratio:960/520; overflow:hidden; pointer-events:none; z-index:0}
-.hcb-box{position:absolute; inset:0}
-.hcb-box svg{width:100%; height:100%; display:block; overflow:visible}
-.hcb-cap{opacity:0; animation:hcb-in .8s calc(var(--hcb-t) - .6s) ease forwards}
+.hcb-root{position:relative; width:100%; max-width:440px; margin:0 auto; pointer-events:none; z-index:0}
+.hcb-svg{width:100%; height:auto; display:block; overflow:visible}
 
-/* ডেস্কটপ: পুরো হিরোর পেছনে, দৃশ্য ডান-নিচে */
+/* ডেস্কটপ: হিরোর ডানদিকে, headline-এর পাশে */
 @media (min-width:1024px){
-  .hcb-root{position:absolute; inset:0; aspect-ratio:auto}
-  .hcb-box{inset:auto 0 var(--hcb-bottom,96px) 0; height:min(var(--hcb-h,68%),25vw)}
+  .hcb-root{
+    position:absolute; right:max(1.5rem, calc((100% - 80rem)/2 + 1.5rem));
+    bottom:3.5rem; width:min(44%, 600px); max-width:600px; margin:0;
+  }
 }
-/* Rabbit Service – Hero scene (brand #5b14e6). গাড়ি ঢোকে → ঘরের সামনে থামে → স্থির থাকে */
-@keyframes hcb-in{from{opacity:0}to{opacity:1}}
 
-.hcb-star{animation:hcb-tw 2.4s ease-in-out infinite}
-.hcb-star:nth-child(2n){animation-delay:.7s}.hcb-star:nth-child(3n){animation-delay:1.3s}
-@keyframes hcb-tw{0%,100%{opacity:.25}50%{opacity:1}}
-
-/* গাড়ি চলার সময় ব্যাকগ্রাউন্ড স্ক্রল করে, গাড়ি থামলে ধীরে ধীরে থেমে যায় */
-.hcb-far{animation:hcb-sf var(--hcb-t) cubic-bezier(.15,.7,.3,1) forwards}
-.hcb-near{animation:hcb-sn var(--hcb-t) cubic-bezier(.15,.7,.3,1) forwards}
-.hcb-road-dash{animation:hcb-sr var(--hcb-t) cubic-bezier(.15,.7,.3,1) forwards}
-@keyframes hcb-sf{to{transform:translateX(-480px)}}
-@keyframes hcb-sn{to{transform:translateX(-960px)}}
-@keyframes hcb-sr{to{transform:translateX(-720px)}}
-
-/* গাড়ি: ঢোকে, ব্রেক করে, থেমে যায় */
-.hcb-van{animation:hcb-drive var(--hcb-t) cubic-bezier(.16,.8,.28,1) forwards}
-@keyframes hcb-drive{0%{transform:translateX(-1500px)}84%{transform:translateX(12px)}100%{transform:translateX(0)}}
-.hcb-body{transform-origin:200px 380px; animation:hcb-bounce .3s ease-in-out 9 alternate, hcb-tilt var(--hcb-t) ease-out forwards}
-@keyframes hcb-bounce{from{transform:translateY(0)}to{transform:translateY(-2.5px)}}
-@keyframes hcb-tilt{0%,76%{rotate:0deg}86%{rotate:-1.6deg}100%{rotate:0deg}}
-.hcb-wheel{transform-box:fill-box; transform-origin:center; animation:hcb-spin var(--hcb-t) cubic-bezier(.12,.6,.3,1) forwards}
-@keyframes hcb-spin{to{transform:rotate(1800deg)}}
-.hcb-speed{opacity:0; animation:hcb-speed .5s linear 5}
-.hcb-speed:nth-child(2){animation-delay:.15s}.hcb-speed:nth-child(3){animation-delay:.3s}
-@keyframes hcb-speed{0%{transform:translateX(30px);opacity:0}30%{opacity:.8}100%{transform:translateX(-70px);opacity:0}}
-.hcb-puff{transform-box:fill-box; transform-origin:center; opacity:0; animation:hcb-puff 1s ease-out 3}
-.hcb-puff:nth-child(2){animation-delay:.33s}.hcb-puff:nth-child(3){animation-delay:.66s}
-@keyframes hcb-puff{0%{transform:translate(0,0) scale(.4);opacity:.7}100%{transform:translate(-40px,-18px) scale(1.5);opacity:0}}
-.hcb-beam{animation:hcb-beam var(--hcb-t) ease-out forwards}
-@keyframes hcb-beam{0%,70%{opacity:.95}100%{opacity:.45}}
-.hcb-brake{animation:hcb-brk var(--hcb-t) forwards}
-@keyframes hcb-brk{0%,78%{fill:#ff4d6d;filter:none}86%,100%{fill:#ff2d55;filter:drop-shadow(0 0 6px #ff2d55)}}
-
-/* ঘর + ঘড়ি */
-.hcb-house{opacity:0; transform:translateY(24px); animation:hcb-pop .8s .1s cubic-bezier(.2,1.2,.3,1) forwards}
-@keyframes hcb-pop{to{opacity:1; transform:none}}
-.hcb-hand{transform-origin:758px 190px; animation:hcb-hand 2.4s linear infinite}
-.hcb-hand-s{transform-origin:758px 190px; animation:hcb-hand 12s linear infinite}
-@keyframes hcb-hand{to{transform:rotate(360deg)}}
-.hcb-window{animation:hcb-glow var(--hcb-t) ease-out forwards}
-@keyframes hcb-glow{0%,78%{fill:#2a1670}100%{fill:#ffd88a}}
-.hcb-badge{opacity:0; transform:scale(.4); transform-box:fill-box; transform-origin:center; animation:hcb-badge .5s calc(var(--hcb-t) - .1s) cubic-bezier(.2,1.6,.4,1) forwards}
-@keyframes hcb-badge{to{opacity:1; transform:scale(1)}}
-.hcb-check{stroke-dasharray:60; stroke-dashoffset:60; animation:hcb-draw .5s calc(var(--hcb-t) + .1s) ease-out forwards}
-@keyframes hcb-draw{to{stroke-dashoffset:0}}
+.hcb-wheel{transform-box:fill-box; transform-origin:center; animation:hcb-spin 2.6s cubic-bezier(.12,.6,.3,1) forwards}
+@keyframes hcb-spin{to{transform:rotate(1080deg)}}
 
 @media (prefers-reduced-motion:reduce){
   .hcb-root *{animation-duration:.01s !important; animation-delay:0s !important; animation-iteration-count:1 !important}

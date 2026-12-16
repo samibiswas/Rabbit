@@ -94,8 +94,8 @@ export function Header() {
                   href={item.href}
                   className={`rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-[#5B14E6] text-white shadow-xs dark:bg-violet-600"
-                      : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[#5B14E6] dark:hover:text-violet-300"
+                      ? "bg-[#6D4FC2] text-white shadow-xs dark:bg-violet-600"
+                      : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] hover:text-[#6D4FC2] dark:hover:text-violet-300"
                   }`}
                 >
                   {item.label}
@@ -132,7 +132,7 @@ export function Header() {
                   }`}
                 />
                 <span
-                  className={`h-[2px] rounded-full bg-[#5B14E6] transition-all duration-300 dark:bg-violet-400 ${
+                  className={`h-[2px] rounded-full bg-[#6D4FC2] transition-all duration-300 dark:bg-violet-400 ${
                     drawerOpen ? "w-0 opacity-0" : "w-3.5 opacity-100"
                   }`}
                 />
@@ -210,7 +210,7 @@ export function Header() {
                     drawerOpen ? "translate-x-0 opacity-100" : "translate-x-4 opacity-0"
                   } ${
                     active
-                      ? "bg-[#5B14E6] text-white shadow-sm dark:bg-violet-600"
+                      ? "bg-[#6D4FC2] text-white shadow-sm dark:bg-violet-600"
                       : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
                   }`}
                 >
@@ -235,7 +235,7 @@ export function Header() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline w-full text-sm"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#5B14E6] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#6D4FC2] dark:text-violet-400" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>

@@ -29,7 +29,7 @@ export default function TeamPage() {
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <div className="mb-6">
-        <p className="text-xs font-bold tracking-wider text-[#5B14E6] uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-wider text-[#6D4FC2] uppercase dark:text-violet-300">
           {t.nav.team}
         </p>
         <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -66,18 +66,18 @@ export default function TeamPage() {
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.35, delay: idx * 0.05 }}
-            className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#5B14E6]/40 hover:shadow-xl"
+            className="group flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#6D4FC2]/40 hover:shadow-xl"
           >
             <div>
               {/* Avatar + Header */}
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3.5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-[#7C3AED] to-[#5B14E6] text-white shadow-md">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-linear-to-br from-[#7A5FC7] to-[#6D4FC2] text-white shadow-md">
                     <UserRound className="h-7 w-7" aria-hidden="true" />
                   </div>
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-bold text-[#5B14E6] dark:text-violet-300">
+                      <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-bold text-[#6D4FC2] dark:text-violet-300">
                         {member.id}
                       </span>
                       {SITE_CONFIG.isDemo && (
@@ -101,7 +101,7 @@ export default function TeamPage() {
                 {member.skills.map((skill, sIdx) => (
                   <span
                     key={sIdx}
-                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[#5B14E6] dark:text-violet-300"
+                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-medium text-[#6D4FC2] dark:text-violet-300"
                   >
                     {pick(skill)}
                   </span>
@@ -121,7 +121,7 @@ export default function TeamPage() {
                     : pick({ bn: "সম্পন্ন কাজ", en: "jobs" })}
                 </p>
                 <p className="flex items-start gap-1.5">
-                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#5B14E6]" aria-hidden="true" />
+                  <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#6D4FC2]" aria-hidden="true" />
                   <span>{pick(member.areas)}</span>
                 </p>
               </div>
