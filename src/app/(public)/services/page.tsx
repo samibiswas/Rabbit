@@ -33,12 +33,18 @@ function ServicesCatalogContent() {
   const { locale, t, pick } = useI18n();
   const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
 
+  const legacyPropertyToCategory: Record<string, ServiceCategoryId> = {
+    residential: "home-repair-care",
+    commercial: "property-maintenance-support",
+    "new-construction": "new-construction-installation",
+  };
   const validUrlCat: ServiceCategoryId | "all" =
-    urlCat && SERVICE_CATEGORIES.some((c) => c.id === urlCat) ? urlCat : "all";
-  const validUrlProp: PropertyType | "all" =
-    urlProp === "residential" || urlProp === "commercial" || urlProp === "new-construction"
-      ? urlProp
-      : "all";
+    urlCat && SERVICE_CATEGORIES.some((c) => c.id === urlCat)
+      ? urlCat
+      : urlProp && legacyPropertyToCategory[urlProp]
+        ? legacyPropertyToCategory[urlProp]
+        : "all";
+  const validUrlProp: PropertyType | "all" = "all";
 
   const [selectedCategory, setSelectedCategory] = useState<ServiceCategoryId | "all">(validUrlCat);
   const [selectedProperty, setSelectedProperty] = useState<PropertyType | "all">(validUrlProp);
@@ -142,6 +148,19 @@ function ServicesCatalogContent() {
         <p className="mt-2 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
           {t.servicesPage.subtitle}
         </p>
+        {activeCategoryObj && (
+          <div className="mt-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4">
+            <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
+              {fmtNum(activeCategoryObj.code)}. {pick(activeCategoryObj.title)}
+            </h2>
+            <p className="mt-1 text-sm font-semibold text-[#8668e6] dark:text-violet-300">
+              {pick(activeCategoryObj.subtitle)}
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
+              {pick(activeCategoryObj.description)}
+            </p>
+          </div>
+        )}
       </div>
 
       {/* Filters */}
@@ -166,19 +185,21 @@ function ServicesCatalogContent() {
             {(
               [
                 { id: "all", label: t.common.allCategories, icon: Filter },
-                { id: "residential", label: t.propertyTypes.residential, icon: Home },
-                { id: "commercial", label: t.propertyTypes.commercial, icon: Building2 },
-                { id: "new-construction", label: t.propertyTypes["new-construction"], icon: HardHat },
+                ...SERVICE_CATEGORIES.map((cat) => ({
+                  id: cat.id,
+                  label: `${fmtNum(cat.code)}. ${pick(cat.title)}`,
+                  icon: cat.id === "home-repair-care" ? Home : cat.id === "property-maintenance-support" ? Building2 : HardHat,
+                })),
               ] as const
-            ).map((prop) => {
-              const Icon = prop.icon;
-              const active = selectedProperty === prop.id;
-              const count = propertyCounts[prop.id];
+            ).map((cat) => {
+              const Icon = cat.icon;
+              const active = selectedCategory === cat.id;
+              const count = categoryCounts[cat.id] ?? 0;
               return (
                 <button
-                  key={prop.id}
+                  key={cat.id}
                   type="button"
-                  onClick={() => handlePropertySelect(prop.id)}
+                  onClick={() => handleCategorySelect(cat.id as ServiceCategoryId | "all")}
                   aria-pressed={active}
                   className={`${
                     active ? "rabbit-btn" : "rabbit-btn-outline"
@@ -186,7 +207,7 @@ function ServicesCatalogContent() {
                 >
                   <Icon className="rabbit-btn-icon h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                   <span>
-                    {prop.label} ({fmtNum(count)})
+                    {cat.label} ({fmtNum(count)})
                   </span>
                 </button>
               );

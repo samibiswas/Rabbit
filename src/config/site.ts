@@ -14,7 +14,8 @@ export const SITE_CONFIG = {
   taglines: [
     "আপনার প্রয়োজনে, আমরা হাজির",
     "Your Home, Our Responsibility",
-    "One Call. Complete Property Solutions",
+    "একটি কলেই, সম্পত্তির সকল সমাধান।",
+    "One Call. Complete Property Solutions.",
     "Everything Your Home Needs.",
   ],
   demoNotice: {

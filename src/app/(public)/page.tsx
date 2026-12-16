@@ -39,7 +39,7 @@ export default function HomePage() {
         en: "What services does Rabbit Service provide?",
       },
       a: {
-        bn: "আমরা আবাসিক, কমার্শিয়াল ও নতুন নির্মিত প্রপার্টির জন্য এসি, ফ্রিজ, ইলেকট্রিক্যাল, প্লাম্বিং, গ্যাস স্টোভ, লক, গ্লাস, স্যানিটারি, ওয়াটার পিউরিফায়ার, ক্লিনিং, রিলোকেশন, পেইন্টিং, ইন্টেরিয়র ও কনস্ট্রাকশন টেকনিক্যাল সেবা প্রদান করি।",
+        bn: "আমাদের সেবাসমূহ তিন ক্যাটাগরিতে: ০১. বাড়ির মেরামত ও যত্ন, ০২. বাড়ি ও অফিসের পরিচর্যা ও রক্ষণাবেক্ষণ, ০৩. নতুন নির্মাণ ও স্থাপনাসেবা। একটি কলেই, সম্পত্তির সকল সমাধান।",
         en: "We provide AC, refrigerator, electrical, plumbing, gas stove, door lock, glass, sanitary, water purifier, cleaning, relocation, painting, interior, and construction-related technical services.",
       },
     },
@@ -279,15 +279,17 @@ export default function HomePage() {
                   <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)]">
                     {pick(cat.title)}
                   </h3>
-                  <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-1.5 text-sm font-semibold text-[#8668e6] dark:text-violet-300">
+                    {pick(cat.subtitle)}
+                  </p>
+                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {pick(cat.description)}
                   </p>
                   <div className="mt-4 flex flex-wrap gap-1.5">
                     {SERVICES.filter((sv) => sv.categoryId === cat.id)
-                      .slice(0, 5)
                       .map((sv) => (
                         <span key={sv.slug} className="rounded-full bg-[#8668e6]/10 px-2.5 py-1 text-[11px] font-semibold text-[#7557d9] dark:text-violet-200">
-                          {pick(sv.title)}
+                          {pick(sv.chipLabel ?? sv.title)}
                         </span>
                       ))}
                   </div>
@@ -295,13 +297,13 @@ export default function HomePage() {
 
                 <div className="mt-6">
                   <RabbitButtonLink
-                    href={`/services?property=${["residential", "commercial", "new-construction"][i]}`}
+                    href={`/services?category=${cat.id}`}
                     icon={ArrowRight}
                     className="w-full !text-xs"
                   >
                     {pick({
-                      bn: `${pick(cat.title).split(" (")[0]} সার্ভিসগুলো দেখুন`,
-                      en: `View ${pick(cat.title)} Services`,
+                      bn: "এই ক্যাটাগরির সেবাগুলো দেখুন",
+                      en: "View Services in This Category",
                     })}
                   </RabbitButtonLink>
                 </div>
