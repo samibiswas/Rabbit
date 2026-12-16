@@ -40,7 +40,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
     <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
       <Link
         href="/team"
-        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
+        className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#7a5ae0] hover:underline dark:text-violet-300"
       >
         <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
         <span>{pick({ bn: "সকল টেকনিশিয়ান", en: "All Technicians" })}</span>
@@ -56,9 +56,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
         <div className="bg-[#232838] bg-linear-to-r from-[#232838] via-[#2E2A4A] to-[#3D3570] px-6 py-8 text-white sm:px-8">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
-              <div className="flex h-18 w-18 shrink-0 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white backdrop-blur-xs">
-                <UserRound className="h-9 w-9" aria-hidden="true" />
-              </div>
+              <img src={`/images/team/${member.id}.svg`} alt={pick(member.name)} className="h-20 w-20 shrink-0 rounded-2xl object-cover ring-2 ring-white/40" />
               <div>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="rounded-md bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold">
@@ -124,7 +122,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <Briefcase className="h-4 w-4 text-[#8668e6]" aria-hidden="true" />
+                <Briefcase className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
                 <span>{pick({ bn: "অভিজ্ঞতা", en: "Experience" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -134,7 +132,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <Calendar className="h-4 w-4 text-[#8668e6]" aria-hidden="true" />
+                <Calendar className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
                 <span>{pick({ bn: "যোগদানের তারিখ", en: "Joined Date" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -144,7 +142,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
-                <CheckCircle2 className="h-4 w-4 text-[#8668e6]" aria-hidden="true" />
+                <CheckCircle2 className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
                 <span>{pick({ bn: "সম্পন্ন কাজ (ডেমো)", en: "Completed Jobs (Demo)" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
@@ -163,7 +161,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                 {member.skills.map((skill, idx) => (
                   <span
                     key={idx}
-                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[#8668e6] dark:text-violet-300"
+                    className="rounded-full bg-[var(--bg-subtle)] px-3 py-1 text-xs font-semibold text-[#7a5ae0] dark:text-violet-300"
                   >
                     {pick(skill)}
                   </span>
@@ -176,7 +174,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                 {pick({ bn: "সেবা এলাকা", en: "Service Areas" })}
               </h2>
               <p className="mt-3 flex items-start gap-2 text-sm text-[var(--text-muted)]">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#8668e6]" aria-hidden="true" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ae0]" aria-hidden="true" />
                 <span>{pick(member.areas)}</span>
               </p>
             </div>
@@ -189,7 +187,7 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
               <span>{pick({ bn: "এই টেকনিশিয়ান বুক করুন", en: "Book This Technician" })}</span>
             </Link>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#8668e6]" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
               <span>
                 {pick({ bn: "অফিস ভেরিফিকেশন কল", en: "Office Verification Call" })} (
                 {SITE_CONFIG.contact.phoneDisplay})

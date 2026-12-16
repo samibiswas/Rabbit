@@ -22,7 +22,7 @@ function RouteProgressInner() {
       aria-hidden="true"
     >
       <div
-        className={`h-full bg-linear-to-r from-[#8668e6] via-fuchsia-500 to-violet-400 shadow-[0_0_10px_rgba(109,79,194,0.7)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`h-full bg-linear-to-r from-[#7a5ae0] via-fuchsia-500 to-violet-400 shadow-[0_0_10px_rgba(109,79,194,0.7)] transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           active ? "w-full opacity-100" : "w-0 opacity-0"
         }`}
       />

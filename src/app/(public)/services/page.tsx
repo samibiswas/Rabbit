@@ -139,7 +139,7 @@ function ServicesCatalogContent() {
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       {/* Header */}
       <div className="mb-8">
-        <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
           {t.servicesPage.eyebrow}
         </p>
         <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -153,9 +153,6 @@ function ServicesCatalogContent() {
             <h2 className="font-display text-lg font-bold text-[var(--text-primary)]">
               {fmtNum(activeCategoryObj.code)}. {pick(activeCategoryObj.title)}
             </h2>
-            <p className="mt-1 text-sm font-semibold text-[#8668e6] dark:text-violet-300">
-              {pick(activeCategoryObj.subtitle)}
-            </p>
             <p className="mt-1 text-sm leading-relaxed text-[var(--text-muted)]">
               {pick(activeCategoryObj.description)}
             </p>
@@ -203,9 +200,9 @@ function ServicesCatalogContent() {
                   aria-pressed={active}
                   className={`${
                     active ? "rabbit-btn" : "rabbit-btn-outline"
-                  } !rounded-xl !px-3.5 !py-2 text-xs`}
+                  } !rounded-xl !px-4 !py-2.5 text-sm font-bold sm:!px-3.5 sm:!py-2 sm:text-xs`}
                 >
-                  <Icon className="rabbit-btn-icon h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+                  <Icon className="rabbit-btn-icon h-4 w-4 shrink-0 sm:h-3.5 sm:w-3.5" aria-hidden="true" />
                   <span>
                     {cat.label} ({fmtNum(count)})
                   </span>
@@ -230,7 +227,7 @@ function ServicesCatalogContent() {
           <button
             type="button"
             onClick={resetAllFilters}
-            className="inline-flex items-center gap-1.5 font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
+            className="inline-flex items-center gap-1.5 font-semibold text-[#7a5ae0] hover:underline dark:text-violet-300"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             <span>{t.common.resetFilters}</span>
@@ -262,7 +259,7 @@ function ServicesCatalogContent() {
       {/* Service Details, Standards & Guarantee Info */}
       <section className="mt-14 space-y-6 rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs sm:p-8">
         <div>
-          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
             {pick({ bn: "সার্ভিস বিস্তারিত ও মানদণ্ড", en: "Service Details & Standards" })}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)]">
@@ -320,7 +317,7 @@ function ServicesCatalogContent() {
                 key={idx}
                 className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4"
               >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#8668e6]/10 text-[#8668e6] dark:text-violet-300">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#7a5ae0]/10 text-[#7a5ae0] dark:text-violet-300">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <h3 className="font-display mt-3 text-sm font-bold text-[var(--text-primary)]">
@@ -335,7 +332,7 @@ function ServicesCatalogContent() {
         </div>
 
         <div className="flex items-start gap-3 rounded-2xl bg-[var(--bg-subtle)] p-4 text-xs text-[var(--text-muted)]">
-          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#8668e6] dark:text-violet-300" aria-hidden="true" />
+          <Sparkles className="mt-0.5 h-4 w-4 shrink-0 text-[#7a5ae0] dark:text-violet-300" aria-hidden="true" />
           <p>
             {pick({
               bn: "টিপস: যেকোনো সার্ভিস কার্ডের 'বিস্তারিত দেখুন' বাটনে ক্লিক করলে ওই সার্ভিসের সম্পূর্ণ কাজের তালিকা, আনুমানিক সময় এবং শর্তাবলি দেখতে পারবেন।",

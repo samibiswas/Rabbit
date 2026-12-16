@@ -68,7 +68,7 @@ function AdminBookingsInner({
             onClick={() => setViewMode("cards")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
               viewMode === "cards"
-                ? "bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300"
+                ? "bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300"
                 : "text-[var(--text-muted)]"
             }`}
           >
@@ -80,7 +80,7 @@ function AdminBookingsInner({
             onClick={() => setViewMode("table")}
             className={`inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold ${
               viewMode === "table"
-                ? "bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300"
+                ? "bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300"
                 : "text-[var(--text-muted)]"
             }`}
           >
@@ -113,7 +113,7 @@ function AdminBookingsInner({
             onClick={() => setStatusFilter("all")}
             className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
               statusFilter === "all"
-                ? "bg-[#8668e6] text-white"
+                ? "bg-[#7a5ae0] text-white"
                 : "bg-[var(--bg-page)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
             }`}
           >
@@ -126,7 +126,7 @@ function AdminBookingsInner({
               onClick={() => setStatusFilter(s)}
               className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors ${
                 statusFilter === s
-                  ? "bg-[#8668e6] text-white"
+                  ? "bg-[#7a5ae0] text-white"
                   : "bg-[var(--bg-page)] text-[var(--text-muted)] hover:text-[var(--text-primary)]"
               }`}
             >
@@ -159,12 +159,12 @@ function AdminBookingsInner({
             return (
               <article
                 key={b.booking_id}
-                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#8668e6]/40 hover:shadow-md"
+                className="group flex flex-col justify-between rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-[#7a5ae0]/40 hover:shadow-md"
               >
                 <div>
                   <div className="flex items-start justify-between gap-2">
                     <div className="flex items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
                         <ServiceIcon name={srv?.iconName || "Wrench"} className="h-5 w-5" />
                       </div>
                       <div className="min-w-0">
@@ -192,7 +192,7 @@ function AdminBookingsInner({
                   <Link
                     href={`/admin/bookings/${encodeURIComponent(b.booking_id)}`}
                     aria-label={`Open ${b.booking_id}`}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors group-hover:border-[#8668e6] group-hover:bg-[#8668e6] group-hover:text-white"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] transition-colors group-hover:border-[#7a5ae0] group-hover:bg-[#7a5ae0] group-hover:text-white"
                   >
                     <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                   </Link>
@@ -218,7 +218,7 @@ function AdminBookingsInner({
             <tbody className="divide-y divide-[var(--border-color)]">
               {filtered.map((b) => (
                 <tr key={b.booking_id} className="hover:bg-[var(--bg-subtle)]/40">
-                  <td className="py-3 pr-4 font-mono text-xs font-bold text-[#8668e6] dark:text-violet-300">
+                  <td className="py-3 pr-4 font-mono text-xs font-bold text-[#7a5ae0] dark:text-violet-300">
                     {b.booking_id}
                   </td>
                   <td className="py-3 pr-4 font-medium text-[var(--text-primary)]">
@@ -237,7 +237,7 @@ function AdminBookingsInner({
                   <td className="py-3 text-right">
                     <Link
                       href={`/admin/bookings/${encodeURIComponent(b.booking_id)}`}
-                      className="text-xs font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
+                      className="text-xs font-semibold text-[#7a5ae0] hover:underline dark:text-violet-300"
                     >
                       {t.common.viewDetails}
                     </Link>

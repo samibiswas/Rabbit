@@ -226,7 +226,7 @@ export function TechnicianPortalClient({
                     onClick={() => setActiveTab(item.id)}
                     className={`flex shrink-0 items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-xs font-semibold transition-colors lg:w-full ${
                       active
-                        ? "bg-[#8668e6] text-white shadow-xs"
+                        ? "bg-[#7a5ae0] text-white shadow-xs"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
                     }`}
                   >
@@ -266,7 +266,7 @@ export function TechnicianPortalClient({
                 <h1 className="font-display text-lg font-bold text-[var(--text-primary)]">
                   {tech.name}
                 </h1>
-                <span className="rounded-full bg-[#8668e6]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#8668e6] dark:bg-violet-500/20 dark:text-violet-300">
+                <span className="rounded-full bg-[#7a5ae0]/10 px-2.5 py-0.5 font-mono text-[11px] font-bold text-[#7a5ae0] dark:bg-violet-500/20 dark:text-violet-300">
                   {tech.id}
                 </span>
                 <span
@@ -381,7 +381,7 @@ export function TechnicianPortalClient({
                           <span className="text-xs font-medium text-[var(--text-muted)]">
                             {pick(kpi.label)}
                           </span>
-                          <Icon className="h-4 w-4 text-[#8668e6] dark:text-violet-300" aria-hidden="true" />
+                          <Icon className="h-4 w-4 text-[#7a5ae0] dark:text-violet-300" aria-hidden="true" />
                         </div>
                         <p className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
                           {kpi.val}
@@ -400,7 +400,7 @@ export function TechnicianPortalClient({
                     <button
                       type="button"
                       onClick={() => setActiveTab("jobs")}
-                      className="text-xs font-semibold text-[#8668e6] hover:underline dark:text-violet-300"
+                      className="text-xs font-semibold text-[#7a5ae0] hover:underline dark:text-violet-300"
                     >
                       {pick({ bn: "সব কাজ দেখুন →", en: "View All Jobs →" })}
                     </button>
@@ -426,7 +426,7 @@ export function TechnicianPortalClient({
                         >
                           <div>
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-xs font-bold text-[#8668e6] dark:text-violet-300">
+                              <span className="font-mono text-xs font-bold text-[#7a5ae0] dark:text-violet-300">
                                 {job.booking_id}
                               </span>
                               <StatusBadge status={job.status} />
@@ -497,7 +497,7 @@ export function TechnicianPortalClient({
                         >
                           <div>
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-xs font-bold text-[#8668e6] dark:text-violet-300">
+                              <span className="font-mono text-xs font-bold text-[#7a5ae0] dark:text-violet-300">
                                 {job.booking_id}
                               </span>
                               <StatusBadge status={job.status} />
@@ -518,7 +518,7 @@ export function TechnicianPortalClient({
                                 <span>•</span>
                                 <a
                                   href={`tel:${job.phone}`}
-                                  className="inline-flex items-center gap-1 text-[#8668e6] hover:underline dark:text-violet-300"
+                                  className="inline-flex items-center gap-1 text-[#7a5ae0] hover:underline dark:text-violet-300"
                                 >
                                   <Phone className="h-3 w-3" aria-hidden="true" />
                                   {job.phone}
@@ -642,7 +642,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(workingDays, setWorkingDays, day)}
                           className={`rounded-xl border px-3.5 py-2 text-xs font-semibold ${
                             active
-                              ? "border-[#8668e6] bg-[#8668e6] text-white"
+                              ? "border-[#7a5ae0] bg-[#7a5ae0] text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >
@@ -679,7 +679,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(areas, setAreas, area.en)}
                           className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
                             active
-                              ? "border-[#8668e6] bg-[#8668e6] text-white"
+                              ? "border-[#7a5ae0] bg-[#7a5ae0] text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >
@@ -782,7 +782,7 @@ export function TechnicianPortalClient({
                           onClick={() => toggleArr(skills, setSkills, s.slug)}
                           className={`rounded-full border px-3 py-1.5 text-xs font-medium ${
                             active
-                              ? "border-[#8668e6] bg-[#8668e6] text-white"
+                              ? "border-[#7a5ae0] bg-[#7a5ae0] text-white"
                               : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-muted)]"
                           }`}
                         >

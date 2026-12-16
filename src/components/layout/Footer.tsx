@@ -92,7 +92,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#8668e6] hover:bg-[#8668e6] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ae0] hover:bg-[#7a5ae0] hover:text-white"
                 >
                   <Facebook className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -101,7 +101,7 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#8668e6] hover:bg-[#8668e6] hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ae0] hover:bg-[#7a5ae0] hover:text-white"
                 >
                   <Instagram className="h-4 w-4" aria-hidden="true" />
                 </a>
@@ -232,7 +232,7 @@ export function Footer() {
               href={SITE_CONFIG.contact.phoneHref}
               className="rabbit-btn-outline min-h-[48px] flex-1 whitespace-nowrap !rounded-xl !px-3 !py-2.5 text-sm"
             >
-              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#8668e6] dark:text-violet-400" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 shrink-0 text-[#7a5ae0] dark:text-violet-400" aria-hidden="true" />
               <span>{pick({ bn: "কল করুন", en: "Call Now" })}</span>
             </a>
             <Link

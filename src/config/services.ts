@@ -5,7 +5,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "home-repair-care",
     code: "01",
     title: {
-      bn: "বাড়ির মেরামত ও যত্ন (Home Repair & Care)",
+      bn: "বাড়ির মেরামত ও যত্ন",
       en: "Home Repair & Care",
     },
     subtitle: {
@@ -22,7 +22,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "property-maintenance-support",
     code: "02",
     title: {
-      bn: "বাড়ি ও অফিসের পরিচর্যা ও রক্ষণাবেক্ষণ (Property Maintenance & Support)",
+      bn: "বাড়ি ও অফিসের পরিচর্যা ও রক্ষণাবেক্ষণ",
       en: "Property Maintenance & Support",
     },
     subtitle: {
@@ -39,7 +39,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
     id: "new-construction-installation",
     code: "03",
     title: {
-      bn: "নতুন নির্মাণ ও স্থাপনাসেবা (New Construction & Installation)",
+      bn: "নতুন নির্মাণ ও স্থাপনাসেবা",
       en: "New Construction & Installation",
     },
     subtitle: {

@@ -49,7 +49,7 @@ function TrackBookingContent() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="text-center">
-        <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+        <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
           {t.tracking.eyebrow}
         </p>
         <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
@@ -147,10 +147,10 @@ function TrackBookingContent() {
             <h3 className="font-display mb-4 text-base font-bold text-[var(--text-primary)]">
               {t.tracking.timelineTitle}
             </h3>
-            <ol className="space-y-4 border-l-2 border-[#8668e6]/30 pl-5">
+            <ol className="space-y-4 border-l-2 border-[#7a5ae0]/30 pl-5">
               {result.timeline.map((evt) => (
                 <li key={evt.event_id} className="relative">
-                  <span className="absolute -left-[27px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#8668e6] text-white">
+                  <span className="absolute -left-[27px] top-1 flex h-4 w-4 items-center justify-center rounded-full bg-[#7a5ae0] text-white">
                     <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
                   </span>
                   <div className="flex flex-wrap items-center gap-2">
@@ -172,7 +172,7 @@ function TrackBookingContent() {
           </div>
 
           <div className="flex items-center gap-2 rounded-xl bg-[var(--bg-subtle)] px-4 py-3 text-xs text-[var(--text-muted)]">
-            <Lock className="h-4 w-4 shrink-0 text-[#8668e6]" aria-hidden="true" />
+            <Lock className="h-4 w-4 shrink-0 text-[#7a5ae0]" aria-hidden="true" />
             <span>{t.tracking.privacyNote}</span>
           </div>
         </div>

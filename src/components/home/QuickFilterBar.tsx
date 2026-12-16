@@ -42,7 +42,7 @@ export function QuickFilterBar() {
     <section className="relative z-30 mx-auto mt-6 max-w-6xl px-4 sm:-mt-8 sm:px-6 lg:px-8">
       <form
         onSubmit={handleSubmit}
-        className="flex flex-col gap-2.5 rounded-2xl border border-[#8668e6]/35 bg-[#232838] bg-linear-to-r from-[#232838] via-[#2E2A4A] to-[#3D3570] p-3.5 shadow-2xl sm:gap-3 sm:p-5 lg:flex-row lg:items-center"
+        className="flex flex-col gap-2.5 rounded-2xl border border-[#7a5ae0]/35 bg-[#232838] bg-linear-to-r from-[#232838] via-[#2E2A4A] to-[#3D3570] p-3.5 shadow-2xl sm:gap-3 sm:p-5 lg:flex-row lg:items-center"
       >
         <div className="shrink-0 pr-2 text-white">
           <p className="text-xs font-semibold tracking-wider text-violet-300 uppercase">

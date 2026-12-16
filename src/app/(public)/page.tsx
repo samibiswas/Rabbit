@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import {
   ArrowRight,
@@ -153,7 +154,7 @@ export default function HomePage() {
 
             <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
-                <p className="font-display text-2xl font-bold text-[#8668e6]">
+                <p className="font-display text-2xl font-bold text-[#7a5ae0]">
                   {fmtNum("21+")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -161,7 +162,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#8668e6]">
+                <p className="font-display text-2xl font-bold text-[#7a5ae0]">
                   {locale === "bn" ? "৫ দিন" : "5 Days"}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -169,7 +170,7 @@ export default function HomePage() {
                 </p>
               </div>
               <div>
-                <p className="font-display text-2xl font-bold text-[#8668e6]">
+                <p className="font-display text-2xl font-bold text-[#7a5ae0]">
                   {fmtNum("3")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
@@ -189,15 +190,15 @@ export default function HomePage() {
 
       {/* 4. Single 5-Day Free Service Guarantee Highlight */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#8668e6]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
+        <div className="relative overflow-hidden rounded-3xl border border-[#7a5ae0]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
           <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
             <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#8668e6] text-white shadow-md shadow-[#8668e6]/25">
+              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#7a5ae0] text-white shadow-md shadow-[#7a5ae0]/25">
                 <ShieldCheck className="h-7 w-7" aria-hidden="true" />
               </div>
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#8668e6]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#8668e6] dark:bg-violet-500/20 dark:text-violet-300">
+                  <span className="inline-flex items-center rounded-full bg-[#7a5ae0]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7a5ae0] dark:bg-violet-500/20 dark:text-violet-300">
                     {pick({ bn: "সার্ভিস সুরক্ষা", en: "Service Protection" })}
                   </span>
                 </div>
@@ -227,7 +228,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
             <div>
-              <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+              <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
                 {t.home.popularEyebrow}
               </p>
               <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -253,7 +254,7 @@ export default function HomePage() {
       <section className="bg-[var(--bg-warm)] py-12 sm:py-14">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8">
-            <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+            <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
               {t.home.categoriesEyebrow}
             </p>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -263,13 +264,14 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
             {SERVICE_CATEGORIES.map((cat, i) => (
-              <div
+              <Link
                 key={cat.id}
-                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#8668e6]/40 hover:shadow-lg"
+                href={`/services?category=${cat.id}`}
+                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg"
               >
                 <div>
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#8668e6] dark:text-violet-300">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
                     </div>
                     <span className="rounded-full bg-[#232838] px-3 py-1 text-xs font-semibold text-white">
@@ -279,35 +281,21 @@ export default function HomePage() {
                   <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)]">
                     {pick(cat.title)}
                   </h3>
-                  <p className="mt-1.5 text-sm font-semibold text-[#8668e6] dark:text-violet-300">
-                    {pick(cat.subtitle)}
-                  </p>
                   <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
                     {pick(cat.description)}
                   </p>
-                  <div className="mt-4 flex flex-wrap gap-1.5">
-                    {SERVICES.filter((sv) => sv.categoryId === cat.id)
-                      .map((sv) => (
-                        <span key={sv.slug} className="rounded-full bg-[#8668e6]/10 px-2.5 py-1 text-[11px] font-semibold text-[#7557d9] dark:text-violet-200">
-                          {pick(sv.chipLabel ?? sv.title)}
-                        </span>
-                      ))}
-                  </div>
                 </div>
 
                 <div className="mt-6">
-                  <RabbitButtonLink
-                    href={`/services?category=${cat.id}`}
-                    icon={ArrowRight}
-                    className="w-full !text-xs"
-                  >
+                  <span className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7a5ae0] px-5 py-3 text-xs font-bold text-white">
                     {pick({
                       bn: "এই ক্যাটাগরির সেবাগুলো দেখুন",
                       en: "View Services in This Category",
                     })}
-                  </RabbitButtonLink>
+                    <ArrowRight className="h-4 w-4" />
+                  </span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
         </div>
@@ -317,7 +305,7 @@ export default function HomePage() {
       {/* 8. How It Works (Compact 2x2 on mobile) */}
       <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
         <div className="mb-6 text-center sm:mb-8">
-          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
             {t.servicesPage.workProcessTitle}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -337,10 +325,10 @@ export default function HomePage() {
                 className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3.5 shadow-xs sm:rounded-3xl sm:p-6"
               >
                 <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#8668e6]/10 text-[#8668e6] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#7a5ae0]/10 text-[#7a5ae0] sm:h-11 sm:w-11 sm:rounded-2xl dark:text-violet-300">
                     <Icon className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden="true" />
                   </div>
-                  <span className="font-display text-base font-bold text-[#8668e6]/40 sm:text-xl dark:text-violet-400/40">
+                  <span className="font-display text-base font-bold text-[#7a5ae0]/40 sm:text-xl dark:text-violet-400/40">
                     {fmtNum(item.step)}
                   </span>
                 </div>
@@ -402,7 +390,7 @@ export default function HomePage() {
       {/* 12. Animated FAQ Section */}
       <section className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="mb-8 text-center">
-          <p className="text-xs font-bold tracking-wider text-[#8668e6] uppercase dark:text-violet-300">
+          <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
             {t.home.faqEyebrow}
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
@@ -430,7 +418,7 @@ export default function HomePage() {
               {t.home.heroCtaPrimary}
             </RabbitButtonLink>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
-              <Phone className="rabbit-btn-icon h-4 w-4 text-[#8668e6]" aria-hidden="true" />
+              <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
               <span>{SITE_CONFIG.contact.phoneDisplay}</span>
             </a>
           </div>
