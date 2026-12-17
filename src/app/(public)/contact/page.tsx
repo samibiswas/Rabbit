@@ -18,8 +18,8 @@ export default function ContactPage() {
   const { t, pick } = useI18n();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-      <div className="mb-10">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
+      <div className="mb-6 sm:mb-10">
         <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
           {t.nav.contact}
         </p>
@@ -36,63 +36,63 @@ export default function ContactPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         {/* Contact Cards */}
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-7">
           <a
             href={SITE_CONFIG.contact.phoneHref}
-            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#7a5ae0]/50 hover:shadow-md"
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 flex items-center gap-3 shadow-xs transition-all hover:border-[#7a5ae0]/50 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
               <Phone className="h-5 w-5" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">
+            <div><p className="text-xs font-semibold text-[var(--text-muted)]">
               {t.nav.callForService}
             </p>
             <p className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
               {SITE_CONFIG.contact.phoneDisplay}
-            </p>
+            </p></div>
           </a>
 
           <a
             href={SITE_CONFIG.contact.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md"
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 flex items-center gap-3 shadow-xs transition-all hover:border-emerald-500/50 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/50 dark:text-emerald-300">
               <MessageCircle className="h-5 w-5" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">WhatsApp</p>
+            <div><p className="text-xs font-semibold text-[var(--text-muted)]">WhatsApp</p>
             <p className="font-display mt-1 text-xl font-bold text-[var(--text-primary)]">
               {SITE_CONFIG.contact.whatsappDisplay}
-            </p>
+            </p></div>
           </a>
 
           <a
             href={`mailto:${SITE_CONFIG.contact.email}`}
-            className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all hover:border-[#7a5ae0]/50 hover:shadow-md"
+            className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 flex items-center gap-3 shadow-xs transition-all hover:border-[#7a5ae0]/50 hover:shadow-md"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
               <Mail className="h-5 w-5" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">Email</p>
+            <div><p className="text-xs font-semibold text-[var(--text-muted)]">Email</p>
             <p className="font-display mt-1 text-lg font-bold text-[var(--text-primary)]">
               {SITE_CONFIG.contact.email}
-            </p>
+            </p></div>
           </a>
 
-          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs">
-            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 flex items-center gap-3 shadow-xs">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
               <Clock className="h-5 w-5" aria-hidden="true" />
             </div>
-            <p className="mt-4 text-xs font-semibold text-[var(--text-muted)]">
+            <div><p className="text-xs font-semibold text-[var(--text-muted)]">
               {pick({ bn: "সেবার সময়", en: "Service Hours" })}
             </p>
             <p className="font-display mt-1 text-base font-bold text-[var(--text-primary)]">
               {pick(SITE_CONFIG.contact.hours)}
-            </p>
+            </p></div>
           </div>
 
-          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs sm:col-span-2">
+          <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 shadow-xs sm:col-span-2">
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-[#7a5ae0]" aria-hidden="true" />
               <div>

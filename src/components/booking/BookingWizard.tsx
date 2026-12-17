@@ -730,31 +730,28 @@ export function BookingWizard() {
                         {t.booking.selectCategory} *
                       </label>
                       <div className="relative">
-                        <div className="no-scrollbar flex snap-x gap-2 overflow-x-auto pr-8 pb-1 sm:grid sm:grid-cols-3 sm:gap-2.5 sm:overflow-visible sm:pr-0 sm:pb-0">
+                        <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
                           {SERVICE_CATEGORIES.map((cat) => (
                             <button
                               key={cat.id}
                               type="button"
                               onClick={() => handleCategoryChange(cat.id)}
-                              className={`shrink-0 snap-start rounded-2xl border px-3.5 py-2.5 text-left transition-all sm:p-3.5 ${
+                              className={`rounded-2xl border px-2 py-2.5 text-center transition-all sm:p-3.5 sm:text-left ${
                                 categoryId === cat.id
-                                  ? "border-[#7a5ae0] bg-[var(--bg-subtle)] ring-1 ring-[#7a5ae0]"
+                                  ? "border-[#7a5ae0] bg-[#7a5ae0] text-white shadow-sm"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
                               }`}
                             >
-                              <span className="block text-[10px] font-bold text-[#7a5ae0] dark:text-violet-300">
+                              <span className={`block text-[10px] font-bold ${categoryId===cat.id?"text-white/85":"text-[#7a5ae0] dark:text-violet-300"}`}>
                                 CAT {fmtNum(cat.code)}
                               </span>
-                              <span className="mt-0.5 block whitespace-nowrap text-xs font-bold text-[var(--text-primary)] sm:whitespace-normal">
-                                {pick(cat.title)}
+                              <span className={`mt-0.5 block text-[11px] font-bold leading-snug sm:text-xs ${categoryId===cat.id?"text-white":"text-[var(--text-primary)]"}`}>
+                                <span className="sm:hidden">{pick(cat.id==="home-repair-care"?{bn:"মেরামত ও টেকনিক্যাল",en:"Repair"}:cat.id==="property-maintenance-support"?{bn:"ক্লিনিং ও মেইনটেন্যান্স",en:"Cleaning"}:{bn:"নির্মাণ ও ইন্টেরিয়র",en:"Construction"})}</span>
+                                <span className="hidden sm:inline">{pick(cat.title)}</span>
                               </span>
                             </button>
                           ))}
                         </div>
-                        <div
-                          className="pointer-events-none absolute top-0 right-0 bottom-1 w-8 bg-linear-to-l from-[var(--bg-surface)] to-transparent sm:hidden"
-                          aria-hidden="true"
-                        />
                       </div>
                     </div>
 
@@ -773,7 +770,7 @@ export function BookingWizard() {
                               onClick={() => setServiceSlug(srv.slug)}
                               className={`flex min-h-[56px] items-center justify-between gap-3 rounded-2xl border p-3.5 text-left transition-all ${
                                 active
-                                  ? "border-[#7a5ae0] bg-[var(--bg-subtle)] ring-1 ring-[#7a5ae0]"
+                                  ? "border-[#7a5ae0] bg-[#7a5ae0] text-white shadow-sm"
                                   : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
                               }`}
                             >
@@ -787,7 +784,7 @@ export function BookingWizard() {
                                   </span>
                                   <span className="mt-1 block text-[11px] font-semibold text-[#7a5ae0] dark:text-violet-300">
                                     {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
-                                    {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+                                    
                                   </span>
                                 </div>
                               </div>
@@ -837,7 +834,7 @@ export function BookingWizard() {
                           </p>
                           <p className="text-[11px] font-semibold text-[#7a5ae0] dark:text-violet-300">
                             {t.common.startingFrom} {selectedService.demoStartingPriceBdt}{" "}
-                            {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+                            
                           </p>
                         </div>
                       </div>

@@ -97,7 +97,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
             <div className="mt-6 grid grid-cols-3 gap-3 text-center">
               <div className="rounded-2xl bg-[var(--bg-subtle)] px-2 py-3">
                 <Wallet className="mx-auto h-5 w-5 text-[#7a5ae0]" aria-hidden="true" />
-                <p className="mt-1 text-sm font-bold text-[var(--text-primary)]">{service.demoStartingPriceBdt}{SITE_CONFIG.isDemo ? ` ${t.common.demoLabel}` : ""}</p>
+                <p className="mt-1 text-sm font-bold text-[var(--text-primary)]">{service.demoStartingPriceBdt}</p>
                 <p className="text-[11px] text-[var(--text-muted)]">{t.common.startingFrom}</p>
               </div>
               <div className="rounded-2xl bg-[var(--bg-subtle)] px-2 py-3">

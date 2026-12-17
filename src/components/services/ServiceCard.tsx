@@ -117,7 +117,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
             <span className="font-semibold text-[#7a5ae0] dark:text-violet-300">
               {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
-              {SITE_CONFIG.isDemo ? t.common.demoLabel : ""}
+              
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7a5ae0]/10 px-3 py-1 text-[12px] font-semibold tracking-wide text-[#7557d9] ring-1 ring-[#7a5ae0]/20 dark:bg-violet-400/10 dark:text-violet-200">
               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
