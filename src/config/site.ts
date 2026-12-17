@@ -19,8 +19,8 @@ export const SITE_CONFIG = {
     "Everything Your Home Needs.",
   ],
   demoNotice: {
-    bn: "নমুনা মূল্য ও ডেমো প্রোফাইল প্রদর্শিত | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
-    en: "Sample prices & demo profiles shown | Repair • Maintenance • Technical Construction | 5-Day Free Service Guarantee",
+    bn: "নমুনা মূল্য প্রদর্শিত | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
+    en: "Sample prices shown | Repair • Maintenance • Technical Construction | 5-Day Free Service Guarantee",
   } satisfies LocalizedText,
   // আসল contact details (owner-confirmed)
   contact: {
@@ -55,24 +55,24 @@ export const SITE_CONFIG = {
   },
   guarantee: {
     title: {
-      bn: "৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
-      en: "5-Day Free Service Guarantee",
+      bn: "৫ দিনের সার্ভিস গ্যারান্টি",
+      en: "5-Day Service Guarantee",
     } satisfies LocalizedText,
     summary: {
-      bn: "একই সমস্যা পুনরায় দেখা দিলে শর্তসাপেক্ষে ফ্রি লেবার সার্ভিস। সার্ভিস দেওয়ার ৫ দিনের মধ্যে একই সমস্যা আবার দেখা দিলে, দুর্ঘটনা, ভুল ব্যবহার বা বাইরের কোনো ক্ষতি না হলে Rabbit Service বিনামূল্যে পুনরায় সার্ভিস দেবে। টেকনিশিয়ানের শ্রমমূল্য দিতে হবে না।",
+      bn: "Rabbit Service প্রতিটি কাজের মান নিশ্চিত করতে প্রতিশ্রুতিবদ্ধ। সার্ভিস সম্পন্ন হওয়ার পর ৫ দিনের মধ্যে একই সমস্যা পুনরায় দেখা দিলে এবং তা দুর্ঘটনাজনিত না হলে, Rabbit Service কোনো অতিরিক্ত লেবার চার্জ ছাড়াই ফলো-আপ টেকনিশিয়ান সার্ভিস প্রদান করবে।",
       en: "If the same issue recurs within five days of service completion, provided it is not caused by an accident, misuse or external damage, Rabbit Service will provide a follow-up service free of labour charges.",
     } satisfies LocalizedText,
     terms: [
       {
-        bn: "কাজের খরচ ফ্রি — টেকনিশিয়ানের শ্রমমূল্য দিতে হবে না।",
+        bn: "টেকনিশিয়ানের কাজের খরচ সম্পূর্ণ ফ্রি।",
         en: "The guarantee covers technician labour charges only.",
       },
       {
-        bn: "নতুন পার্টস/মালামালের দাম গ্রাহক দেবে।",
+        bn: "নতুন পার্টস বা মালামাল লাগলে তার দাম গ্রাহককে দিতে হবে।",
         en: "Any replacement parts or materials required will be charged separately.",
       },
       {
-        bn: "যাতায়াত খরচ গ্রাহক বহন করবে।",
+        bn: "টেকনিশিয়ানের যাতায়াত খরচ গ্রাহককে বহন করতে হবে।",
         en: "Technician transportation costs will be the customer's responsibility.",
       },
       {
@@ -80,7 +80,7 @@ export const SITE_CONFIG = {
         en: "This guarantee applies only to the same issue reported during the original service.",
       },
       {
-        bn: "দুর্ঘটনা, ভুল ব্যবহার বা বাইরের ক্ষতিতে এই গ্যারান্টি প্রযোজ্য নয়।",
+        bn: "দুর্ঘটনা, ভুল ব্যবহার বা বাইরের কোনো ক্ষতির কারণে সমস্যা হলে এই সুবিধা পাওয়া যাবে না।",
         en: "Not applicable to accidents, misuse, or external damage.",
       },
     ],

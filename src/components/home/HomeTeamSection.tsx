@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { ArrowRight, Phone, UserRound } from "lucide-react";
-import { DEMO_TEAM_MEMBERS } from "@/config/services";
+import { TEAM_MEMBERS } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import { toBnDigits } from "@/lib/numerals";
@@ -20,7 +20,7 @@ function getInitials(name: string): string {
 export function HomeTeamSection() {
   const { locale, pick } = useI18n();
   const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
-  const featured = DEMO_TEAM_MEMBERS.slice(0, 4);
+  const featured = TEAM_MEMBERS.slice(0, 4);
 
   const trackRef = useRef<HTMLDivElement>(null);
   const [scrollPct, setScrollPct] = useState(25);
@@ -40,12 +40,10 @@ export function HomeTeamSection() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4 sm:mb-8">
           <div>
             <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
-              {SITE_CONFIG.isDemo
-                ? pick({ bn: "বিশেষজ্ঞ টিম", en: "Expert Team" })
-                : pick({ bn: "বিশেষজ্ঞ টিম", en: "Expert Team" })}
+              {pick({ bn: "আমাদের দক্ষ টিম", en: "Our Skilled Team" })}
             </p>
             <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
-              {pick({ bn: "যাঁদের হাতে আপনার ঘর", en: "Specialists You Can Trust" })}
+              {pick({ bn: "আপনার আস্থা, আমাদের দায়িত্ব", en: "Your Trust, Our Responsibility" })}
             </h2>
           </div>
 

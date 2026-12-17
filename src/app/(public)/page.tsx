@@ -1,9 +1,11 @@
 "use client";
 
+import { useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import {
+  ArrowLeft,
   ArrowRight,
   CalendarCheck,
   ClipboardCheck,
@@ -32,6 +34,8 @@ export default function HomePage() {
   const { locale, t, pick } = useI18n();
   const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
   const popularServices = SERVICES.filter((s) => s.popular).slice(0, 6);
+  const popularTrackRef = useRef<HTMLDivElement>(null);
+  const scrollPopular = (dir: number) => popularTrackRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
 
   const faqs: FaqItem[] = [
     {
@@ -40,14 +44,14 @@ export default function HomePage() {
         en: "What services does Rabbit Service provide?",
       },
       a: {
-        bn: "আমাদের সেবাসমূহ তিন ক্যাটাগরিতে: ০১. বাড়ির মেরামত ও যত্ন, ০২. বাড়ি ও অফিসের পরিচর্যা ও রক্ষণাবেক্ষণ, ০৩. নতুন নির্মাণ ও স্থাপনাসেবা। একটি কলেই, সম্পত্তির সকল সমাধান।",
+        bn: "আমাদের সেবাসমূহ তিন ক্যাটাগরিতে: ০১. মেরামত ও টেকনিক্যাল সার্ভিস, ০২. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স, ০৩. নতুন নির্মাণ, রেনোভেশন ও ইন্টেরিয়র। একটি কলেই, সম্পত্তির সকল সমাধান।",
         en: "We provide AC, refrigerator, electrical, plumbing, gas stove, door lock, glass, sanitary, water purifier, cleaning, relocation, painting, interior, and construction-related technical services.",
       },
     },
     {
       q: {
-        bn: "৫ দিনের ফ্রি সার্ভিস গ্যারান্টি কীভাবে কাজ করে?",
-        en: "How does the 5-Day Free Service Guarantee work?",
+        bn: "৫ দিনের সার্ভিস গ্যারান্টি কীভাবে কাজ করে?",
+        en: "How does the 5-Day Service Guarantee work?",
       },
       a: SITE_CONFIG.guarantee.summary,
     },
@@ -67,8 +71,8 @@ export default function HomePage() {
         en: "Do you handle new construction and commercial property projects?",
       },
       a: {
-        bn: "হ্যাঁ, আমাদের 'নিউ কনস্ট্রাকশন ও ইন্সটলেশন' এবং 'প্রপার্টি মেইনটেন্যান্স ও সাপোর্ট' সেগমেন্টের মাধ্যমে সম্পূর্ণ ইলেকট্রিক্যাল, প্লাম্বিং, থাই অ্যালুমিনিয়াম, গ্লাস ও ইন্টেরিয়র ফিনিশিং কাজ করা হয়।",
-        en: "Yes. Through our New Construction & Installation and Property Maintenance segments, we handle full building wiring, plumbing, Thai aluminium, glass, and interior finishing.",
+        bn: "হ্যাঁ, আমাদের 'নতুন নির্মাণ, রেনোভেশন ও ইন্টেরিয়র' এবং 'ক্লিনিং, শিফটিং ও মেইনটেন্যান্স' ক্যাটাগরির মাধ্যমে সম্পূর্ণ ইলেকট্রিক্যাল, প্লাম্বিং, থাই অ্যালুমিনিয়াম, গ্লাস ও ইন্টেরিয়র ফিনিশিং কাজ করা হয়।",
+        en: "Yes. Through our New Construction, Renovation & Interior and Cleaning, Shifting & Maintenance categories, we handle full building wiring, plumbing, Thai aluminium, glass, and interior finishing.",
       },
     },
     {
@@ -87,36 +91,36 @@ export default function HomePage() {
     {
       step: "01",
       icon: CalendarCheck,
-      title: { bn: "অনলাইনে বুকিং দিন", en: "Submit Request" },
+      title: { bn: "অনলাইন বুকিং", en: "Online Booking" },
       desc: {
-        bn: "৩টি সহজ ধাপে প্রপার্টির ধরন, সার্ভিস ও ঠিকানা জমা দিন।",
-        en: "Choose property type, service, and address in 3 quick steps.",
+        bn: "প্রয়োজনীয় সেবা ও ঠিকানা জানিয়ে অনুরোধ পাঠান।",
+        en: "Send your request with the service you need and your address.",
       },
     },
     {
       step: "02",
       icon: ClipboardCheck,
-      title: { bn: "টিম পর্যালোচনা", en: "Operations Review" },
+      title: { bn: "বুকিং নিশ্চিতকরণ", en: "Booking Confirmation" },
       desc: {
-        bn: "আমাদের টিম যাচাই করে ইউনিক বুকিং আইডিসহ সময় নিশ্চিত করে।",
-        en: "Our team reviews your request and confirms scheduling.",
+        bn: "তথ্য পর্যালোচনা করে বুকিং আইডি প্রদান করা হয়।",
+        en: "We review your details and provide a booking ID.",
       },
     },
     {
       step: "03",
       icon: Wrench,
-      title: { bn: "দক্ষ কারিগরের সেবা", en: "Expert Execution" },
+      title: { bn: "দক্ষ কারিগরের সেবা", en: "Skilled Technician Service" },
       desc: {
-        bn: "অভিজ্ঞ টেকনিশিয়ান আপনার প্রপার্টিতে গিয়ে কাজ সম্পন্ন করেন।",
-        en: "Skilled specialists complete the job cleanly and safely.",
+        bn: "অভিজ্ঞ টেকনিশিয়ান যত্নের সাথে কাজ সম্পন্ন করেন।",
+        en: "An experienced technician completes the work with care.",
       },
     },
     {
       step: "04",
       icon: ShieldCheck,
-      title: { bn: "৫ দিনের গ্যারান্টি", en: "5-Day Guarantee" },
+      title: { bn: "৫ দিনের সার্ভিস নিশ্চয়তা", en: "5-Day Service Assurance" },
       desc: {
-        bn: "একই সমস্যায় শর্তসাপেক্ষে ৫ দিনের ফ্রি লেবার ফলো-আপ সুরক্ষা।",
+        bn: "একই সমস্যায় লেবার চার্জ ফ্রি (শর্ত প্রযোজ্য)।",
         en: "Protected by our 5-day labour-only follow-up guarantee.",
       },
     },
@@ -155,7 +159,7 @@ export default function HomePage() {
             <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
                 <p className="font-display text-2xl font-bold text-[#7a5ae0]">
-                  {fmtNum("21+")}
+                  {fmtNum("19")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
                   {pick({ bn: "বিশেষায়িত সার্ভিস", en: "Core Services" })}
@@ -240,7 +244,21 @@ export default function HomePage() {
             </RabbitButtonLink>
           </div>
 
-          <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
+          <div className="mb-3 flex items-center justify-between sm:hidden">
+            <span className="text-xs font-semibold text-[var(--text-muted)]">
+              {pick({ bn: "পাশে স্ক্রল করে আরও সার্ভিস দেখুন", en: "Scroll sideways for more services" })}
+            </span>
+            <span className="flex items-center gap-1.5">
+              <button type="button" aria-label={pick({ bn: "আগের সার্ভিস", en: "Previous services" })} onClick={() => scrollPopular(-1)} className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)] text-[#7a5ae0] shadow-xs active:scale-95">
+                <ArrowLeft className="h-4 w-4" aria-hidden="true" />
+              </button>
+              <button type="button" aria-label={pick({ bn: "আরও সার্ভিস দেখুন", en: "More services" })} onClick={() => scrollPopular(1)} className="flex h-9 items-center gap-1 rounded-full bg-[#7a5ae0] px-3 text-xs font-bold text-white shadow-xs active:scale-95">
+                {pick({ bn: "আরও দেখুন", en: "More" })}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </button>
+            </span>
+          </div>
+          <div ref={popularTrackRef} className="flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-smooth pb-4 sm:grid sm:grid-cols-2 sm:gap-5 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
             {popularServices.map((service) => (
               <div key={service.slug} className="w-[82vw] shrink-0 snap-center sm:w-auto">
                 <ServiceCard service={service} />
@@ -267,9 +285,14 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={`/services?category=${cat.id}`}
-                className="flex flex-col justify-between rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg"
+                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg"
               >
-                <div>
+                {cat.image && (
+                  <div className="relative h-44 w-full overflow-hidden sm:h-52">
+                    <Image src={cat.image} alt={pick(cat.title)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center" />
+                  </div>
+                )}
+                <div className="p-6 pb-0">
                   <div className="flex items-center justify-between">
                     <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
@@ -286,7 +309,7 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                <div className="mt-6">
+                <div className="mt-6 px-6 pb-6">
                   <span className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7a5ae0] px-5 py-3 text-xs font-bold text-white">
                     {pick({
                       bn: "এই ক্যাটাগরির সেবাগুলো দেখুন",
@@ -310,7 +333,7 @@ export default function HomePage() {
           </p>
           <h2 className="font-display mt-1 text-2xl font-bold text-[var(--text-primary)] sm:text-3xl">
             {pick({
-              bn: "৪টি সহজ ধাপে নির্ভরযোগ্য সার্ভিস",
+              bn: "৪টি সহজ ধাপে নির্ভরযোগ্য সেবা",
               en: "Reliable Service in 4 Simple Steps",
             })}
           </h2>
@@ -374,8 +397,8 @@ export default function HomePage() {
 
           <div className="h-64 lg:col-span-5 lg:h-full">
             <Image
-              src="/images/service-electrical-plumbing.jpg"
-              alt="Rabbit Service technical team working safely"
+              src="/images/categories/guarantee-team.svg"
+              alt="Rabbit Service team working inside a building"
               width={800}
               height={600}
               className="h-full w-full object-cover"

@@ -4,7 +4,6 @@ import Image from "next/image";
 import { RABBIT_LOGO_FULL_WHITE } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
 import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
@@ -15,53 +14,23 @@ export function Footer() {
   const { t, pick } = useI18n();
   const featuredServices = SERVICES.slice(0, 2);
   const hideMobileStickyBar = pathname === "/booking" || pathname === "/track-booking";
-  const [showMobileBar, setShowMobileBar] = useState(pathname !== "/" && !hideMobileStickyBar);
+  const showMobileBar = !hideMobileStickyBar;
 
-  useEffect(() => {
-    if (hideMobileStickyBar) {
-      setShowMobileBar(false);
-      return;
-    }
-    if (pathname !== "/") {
-      setShowMobileBar(true);
-      return;
-    }
-
-    const hero = document.getElementById("home-hero");
-    if (!hero || typeof IntersectionObserver === "undefined") {
-      const onScroll = () => setShowMobileBar(window.scrollY > 360);
-      onScroll();
-      window.addEventListener("scroll", onScroll, { passive: true });
-      return () => window.removeEventListener("scroll", onScroll);
-    }
-
-    setShowMobileBar(false);
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]) {
-          setShowMobileBar(!entries[0].isIntersecting);
-        }
-      },
-      { threshold: 0.05 }
-    );
-    io.observe(hero);
-    return () => io.disconnect();
-  }, [pathname, hideMobileStickyBar]);
 
   return (
     <>
       <footer className="relative overflow-hidden border-t border-[var(--border-color)] bg-[#090D1C] text-slate-200">
         {/* Background Photo + High-Contrast Dark Overlay */}
         <Image
-          src="/images/service-electrical-plumbing.jpg"
+          src="/images/categories/cat-construction.svg"
           alt=""
           fill
           sizes="100vw"
-          className="pointer-events-none object-cover opacity-20"
+          className="pointer-events-none object-cover object-center opacity-35"
           aria-hidden="true"
         />
         <div
-          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#090D1C]/88 via-[#0B1024]/92 to-[#070A16]/96"
+          className="pointer-events-none absolute inset-0 bg-linear-to-b from-[#090D1C]/80 via-[#0B1024]/86 to-[#070A16]/92"
           aria-hidden="true"
         />
 

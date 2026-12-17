@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { TeamMemberProfileClient } from "@/components/team/TeamMemberProfileClient";
-import { DEMO_TEAM_MEMBERS } from "@/config/services";
+import { TEAM_MEMBERS } from "@/config/services";
 
 export function generateStaticParams() {
-  return DEMO_TEAM_MEMBERS.map((m) => ({ id: m.id }));
+  return TEAM_MEMBERS.map((m) => ({ id: m.id }));
 }
 
 export async function generateMetadata({
@@ -14,7 +14,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { id } = await params;
   const decoded = decodeURIComponent(id).toLowerCase();
-  const member = DEMO_TEAM_MEMBERS.find((m) => m.id.toLowerCase() === decoded);
+  const member = TEAM_MEMBERS.find((m) => m.id.toLowerCase() === decoded);
   if (!member) {
     return { title: "Technician Not Found | Rabbit Service" };
   }
@@ -31,7 +31,7 @@ export default async function TeamMemberProfilePage({
 }) {
   const { id } = await params;
   const decoded = decodeURIComponent(id).toLowerCase();
-  const member = DEMO_TEAM_MEMBERS.find((m) => m.id.toLowerCase() === decoded);
+  const member = TEAM_MEMBERS.find((m) => m.id.toLowerCase() === decoded);
 
   if (!member) {
     notFound();

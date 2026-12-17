@@ -51,12 +51,12 @@ const QUICK_CATEGORIES = [
   {
     icon: Paintbrush,
     label: { bn: "ওয়াল পেইন্টিং", en: "Wall Painting" },
-    href: "/services/interior-exterior-wall-painting",
+    href: "/services/new-construction-painting",
   },
   {
     icon: Sofa,
     label: { bn: "ইন্টেরিয়র", en: "Interior" },
-    href: "/services/interior-decoration-renovation",
+    href: "/services/interior-decoration-finishing",
   },
   {
     icon: HardHat,

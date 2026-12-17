@@ -57,7 +57,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
     <article className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/45 hover:shadow-xl">
       <div>
         {/* Edge-to-edge flush image */}
-        <div className="relative h-40 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
+        <div className="relative h-52 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
           <Image
             src={imgSrc}
             alt={pick(service.title)}
@@ -66,7 +66,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             onError={() => {
               if (imgSrc !== fallbackSrc) setImgSrc(fallbackSrc);
             }}
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
           />
 
           {/* Rabbit brand badge */}

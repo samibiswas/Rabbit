@@ -32,11 +32,11 @@ export default function AboutPage() {
         </div>
         <div className="overflow-hidden rounded-2xl border border-[var(--border-color)] shadow-md lg:col-span-5">
           <Image
-            src="/images/service-interior-renovation.jpg"
-            alt="Rabbit Service Interior & Maintenance"
+            src="/images/categories/about-team.svg"
+            alt="Rabbit Service branded team working in a home"
             width={800}
             height={500}
-            className="h-60 w-full object-cover"
+            className="h-60 w-full object-cover object-center sm:h-72"
           />
         </div>
       </section>

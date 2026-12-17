@@ -34,6 +34,7 @@ export interface ServiceCategory {
   title: LocalizedText;
   subtitle: LocalizedText;
   description: LocalizedText;
+  image?: string;
   iconName: string;
 }
 

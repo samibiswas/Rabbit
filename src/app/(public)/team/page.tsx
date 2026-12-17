@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { motion } from "framer-motion";
 import { ArrowRight, MapPin, Search, UserRound } from "lucide-react";
-import { DEMO_TEAM_MEMBERS } from "@/config/services";
+import { TEAM_MEMBERS } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -14,8 +14,8 @@ export default function TeamPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
-    if (!q) return DEMO_TEAM_MEMBERS;
-    return DEMO_TEAM_MEMBERS.filter(
+    if (!q) return TEAM_MEMBERS;
+    return TEAM_MEMBERS.filter(
       (m) =>
         m.id.toLowerCase().includes(q) ||
         m.name.bn.toLowerCase().includes(q) ||
@@ -34,8 +34,8 @@ export default function TeamPage() {
         </p>
         <h1 className="font-display mt-1 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
           {pick({
-            bn: "যাঁদের হাতে আপনার প্রপার্টির দায়িত্ব",
-            en: "Our Technical Team (Demo Profiles)",
+            bn: "আপনার আস্থা, আমাদের দায়িত্ব",
+            en: "Your Trust, Our Responsibility",
           })}
         </h1>
       </div>
@@ -51,8 +51,8 @@ export default function TeamPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={pick({
-            bn: "নাম, আইডি (RS-101), এলাকা বা দক্ষতা দিয়ে খুঁজুন...",
-            en: "Search by name, ID (RS-101), area, or skill...",
+            bn: "নাম, এলাকা বা দক্ষতা দিয়ে খুঁজুন...",
+            en: "Search by name, area, or skill...",
           })}
           className="w-full rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] py-3 pr-4 pl-10 text-sm text-[var(--text-primary)]"
         />
@@ -78,11 +78,6 @@ export default function TeamPage() {
                       <span className="rounded-md bg-[var(--bg-subtle)] px-2 py-0.5 font-mono text-[11px] font-bold text-[#7a5ae0] dark:text-violet-300">
                         {member.id}
                       </span>
-                      {SITE_CONFIG.isDemo && (
-                        <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
-                          {t.common.demoBadge}
-                        </span>
-                      )}
                     </div>
                     <h2 className="font-display mt-1 text-lg font-bold text-[var(--text-primary)]">
                       {pick(member.name)}
@@ -112,11 +107,7 @@ export default function TeamPage() {
                   <strong className="text-[var(--text-primary)]">
                     {pick({ bn: "অভিজ্ঞতা:", en: "Experience:" })}
                   </strong>{" "}
-                  {member.experienceYears}+ {pick({ bn: "বছর", en: "years" })} •{" "}
-                  {member.demoJobsCount}{" "}
-                  {SITE_CONFIG.isDemo
-                    ? pick({ bn: "সম্পন্ন কাজ (ডেমো)", en: "jobs (demo)" })
-                    : pick({ bn: "সম্পন্ন কাজ", en: "jobs" })}
+                  {member.experienceYears} {pick({ bn: "বছর", en: "years" })} • {pick(member.phone)}
                 </p>
                 <p className="flex items-start gap-1.5">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7a5ae0]" aria-hidden="true" />

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { DEMO_TEAM_MEMBERS, SERVICES } from "@/config/services";
+import { TEAM_MEMBERS, SERVICES } from "@/config/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-services.vercel.app";
@@ -22,7 +22,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(),
   }));
 
-  const teamRoutes = DEMO_TEAM_MEMBERS.map((m) => ({
+  const teamRoutes = TEAM_MEMBERS.map((m) => ({
     url: `${baseUrl}/team/${m.id}`,
     lastModified: new Date(),
   }));

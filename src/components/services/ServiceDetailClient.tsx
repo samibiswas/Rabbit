@@ -76,7 +76,7 @@ export function ServiceDetailClient({ service }: { service: ServiceItem }) {
       <section className="overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-sm">
         <div className="grid lg:grid-cols-2">
           <div className="relative min-h-64 sm:min-h-80 lg:min-h-full">
-            <Image src={service.image ?? "/images/services/ac-servicing-repair.svg"} alt={pick(service.title)} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" priority />
+            <Image src={service.image ?? "/images/services/ac-servicing-repair.svg"} alt={pick(service.title)} fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover object-center" priority />
             <div className="absolute inset-0 bg-linear-to-t from-black/45 via-transparent to-transparent" />
             <span className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-[#7557d9] shadow">
               <Clock className="h-3.5 w-3.5" aria-hidden="true" /> {pick(service.demoDuration)}

@@ -16,11 +16,11 @@ import {
   ShieldCheck,
   UserRound,
 } from "lucide-react";
-import type { DEMO_TEAM_MEMBERS } from "@/config/services";
+import type { TEAM_MEMBERS } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 
-type TeamMember = (typeof DEMO_TEAM_MEMBERS)[number];
+type TeamMember = (typeof TEAM_MEMBERS)[number];
 
 export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
   const { pick } = useI18n();
@@ -62,11 +62,6 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                   <span className="rounded-md bg-white/15 px-2.5 py-0.5 font-mono text-xs font-bold">
                     {member.id}
                   </span>
-                  {SITE_CONFIG.isDemo && (
-                    <span className="rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
-                      {pick({ bn: "সক্রিয় (ডেমো)", en: "Active (Demo)" })}
-                    </span>
-                  )}
                 </div>
                 <h1 className="font-display mt-1.5 text-2xl font-bold sm:text-3xl">
                   {pick(member.name)}
@@ -100,24 +95,6 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
 
         {/* Body */}
         <div className="space-y-6 p-6 sm:p-8">
-          {/* Verification Notice */}
-          {SITE_CONFIG.isDemo && (
-            <div className="flex items-start gap-3 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-xs text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="font-bold">
-                  {pick({ bn: "যাচাইকরণ তথ্য (Demo Profile)", en: "Verification Notice (Demo Profile)" })}
-                </p>
-                <p className="mt-0.5">
-                  {pick({
-                    bn: "ডেমোস্ট্রেশন নমুনা প্রোফাইল — প্রকৃত কর্মী যাচাইকরণ অফিসিয়াল নথিপত্রের মাধ্যমে করা হয়।",
-                    en: "Demonstration sample profile — actual staff verification is conducted via official documentation.",
-                  })}
-                </p>
-              </div>
-            </div>
-          )}
-
           {/* 3 Bento Metrics */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
@@ -126,27 +103,27 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
                 <span>{pick({ bn: "অভিজ্ঞতা", en: "Experience" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
-                {member.experienceYears}+ {pick({ bn: "বছর", en: "Years" })}
+                {member.experienceYears} {pick({ bn: "বছর", en: "Years" })}
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                 <Calendar className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
-                <span>{pick({ bn: "যোগদানের তারিখ", en: "Joined Date" })}</span>
+                <span>{pick({ bn: "সেবা এলাকা", en: "Service Area" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
-                {pick(member.joinedDate)}
+                {pick(member.areas)}
               </p>
             </div>
 
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                 <CheckCircle2 className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
-                <span>{pick({ bn: "সম্পন্ন কাজ (ডেমো)", en: "Completed Jobs (Demo)" })}</span>
+                <span>{pick({ bn: "মোবাইল", en: "Mobile" })}</span>
               </div>
               <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
-                {member.demoJobsCount}
+                {pick(member.phone)}
               </p>
             </div>
           </div>
