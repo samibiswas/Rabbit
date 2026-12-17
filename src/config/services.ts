@@ -568,6 +568,56 @@ export const SERVICES: ServiceItem[] = [
     "iconName": "GlassWater"
   },
   {
+    "slug": "cctv-camera-installation-servicing",
+    "categoryId": "home-repair-care",
+    "image": "/images/services-new/cctv-camera-installation-servicing.svg",
+    "title": {
+      "bn": "সিসি ক্যামেরা",
+      "en": "CC Camera Installation & Servicing"
+    },
+    "chipLabel": {
+      "bn": "সিসি ক্যামেরা",
+      "en": "CC Camera"
+    },
+    "shortDescription": {
+      "bn": "বাসা ও অফিসে সিসি ক্যামেরা ইনস্টলেশন, সেটআপ ও সার্ভিসিং।",
+      "en": "CC camera installation, setup and servicing for homes and offices."
+    },
+    "propertyTypes": [
+      "residential",
+      "commercial",
+      "new-construction"
+    ],
+    "tasks": [
+      {
+        "bn": "সিসি ক্যামেরা ইনস্টলেশন ও সেটআপ",
+        "en": "CC Camera Installation & Setup"
+      },
+      {
+        "bn": "DVR/NVR ও হার্ডডিস্ক সেটআপ",
+        "en": "DVR/NVR & Hard Disk Setup"
+      },
+      {
+        "bn": "মোবাইলে লাইভ ভিউ সেটআপ",
+        "en": "Mobile Live View Setup"
+      },
+      {
+        "bn": "ক্যামেরা সার্ভিসিং ও মেরামত",
+        "en": "Camera Servicing & Repair"
+      },
+      {
+        "bn": "ওয়্যারিং ও ক্যাবল ম্যানেজমেন্ট",
+        "en": "Wiring & Cable Management"
+      }
+    ],
+    "demoStartingPriceBdt": "৳৫০০",
+    "demoDuration": {
+      "bn": "১–৩ ঘণ্টা",
+      "en": "1–3 hrs"
+    },
+    "iconName": "Cctv"
+  },
+  {
     "slug": "residential-commercial-cleaning",
     "categoryId": "property-maintenance-support",
     "image": "/images/services-new/residential-commercial-cleaning.svg",

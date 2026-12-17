@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { RABBIT_LOGO_FULL, RABBIT_LOGO_ICON } from "@/lib/brand-logo";
+import { RABBIT_LOGO_FULL, RABBIT_LOGO_FULL_WHITE, RABBIT_LOGO_ICON, RABBIT_LOGO_ICON_WHITE } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -74,7 +74,15 @@ export function Header() {
                 alt="Rabbit Service"
                 width={720}
                 height={218}
-                className="h-8 object-contain sm:h-9" style={{ width: 132, height: "auto" }}
+                className="h-8 object-contain dark:hidden sm:h-9" style={{ width: 132, height: "auto" }}
+                priority
+              />
+              <Image
+                src={RABBIT_LOGO_FULL_WHITE}
+                alt="Rabbit Service"
+                width={720}
+                height={218}
+                className="hidden h-8 object-contain dark:block sm:h-9" style={{ width: 132, height: "auto" }}
                 priority
               />
             </span>
@@ -179,7 +187,14 @@ export function Header() {
                 alt="Rabbit Service"
                 width={32}
                 height={32}
-                className="h-8 w-8 object-contain"
+                className="h-8 w-8 object-contain dark:hidden"
+              />
+              <Image
+                src={RABBIT_LOGO_ICON_WHITE}
+                alt="Rabbit Service"
+                width={32}
+                height={32}
+                className="hidden h-8 w-8 object-contain dark:block"
               />
               <span className="font-display text-base font-bold text-[var(--text-primary)]">
                 Rabbit Service

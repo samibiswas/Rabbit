@@ -1,8 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, Eye, HeartHandshake, ShieldCheck, Target } from "lucide-react";
+import { CheckCircle2, Eye, HeartHandshake, Target } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -10,20 +9,20 @@ export default function AboutPage() {
   const { t, pick } = useI18n();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-8 sm:py-12 sm:px-6 lg:px-8">
       {/* Intro Hero */}
       <section className="grid grid-cols-1 items-center gap-8 rounded-3xl border border-[var(--border-color)] bg-linear-to-br from-[var(--bg-subtle)] to-[var(--bg-surface)] p-6 sm:p-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <p className="text-xs font-bold tracking-wider text-[#7a5ae0] uppercase dark:text-violet-300">
-            {t.nav.about} • RABBIT SERVICE
+            আমাদের সম্পর্কে | ABOUT US
           </p>
-          <h1 className="font-display mt-2 text-3xl font-bold text-[var(--text-primary)] sm:text-4xl">
-            Home Maintenance &amp; Property Solutions
+          <h1 className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)] sm:text-4xl">
+            RABBIT SERVICE — Home Maintenance &amp; Property Solutions
           </h1>
           <p className="mt-4 max-w-3xl text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
             {pick({
-              bn: "Rabbit Service একটি পেশাদার হোম মেইনটেন্যান্স ও প্রপার্টি সলিউশন কোম্পানি, যা আবাসিক, কমার্শিয়াল এবং নতুন নির্মিত প্রপার্টির জন্য নির্ভরযোগ্য সেবা প্রদান করে। নতুন ইন্সটলেশন, কনস্ট্রাকশন-রিলেটেড টেকনিক্যাল কাজ, রেনোভেশন, ইন্টেরিয়র সলিউশন, ক্লিনিং, শিফটিং, মেরামত ও নিয়মিত রক্ষণাবেক্ষণ—সবকিছু এক ছাদের নিচে।",
-              en: "Rabbit Service is a professional Home Maintenance & Property Solutions company serving residential, commercial and newly constructed properties. We provide new installations, construction-related technical works, renovation, interior solutions, cleaning, shifting, repairs and routine maintenance—all under one roof.",
+              bn: "Rabbit Service একটি আধুনিক ও পেশাদার হোম মেইনটেন্যান্স ও প্রপার্টি সলিউশনস প্রতিষ্ঠান। আমরা আবাসিক, বাণিজ্যিক এবং নতুন নির্মিত ভবনের জন্য বিভিন্ন ধরনের প্রয়োজনীয় সেবা প্রদান করি। নতুন ভবনের কাজ থেকে শুরু করে মেরামত ও নিয়মিত রক্ষণাবেক্ষণ, প্রতিটি ক্ষেত্রে দক্ষতা, যত্ন ও দায়িত্বশীলতার সঙ্গে সেবা দেওয়াই আমাদের লক্ষ্য। আমরা গ্রাহকের প্রয়োজনকে গুরুত্ব দিয়ে মানসম্মত ও নির্ভরযোগ্য সেবা নিশ্চিত করতে প্রতিশ্রুতিবদ্ধ।",
+              en: "Rabbit Service is a modern and professional home maintenance and property solutions company. We provide a range of essential services for residential, commercial and newly constructed buildings. From new building work to repairs and regular maintenance, our goal is to serve with skill, care and responsibility in every area. We are committed to ensuring quality and reliable service by giving importance to our customers' needs.",
             })}
           </p>
           <p className="mt-3 text-sm font-bold text-[#7a5ae0] dark:text-violet-300">
@@ -42,8 +41,8 @@ export default function AboutPage() {
       </section>
 
       {/* Mission, Vision, Commitment */}
-      <section className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
+      <section className="mt-6 grid grid-cols-1 gap-3 sm:mt-10 sm:gap-6 md:grid-cols-3">
+        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 sm:p-6">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
             <Target className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -55,13 +54,13 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
             {pick({
-              bn: "নতুন ইন্সটলেশন ও কনস্ট্রাকশন থেকে শুরু করে মেরামত, রেনোভেশন ও নিয়মিত রক্ষণাবেক্ষণ—প্রতিটি প্রপার্টি-সম্পর্কিত প্রয়োজনে নির্ভরযোগ্য ও সহজলভ্য সমাধান প্রদান করা।",
-              en: "To provide reliable and accessible solutions for every property-related need, from new installations and construction services to repairs, renovation and ongoing maintenance.",
+              bn: "আমরা চাই, প্রতিটি গ্রাহক যেন সহজেই তাদের বাসা, অফিস ও প্রপার্টির প্রয়োজনীয় সব ধরনের সেবা একটি প্রতিষ্ঠানের মাধ্যমেই পেতে পারেন। দক্ষ ও অভিজ্ঞ টেকনিশিয়ানের মাধ্যমে নতুন স্থাপনার কাজ থেকে শুরু করে মেরামত, সংস্কার ও নিয়মিত রক্ষণাবেক্ষণ পর্যন্ত নির্ভরযোগ্য সেবা পৌঁছে দেওয়াই আমাদের লক্ষ্য।",
+              en: "We want every customer to easily get all the services their home, office and property need from a single company. Our goal is to deliver reliable service through skilled and experienced technicians, from new installation work to repairs, renovation and regular maintenance.",
             })}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
+        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 sm:p-6">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
             <Eye className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -73,13 +72,13 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
             {pick({
-              bn: "আবাসিক, কমার্শিয়াল ও কনস্ট্রাকশন খাতে সেবা সম্প্রসারণের মাধ্যমে বাংলাদেশে একটি বিশ্বস্ত হোম অ্যান্ড প্রপার্টি সলিউশন ব্র্যান্ড হিসেবে গড়ে ওঠা।",
-              en: "To become a trusted Home & Property Solutions brand in Bangladesh, expanding our services across residential, commercial and construction sectors.",
+              bn: "আবাসিক, বাণিজ্যিক ও নির্মাণ খাতে সেবার পরিধি সম্প্রসারণের মাধ্যমে বাংলাদেশে একটি সুপরিচিত ও বিশ্বস্ত হোম মেইনটেন্যান্স এবং প্রপার্টি সলিউশনস প্রতিষ্ঠান হিসেবে নিজেদের প্রতিষ্ঠিত করতে কাজ করে যাচ্ছে Rabbit Service।",
+              en: "By expanding the scope of our services across the residential, commercial and construction sectors, Rabbit Service is working to establish itself as a well-known and trusted home maintenance and property solutions company in Bangladesh.",
             })}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-6">
+        <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 sm:p-6">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
             <HeartHandshake className="h-5 w-5" aria-hidden="true" />
           </div>
@@ -91,8 +90,8 @@ export default function AboutPage() {
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-[var(--text-muted)]">
             {pick({
-              bn: "আমরা মানসম্মত কাজ, স্বচ্ছ যোগাযোগ, সময়মতো সেবা এবং গ্রাহক সন্তুষ্টিতে প্রতিশ্রুতিবদ্ধ। প্রতিটি প্রজেক্টকে সমান দায়িত্ব ও যত্ন নিয়ে সম্পন্ন করি।",
-              en: "We are committed to quality workmanship, transparent communication, timely service and customer satisfaction. Your Home, Our Responsibility.",
+              bn: "আমরা মানসম্মত কাজ, স্বচ্ছ যোগাযোগ, সময়মতো সেবা এবং গ্রাহক সন্তুষ্টিতে প্রতিশ্রুতিবদ্ধ। প্রতিটি প্রকল্প সমান দায়িত্ব ও যত্ন নিয়ে সম্পন্ন করাই আমাদের অঙ্গীকার।",
+              en: "We are committed to quality work, transparent communication, timely service and customer satisfaction. Completing every project with equal responsibility and care is our promise.",
             })}
           </p>
         </div>
@@ -105,11 +104,7 @@ export default function AboutPage() {
       >
         <div>
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              <span>5-DAY FREE SERVICE GUARANTEE</span>
-            </div>
-            <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">
               {pick(SITE_CONFIG.guarantee.title)}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">

@@ -8,7 +8,6 @@ import {
   MapPin,
   MessageCircle,
   Phone,
-  ShieldCheck,
 } from "lucide-react";
 import { RabbitButtonLink } from "@/components/ui/RabbitButton";
 import { SITE_CONFIG } from "@/config/site";
@@ -144,17 +143,6 @@ export default function ContactPage() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-[#232838] p-6 text-white">
-            <div className="flex items-center gap-2 text-violet-300">
-              <ShieldCheck className="h-5 w-5" aria-hidden="true" />
-              <h3 className="font-display text-base font-bold">
-                {pick(SITE_CONFIG.guarantee.title)}
-              </h3>
-            </div>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">
-              {pick(SITE_CONFIG.guarantee.summary)}
-            </p>
-          </div>
         </div>
       </div>
     </div>

@@ -239,14 +239,14 @@ export default function HomePage() {
               <Link
                 key={cat.id}
                 href={`/services?category=${cat.id}`}
-                className={`${i===2?"col-span-2 justify-self-center w-[calc(50%-6px)] md:col-span-1 md:w-auto":""} flex flex-col justify-between overflow-hidden rounded-2xl md:rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg`}
+                className={`${i===2?"col-span-2 justify-self-center w-[calc(50%-6px)] md:col-span-1 md:w-auto":""} group flex h-full flex-col overflow-hidden rounded-2xl md:rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg`}
               >
                 {cat.image && (
                   <div className="relative h-24 w-full overflow-hidden sm:h-52">
                     <Image src={cat.image} alt={pick(cat.title)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center" />
                   </div>
                 )}
-                <div className="p-3 pb-0 md:p-6 md:pb-0">
+                <div className="flex flex-1 flex-col p-3 pb-0 md:p-6 md:pb-0">
                   <div className="flex items-center justify-between">
                     <div className="flex h-8 w-8 items-center justify-center rounded-xl md:h-12 md:w-12 md:rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
@@ -255,21 +255,21 @@ export default function HomePage() {
                       {fmtNum(cat.code)}
                     </span>
                   </div>
-                  <h3 className="font-display mt-2 text-sm font-bold leading-snug md:mt-4 md:text-xl text-[var(--text-primary)]">
+                  <h3 className="font-display mt-2 min-h-10 text-sm font-bold leading-snug md:mt-4 md:min-h-14 md:text-xl text-[var(--text-primary)]">
                     {pick(cat.title)}
                   </h3>
-                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)] md:mt-2 md:line-clamp-none md:text-sm">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)] md:mt-2 md:line-clamp-3 md:min-h-[4.5rem] md:text-sm">
                     {pick(cat.description)}
                   </p>
                 </div>
 
                 <div className="mt-3 px-3 pb-3 md:mt-6 md:px-6 md:pb-6">
-                  <span className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#7a5ae0] px-3 py-2 text-[11px] font-bold text-white md:px-5 md:py-3 md:text-xs">
+                  <span className="flex w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-[#7a5ae0] px-3 py-2.5 text-xs font-bold text-white transition-colors group-hover:bg-[#6a4bd0] md:rounded-xl md:px-5 md:py-3 md:text-sm">
                     {pick({
-                      bn: "এই ক্যাটাগরির সেবাগুলো দেখুন",
-                      en: "View Services in This Category",
+                      bn: "বিস্তারিত জানুন",
+                      en: "View Details",
                     })}
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-4 w-4 shrink-0" />
                   </span>
                 </div>
               </Link>
@@ -323,17 +323,13 @@ export default function HomePage() {
 
       {/* 9. Home Team Section */}
       <HomeTeamSection />
-      <SectionCta />
+      <SectionCta hideBooking />
 
       {/* 10. 5-Day Guarantee Spotlight */}
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[#232838] text-white lg:grid-cols-12">
           <div className="p-7 sm:p-10 lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full bg-violet-500/20 px-3.5 py-1 text-xs font-semibold text-violet-300">
-              <ShieldCheck className="h-4 w-4" aria-hidden="true" />
-              {pick(SITE_CONFIG.guarantee.title)}
-            </span>
-            <h2 className="font-display mt-3 text-2xl font-bold sm:text-3xl">
+            <h2 className="font-display text-2xl font-bold sm:text-3xl">
               {t.home.guaranteeHeading}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
