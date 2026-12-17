@@ -23,6 +23,7 @@ import {
   Sparkles,
   ThermometerSnowflake,
   Truck,
+  WashingMachine,
   Wrench,
   Zap,
 } from "lucide-react";
@@ -41,6 +42,7 @@ const ICON_MAP = {
   GlassWater,
   Sparkles,
   Truck,
+  WashingMachine,
   PaintRoller,
   Paintbrush,
   Hammer,

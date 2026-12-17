@@ -39,50 +39,38 @@ export default function HomePage() {
 
   const faqs: FaqItem[] = [
     {
-      q: {
-        bn: "র‍্যাবিট সার্ভিসে (Rabbit Service) কী কী সেবা পাওয়া যায়?",
-        en: "What services does Rabbit Service provide?",
-      },
+      q: { bn: "Rabbit Service কী কী ধরনের সেবা প্রদান করে?", en: "What types of services does Rabbit Service provide?" },
       a: {
-        bn: "আমাদের সেবাসমূহ তিন ক্যাটাগরিতে: ০১. মেরামত ও টেকনিক্যাল সার্ভিস, ০২. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স, ০৩. নতুন নির্মাণ, রেনোভেশন ও ইন্টেরিয়র। একটি কলেই, সম্পত্তির সকল সমাধান।",
-        en: "We provide AC, refrigerator, electrical, plumbing, gas stove, door lock, glass, sanitary, water purifier, cleaning, relocation, painting, interior, and construction-related technical services.",
+        bn: "Rabbit Service-এর সেবাসমূহ তিনটি প্রধান বিভাগে বিন্যস্ত: ০১. মেরামত ও টেকনিক্যাল সার্ভিস: এসি, ফ্রিজ, ইলেকট্রিক্যাল ও প্লাম্বিংসহ বিভিন্ন কারিগরি মেরামত ও ফিটিংস স্থাপন। ০২. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স: বাসা ও অফিস পরিচ্ছন্নতা, স্থানান্তর এবং নিয়মিত রক্ষণাবেক্ষণ। ০৩. নির্মাণ, রেনোভেশন ও ইন্টেরিয়র: নতুন নির্মাণ, সংস্কার, আধুনিকায়ন ও ইন্টেরিয়র ডিজাইন। বাসা থেকে অফিস, আপনার প্রপার্টির প্রতিটি প্রয়োজনের জন্য এক ঠিকানায় পূর্ণাঙ্গ ও নির্ভরযোগ্য সেবা—Rabbit Service।",
+        en: "Rabbit Service services are organised into three main categories: 01. Repair & Technical Services, 02. Cleaning, Shifting & Maintenance, 03. Construction, Renovation & Interior. From home to office, complete and reliable service for every property need at one address — Rabbit Service.",
       },
     },
     {
-      q: {
-        bn: "৫ দিনের সার্ভিস গ্যারান্টি কীভাবে কাজ করে?",
-        en: "How does the 5-Day Service Guarantee work?",
-      },
-      a: SITE_CONFIG.guarantee.summary,
-    },
-    {
-      q: {
-        bn: "বুকিং করার পর কীভাবে কাজের অগ্রগতি দেখব?",
-        en: "How can I track my booking status after submitting?",
-      },
+      q: { bn: "৫ দিনের সার্ভিস গ্যারান্টি কীভাবে কার্যকর হয়?", en: "How does the 5-day service guarantee work?" },
       a: {
-        bn: "বুকিং সফল হলে আপনি একটি ইউনিক বুকিং আইডি পাবেন। 'বুকিং ট্র্যাক' পেজে গিয়ে আপনার বুকিং আইডি ও মোবাইল নম্বর দিয়ে রিয়েল-টাইম স্ট্যাটাস টাইমলাইন দেখতে পারবেন।",
-        en: "After submitting a booking, you receive a unique Booking ID. Visit the Track Booking page and enter your Booking ID and mobile number to view your status timeline.",
+        bn: "সার্ভিস সম্পন্ন হওয়ার পর ৫ দিনের মধ্যে একই সমস্যা পুনরায় দেখা দিলে, দুর্ঘটনা, ভুল ব্যবহার বা বাহ্যিক ক্ষতির কারণে না হলে Rabbit Service বিনামূল্যে পুনরায় টেকনিশিয়ান সেবা প্রদান করবে। এ ক্ষেত্রে টেকনিশিয়ানের শ্রমমূল্য সম্পূর্ণ বিনামূল্যে থাকবে। তবে প্রয়োজনীয় যন্ত্রাংশের মূল্য ও যাতায়াত খরচ গ্রাহককে বহন করতে হবে।",
+        en: "If the same problem recurs within 5 days of service completion, and it is not due to an accident, misuse or external damage, Rabbit Service will provide technician service again free of labour charge. Parts and transport costs remain the customer's responsibility.",
       },
     },
     {
-      q: {
-        bn: "নতুন নির্মাণাধীন বা কমার্শিয়াল প্রজেক্টের জন্য কি কাজ নেওয়া হয়?",
-        en: "Do you handle new construction and commercial property projects?",
-      },
+      q: { bn: "বুকিং সম্পন্ন হওয়ার পর কাজের অগ্রগতি কীভাবে জানব?", en: "How will I know the progress after booking?" },
       a: {
-        bn: "হ্যাঁ, আমাদের 'নতুন নির্মাণ, রেনোভেশন ও ইন্টেরিয়র' এবং 'ক্লিনিং, শিফটিং ও মেইনটেন্যান্স' ক্যাটাগরির মাধ্যমে সম্পূর্ণ ইলেকট্রিক্যাল, প্লাম্বিং, থাই অ্যালুমিনিয়াম, গ্লাস ও ইন্টেরিয়র ফিনিশিং কাজ করা হয়।",
-        en: "Yes. Through our New Construction, Renovation & Interior and Cleaning, Shifting & Maintenance categories, we handle full building wiring, plumbing, Thai aluminium, glass, and interior finishing.",
+        bn: "বুকিং নিশ্চিত হওয়ার পর আপনাকে একটি ইউনিক বুকিং আইডি দেওয়া হবে। ওয়েবসাইটের ‘বুকিং ট্র্যাক’ অপশনে বুকিং আইডি ও নিবন্ধিত মোবাইল নম্বর ব্যবহার করে সহজেই সার্ভিসের বর্তমান অবস্থা ও কাজের অগ্রগতি জানতে পারবেন।",
+        en: "After booking confirmation you will receive a unique booking ID. Using the booking ID and registered mobile number in the Track Booking option, you can easily check the current status and progress of your service.",
       },
     },
     {
-      q: {
-        bn: "কাজের খরচ কীভাবে নির্ধারণ করা হয়?",
-        en: "How is service pricing determined?",
-      },
+      q: { bn: "নতুন নির্মাণ বা বাণিজ্যিক প্রকল্পের কাজ কি Rabbit Service করে?", en: "Does Rabbit Service handle new construction or commercial projects?" },
       a: {
-        bn: "কাজের ধরন, পরিধি এবং প্রয়োজনীয় যন্ত্রাংশ অনুযায়ী চূড়ান্ত মূল্য নির্ধারিত হয়। কাজ শুরুর আগেই আমাদের টেকনিক্যাল টিম পরিষ্কার ধারণা দিয়ে থাকে।",
-        en: "Final pricing depends on work scope, complexity, and required parts/materials. Our operations team communicates clearly before work begins.",
+        bn: "হ্যাঁ, Rabbit Service নতুন বাড়ি, অফিস ও বাণিজ্যিক প্রতিষ্ঠানের নির্মাণ, ইলেকট্রিক্যাল, প্লাম্বিং, পেন্টিং, থাই অ্যালুমিনিয়াম, গ্লাস ও ইন্টেরিয়র ফিনিশিংসহ বিভিন্ন ধরনের কাজের সেবা প্রদান করে।",
+        en: "Yes, Rabbit Service provides construction, electrical, plumbing, painting, Thai aluminium, glass and interior finishing services for new homes, offices and commercial establishments.",
+      },
+    },
+    {
+      q: { bn: "কাজের খরচ কীভাবে নির্ধারণ করা হয়?", en: "How is the cost of work determined?" },
+      a: {
+        bn: "কাজের ধরন, পরিধি ও প্রয়োজনীয় যন্ত্রাংশের ওপর ভিত্তি করে চূড়ান্ত খরচ নির্ধারণ করা হয়। কাজ শুরুর আগেই আমাদের টেকনিক্যাল টিম সম্ভাব্য খরচ সম্পর্কে একটি পরিষ্কার ও সুস্পষ্ট ধারণা প্রদান করে।",
+        en: "The final cost is determined based on the type and scope of work and the required parts. Before work begins, our technical team provides a clear idea of the probable cost.",
       },
     },
   ];
@@ -159,7 +147,7 @@ export default function HomePage() {
             <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
                 <p className="font-display text-2xl font-bold text-[#7a5ae0]">
-                  {fmtNum("19")}
+                  {fmtNum("20")}
                 </p>
                 <p className="text-xs text-[#5a6470]">
                   {pick({ bn: "বিশেষায়িত সার্ভিস", en: "Core Services" })}
@@ -383,6 +371,12 @@ export default function HomePage() {
               {t.home.guaranteeHeading}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
+              {pick({
+                bn: "Rabbit Service—আবাসিক ও বাণিজ্যিক প্রপার্টির মেরামত, রক্ষণাবেক্ষণ, সংস্কার ও নতুন নির্মাণে একটি পূর্ণাঙ্গ প্রপার্টি সলিউশন। দক্ষ টেকনিশিয়ান ও অভিজ্ঞ কর্মীদের মাধ্যমে আমরা নিশ্চিত করি মানসম্মত কাজ, দ্রুত সেবা ও নির্ভরযোগ্য সমাধান।",
+                en: "Rabbit Service is a complete property solution for residential and commercial repair, maintenance, renovation and new construction. Through skilled technicians and experienced staff, we ensure quality work, fast service and reliable solutions.",
+              })}
+            </p>
+            <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {pick(SITE_CONFIG.guarantee.summary)}
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
@@ -438,7 +432,7 @@ export default function HomePage() {
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-4">
             <RabbitButtonLink href="/booking" icon={CalendarCheck}>
-              {t.home.heroCtaPrimary}
+              {pick({ bn: "সেবা বুক করুন", en: "Book a Service" })}
             </RabbitButtonLink>
             <a href={SITE_CONFIG.contact.phoneHref} className="rabbit-btn-outline text-sm">
               <Phone className="rabbit-btn-icon h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />

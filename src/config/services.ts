@@ -216,6 +216,41 @@ export const SERVICES: ServiceItem[] = [
     "popular": true
   },
   {
+    "slug": "washing-machine-servicing-repair",
+    "categoryId": "home-repair-care",
+    "image": "/images/services-new/washing-machine-servicing-repair.svg",
+    "title": {
+      "bn": "ওয়াশিং মেশিন",
+      "en": "Washing Machine Servicing & Repair"
+    },
+    "chipLabel": {
+      "bn": "ওয়াশিং মেশিন",
+      "en": "Washing Machine"
+    },
+    "shortDescription": {
+      "bn": "ওয়াশিং মেশিন সার্ভিসিং, মেরামত, ইনস্টলেশন ও ড্রাম পরিষ্কারসহ নিয়মিত রক্ষণাবেক্ষণ।",
+      "en": "Washing machine servicing, repair, installation, drum cleaning and regular maintenance."
+    },
+    "propertyTypes": [
+      "residential",
+      "commercial"
+    ],
+    "tasks": [
+      { "bn": "ওয়াশিং মেশিন সার্ভিসিং ও মেরামত", "en": "Washing Machine Servicing & Repair" },
+      { "bn": "অটোমেটিক ও সেমি-অটোমেটিক মেশিন ইনস্টলেশন", "en": "Automatic & Semi-Automatic Machine Installation" },
+      { "bn": "মোটর, ড্রাম ও বেল্ট সংক্রান্ত ত্রুটি সমাধান", "en": "Motor, Drum & Belt Fault Solutions" },
+      { "bn": "পানি প্রবেশ, নিষ্কাশন ও লিকেজ সমস্যা মেরামত", "en": "Water Inlet, Drainage & Leakage Repair" },
+      { "bn": "সার্কিট বোর্ড (PCB) ও বৈদ্যুতিক ত্রুটি সমাধান", "en": "Circuit Board (PCB) & Electrical Fault Solutions" },
+      { "bn": "ড্রাম পরিষ্কার ও নিয়মিত রক্ষণাবেক্ষণ", "en": "Drum Cleaning & Regular Maintenance" }
+    ],
+    "demoStartingPriceBdt": "কাজের ধরন অনুযায়ী",
+    "demoDuration": {
+      "bn": "১–৩ ঘণ্টা",
+      "en": "1–3 hrs"
+    },
+    "iconName": "WashingMachine"
+  },
+  {
     "slug": "gas-stove-servicing",
     "categoryId": "home-repair-care",
     "image": "/images/services-new/gas-stove-servicing.svg",
@@ -1221,6 +1256,34 @@ export const TEAM_MEMBERS = [
       "bn": "সকল এলাকা",
       "en": "All Areas"
     }
+  },
+  {
+    "id": "RS-108",
+    "name": { "bn": "Jonab Ali", "en": "Jonab Ali" },
+    "role": { "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" },
+    "bio": {
+      "bn": "দক্ষতা: রং ও ওয়াল পেইন্টিং। অভিজ্ঞতা: 7 বছর। সেবা এলাকা: মানিকগঞ্জ।",
+      "en": "Skills: Painting & Wall Painting. Experience: 7 years. Service area: Manikganj."
+    },
+    "phone": { "bn": "০১৭৫২৮৮৬৭৯৮", "en": "01752886798" },
+    "phoneHref": "tel:+8801752886798",
+    "skills": [{ "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" }],
+    "experienceYears": 7,
+    "areas": { "bn": "মানিকগঞ্জ", "en": "Manikganj" }
+  },
+  {
+    "id": "RS-109",
+    "name": { "bn": "Sojib Mia", "en": "Sojib Mia" },
+    "role": { "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" },
+    "bio": {
+      "bn": "দক্ষতা: রং ও ওয়াল পেইন্টিং। অভিজ্ঞতা: 6 বছর। সেবা এলাকা: মানিকগঞ্জ।",
+      "en": "Skills: Painting & Wall Painting. Experience: 6 years. Service area: Manikganj."
+    },
+    "phone": { "bn": "০১৬০৮০৩১৩৬৩", "en": "01608031363" },
+    "phoneHref": "tel:+8801608031363",
+    "skills": [{ "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" }],
+    "experienceYears": 6,
+    "areas": { "bn": "মানিকগঞ্জ", "en": "Manikganj" }
   }
 ];
 
