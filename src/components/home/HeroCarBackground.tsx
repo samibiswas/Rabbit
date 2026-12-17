@@ -49,10 +49,6 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
           </radialGradient>
-          <linearGradient id="hcb-logo-panel" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffffff" />
-            <stop offset="100%" stopColor="#f1ebff" />
-          </linearGradient>
         </defs>
 
         {/* ground */}
@@ -121,11 +117,22 @@ export default function HeroCarBackground({ className = "" }: Props) {
           {/* sliding-door panel line + chrome trim = premium finish */}
           <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
           <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
-          {/* Logo badge: clean white panel on the orange body so the logo reads clearly from a distance */}
-          <rect x="60" y="260" width="174" height="62" rx="14" fill="#7a3410" opacity="0.22" transform="translate(0 3)" />
-          <rect x="60" y="260" width="174" height="62" rx="14" fill="url(#hcb-logo-panel)" stroke={PURPLE} strokeWidth="2.5" />
-          <path d="M74 322 h146" stroke="#f47c3c" strokeWidth="4" strokeLinecap="round" />
-          <image href={RABBIT_LOGO_FULL} x="68" y="264" width="158" height="52" preserveAspectRatio="xMidYMid meet" />
+          {/* Van livery: Sami's transparent PNG printed directly on the orange cargo
+              body — no white panel/box. A thin cream pinstripe frames it like
+              professional vehicle branding, logo centred with balanced margins. */}
+          <rect x="60" y="254" width="174" height="76" rx="13" fill="none" stroke="#fff3e2" strokeWidth="2" opacity="0.65" />
+          <rect x="64" y="258" width="166" height="68" rx="10" fill="none" stroke={PURPLE} strokeWidth="1.2" opacity="0.28" />
+          <image
+            href={RABBIT_LOGO_FULL}
+            x="66"
+            y="266"
+            width="162"
+            height="47"
+            preserveAspectRatio="xMidYMid meet"
+            style={{ filter: "drop-shadow(0 1px 0 rgba(255,243,226,0.45))" }}
+          />
+          <path d="M82 320 h130" stroke="#fff3e2" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+          <path d="M82 320 h42" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" />
           {/* headlight, grille, bumper */}
           <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
           <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
@@ -149,13 +156,16 @@ export default function HeroCarBackground({ className = "" }: Props) {
           ))}
         </motion.g>
 
+        {/* walking path: van থেকে বাড়ির দরজার দিকে */}
+        <path d="M296 375 Q390 364 500 375" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 10" opacity="0.4" />
+
         {/* technician: clean premium character between van and house */}
         <motion.g
           initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -30, y: -10 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
           transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 2.7, ease: "easeOut" }}
         >
-          <g transform="translate(340 372)">
+          <g transform="translate(336 372) scale(1.22)">
             <ellipse cx="2" cy="3" rx="34" ry="5" fill="url(#hcb-shadow)" />
             {/* trousers: clean walking stride */}
             <path d="M-4 -52 L-15 -26 L-19 -4" fill="none" stroke="#2c3550" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
@@ -169,7 +179,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <path d="M-9 -98 l10 11 l10-11 l6 5 l-16 16 l-16-16 Z" fill="#5b3fd1" />
             <path d="M1 -83 v28" stroke="#ffffff" strokeWidth="3" opacity="0.7" />
             {/* chest logo: transparent white icon directly on the purple polo */}
-            <image href={RABBIT_LOGO_ICON_WHITE} x="-14.5" y="-83.5" width="15" height="15" preserveAspectRatio="xMidYMid meet" />
+            <image href={RABBIT_LOGO_ICON_WHITE} x="-15.5" y="-85" width="17" height="17" preserveAspectRatio="xMidYMid meet" />
             {/* ID badge */}
             <rect x="9" y="-80" width="12" height="16" rx="2.5" fill="#ffffff" />
             <circle cx="15" cy="-74.5" r="3.2" fill="#f47c3c" />
@@ -187,12 +197,12 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <g transform="translate(37 -48)">
               <path d="M-9 0 v-7 q0-6 6-6 h12 q6 0 6 6 v7" fill="none" stroke="#22303c" strokeWidth="5" strokeLinecap="round" />
               <circle cx="3" cy="-13" r="5.5" fill="#f0b98a" />
-              <rect x="-24" y="0" width="54" height="38" rx="8" fill={TEAL} />
-              <rect x="-24" y="0" width="54" height="13" rx="6" fill="#1f6a7d" />
+              <rect x="-24" y="0" width="54" height="38" rx="8" fill="#232a4d" />
+              <rect x="-24" y="0" width="54" height="13" rx="6" fill="#2e3763" />
               <rect x="-24" y="11" width="54" height="3" fill="#123c49" opacity="0.55" />
               <rect x="-17" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
               <rect x="15" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
-              <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="19.5" width="16" height="14" preserveAspectRatio="xMidYMid meet" />
+              <image href={RABBIT_LOGO_ICON_WHITE} x="-7" y="17" width="20" height="18" preserveAspectRatio="xMidYMid meet" />
             </g>
             {/* head: clean friendly face */}
             <circle cx="-15" cy="-112" r="5" fill="#e8a87c" />
@@ -200,9 +210,9 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <ellipse cx="2" cy="-112" rx="17" ry="18" fill="#f0b98a" />
             <path d="M-15 -116 q-1-13 10-16 l-2 12 q-5 1-8 4 M19 -116 q1-13-10-16 l2 12 q5 1 8 4" fill="#2c2118" />
             {/* cap with real logo badge */}
-            <path d="M-16 -120 a18 15 0 0 1 36 0 Z" fill="#f47c3c" />
+            <path d="M-16 -120 a18 15 0 0 1 36 0 Z" fill={PURPLE} />
             <path d="M12 -122 h24 q7 0 6 7 h-30 Z" fill="#e8641f" />
-            <image href={RABBIT_LOGO_ICON} x="-4" y="-133" width="12" height="12" preserveAspectRatio="xMidYMid meet" />
+            <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="-134" width="14" height="14" preserveAspectRatio="xMidYMid meet" />
             {/* brows, eyes, nose, smile */}
             <path d="M-9 -114 q4-2.5 8 0 M6 -114 q4-2.5 8 0" stroke="#2c2118" strokeWidth="2.4" strokeLinecap="round" fill="none" />
             <circle cx="-5" cy="-109" r="2.4" fill="#2c2118" />
