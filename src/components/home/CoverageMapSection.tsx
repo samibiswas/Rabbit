@@ -15,7 +15,7 @@ export function CoverageMapSection() {
   const sectionRef = useRef<HTMLElement>(null);
   const selectedArea = areas[selectedIndex] || areas[0];
 
-  const mapQuery = encodeURIComponent(`${selectedArea.en}, Dhaka, Bangladesh`);
+  const mapQuery = encodeURIComponent(`${selectedArea.en}, Bangladesh`);
   const mapUrl = `https://maps.google.com/maps?q=${mapQuery}&t=&z=14&ie=UTF8&iwloc=&output=embed`;
 
   // Re-lock map overlay when section scrolls out of view

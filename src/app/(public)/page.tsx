@@ -180,40 +180,6 @@ export default function HomePage() {
       {/* 3. Quick Category Icon Strip directly below Filter Bar */}
       <QuickCategoryStrip />
 
-      {/* 4. Single 5-Day Free Service Guarantee Highlight */}
-      <section className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-3xl border border-[#7a5ae0]/20 bg-linear-to-r from-[var(--bg-surface)] via-[var(--bg-subtle)]/70 to-[var(--bg-surface)] p-5 shadow-sm sm:p-7">
-          <div className="flex flex-col items-start justify-between gap-5 sm:flex-row sm:items-center">
-            <div className="flex items-start gap-4">
-              <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-[#7a5ae0] text-white shadow-md shadow-[#7a5ae0]/25">
-                <ShieldCheck className="h-7 w-7" aria-hidden="true" />
-              </div>
-              <div>
-                <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center rounded-full bg-[#7a5ae0]/10 px-2.5 py-0.5 text-[11px] font-bold text-[#7a5ae0] dark:bg-violet-500/20 dark:text-violet-300">
-                    {pick({ bn: "সার্ভিস সুরক্ষা", en: "Service Protection" })}
-                  </span>
-                </div>
-                <h2 className="font-display mt-1.5 text-lg font-bold text-[var(--text-primary)] sm:text-xl">
-                  {t.home.trust1Title}
-                </h2>
-                <p className="mt-1 max-w-2xl text-sm leading-relaxed text-[var(--text-muted)]">
-                  {t.home.trust1Desc}
-                </p>
-              </div>
-            </div>
-
-            <RabbitButtonLink
-              href="/about#guarantee"
-              icon={ArrowRight}
-              variant="outline"
-              className="shrink-0 !rounded-xl !px-4 !py-2.5 text-xs"
-            >
-              {t.common.learnMore}
-            </RabbitButtonLink>
-          </div>
-        </div>
-      </section>
 
       {/* 5. Popular Services Showcase (Full-card clickable layout matching reference) */}
       <section className="bg-[var(--bg-subtle)]/50 py-14">
@@ -268,37 +234,37 @@ export default function HomePage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6">
+          <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
             {SERVICE_CATEGORIES.map((cat, i) => (
               <Link
                 key={cat.id}
                 href={`/services?category=${cat.id}`}
-                className="flex flex-col justify-between overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg"
+                className={`${i===2?"col-span-2 justify-self-center w-[calc(50%-6px)] md:col-span-1 md:w-auto":""} flex flex-col justify-between overflow-hidden rounded-2xl md:rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#7a5ae0]/40 hover:shadow-lg`}
               >
                 {cat.image && (
-                  <div className="relative h-44 w-full overflow-hidden sm:h-52">
+                  <div className="relative h-24 w-full overflow-hidden sm:h-52">
                     <Image src={cat.image} alt={pick(cat.title)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center" />
                   </div>
                 )}
-                <div className="p-6 pb-0">
+                <div className="p-3 pb-0 md:p-6 md:pb-0">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-xl md:h-12 md:w-12 md:rounded-2xl bg-[var(--bg-subtle)] text-[#7a5ae0] dark:text-violet-300">
                       <ServiceIcon name={cat.iconName} className="h-5 w-5" />
                     </div>
                     <span className="rounded-full bg-[#232838] px-3 py-1 text-xs font-semibold text-white">
                       {fmtNum(cat.code)}
                     </span>
                   </div>
-                  <h3 className="font-display mt-4 text-xl font-bold text-[var(--text-primary)]">
+                  <h3 className="font-display mt-2 text-sm font-bold leading-snug md:mt-4 md:text-xl text-[var(--text-primary)]">
                     {pick(cat.title)}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+                  <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)] md:mt-2 md:line-clamp-none md:text-sm">
                     {pick(cat.description)}
                   </p>
                 </div>
 
-                <div className="mt-6 px-6 pb-6">
-                  <span className="flex w-full items-center justify-center gap-2 rounded-full bg-[#7a5ae0] px-5 py-3 text-xs font-bold text-white">
+                <div className="mt-3 px-3 pb-3 md:mt-6 md:px-6 md:pb-6">
+                  <span className="flex w-full items-center justify-center gap-1.5 rounded-full bg-[#7a5ae0] px-3 py-2 text-[11px] font-bold text-white md:px-5 md:py-3 md:text-xs">
                     {pick({
                       bn: "এই ক্যাটাগরির সেবাগুলো দেখুন",
                       en: "View Services in This Category",

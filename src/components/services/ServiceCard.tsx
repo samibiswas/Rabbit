@@ -70,9 +70,8 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
           />
 
           {/* Rabbit brand badge */}
-          <span className="absolute bottom-2.5 left-2.5 z-10 flex items-center gap-1.5">
-            <Image src={RABBIT_LOGO_ICON} alt="" width={256} height={256} className="h-7 w-7 object-contain drop-shadow-[0_1px_2px_rgba(255,255,255,0.9)]" />
-            <span className="text-[11px] font-bold tracking-wide text-white [text-shadow:0_1px_3px_rgba(0,0,0,0.75)]">Rabbit Service</span>
+          <span className="absolute bottom-2.5 left-2.5 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/92 shadow-md ring-1 ring-black/5 backdrop-blur-sm">
+            <Image src={RABBIT_LOGO_ICON} alt="" width={256} height={173} className="h-6 w-6 object-contain" />
           </span>
 
           {/* Top-right floating circular icons (44x44px hit area on Share; Eye hidden on mobile) */}

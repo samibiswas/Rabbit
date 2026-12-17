@@ -41,6 +41,7 @@ export const SITE_CONFIG = {
       en: "Daily 8:00 AM – 10:00 PM",
     } satisfies LocalizedText,
     coverageAreas: [
+      { bn: "মানিকগঞ্জ", en: "Manikganj" },
       { bn: "রামপুরা", en: "Rampura" },
       { bn: "বাড্ডা", en: "Badda" },
       { bn: "বনশ্রী", en: "Banasree" },

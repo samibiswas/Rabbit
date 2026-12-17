@@ -49,6 +49,10 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
           </radialGradient>
+          <linearGradient id="hcb-logo-panel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffffff" />
+            <stop offset="100%" stopColor="#f1ebff" />
+          </linearGradient>
         </defs>
 
         {/* ground */}
@@ -117,8 +121,11 @@ export default function HeroCarBackground({ className = "" }: Props) {
           {/* sliding-door panel line + chrome trim = premium finish */}
           <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
           <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
-          {/* Sami's transparent PNG logo placed directly on the van body, no white box */}
-          <image href={RABBIT_LOGO_FULL} x="60" y="262" width="176" height="54" preserveAspectRatio="xMidYMid meet" />
+          {/* Logo badge: clean white panel on the orange body so the logo reads clearly from a distance */}
+          <rect x="60" y="260" width="174" height="62" rx="14" fill="#7a3410" opacity="0.22" transform="translate(0 3)" />
+          <rect x="60" y="260" width="174" height="62" rx="14" fill="url(#hcb-logo-panel)" stroke={PURPLE} strokeWidth="2.5" />
+          <path d="M74 322 h146" stroke="#f47c3c" strokeWidth="4" strokeLinecap="round" />
+          <image href={RABBIT_LOGO_FULL} x="68" y="264" width="158" height="52" preserveAspectRatio="xMidYMid meet" />
           {/* headlight, grille, bumper */}
           <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
           <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
