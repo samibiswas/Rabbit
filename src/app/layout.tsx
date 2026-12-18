@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Bangla, Hind_Siliguri, Manrope } from "next/font/google";
+import { Baloo_Da_2, Hind_Siliguri, Manrope } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
 import "./globals.css";
@@ -11,8 +11,8 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-// Premium display: Anek Bangla — modern, confident Bengali headings (proper conjuncts)
-const anekBangla = Anek_Bangla({
+// Display: Baloo Da 2 — heavy rounded bold Bangla headlines (Sami's reference style, proper conjuncts)
+const balooDa = Baloo_Da_2({
   subsets: ["bengali", "latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-anek-bangla",
@@ -59,7 +59,7 @@ export default function RootLayout({
     <html
       lang="bn"
       suppressHydrationWarning
-      className={`${hindSiliguri.variable} ${anekBangla.variable} ${manrope.variable}`}
+      className={`${hindSiliguri.variable} ${balooDa.variable} ${manrope.variable}`}
     >
       <body className="min-h-screen antialiased selection:bg-[#7a5ae0] selection:text-white">
         <ThemeProvider>

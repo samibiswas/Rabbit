@@ -31,3 +31,7 @@
 @media (prefers-reduced-motion:reduce){
   .hcb-root *{animation-duration:.01s !important; animation-delay:0s !important; animation-iteration-count:1 !important}
 }
+.hcb-walk{animation:hcb-bob 0.9s ease-in-out 4.2s infinite alternate}
+@keyframes hcb-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
+.hcb-bag{transform-box:fill-box;transform-origin:50% 0;animation:hcb-sway 0.9s ease-in-out 4.2s infinite alternate}
+@keyframes hcb-sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}

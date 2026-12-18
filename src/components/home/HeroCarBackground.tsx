@@ -45,6 +45,14 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <stop offset="0%" stopColor="#e6f2f7" />
             <stop offset="100%" stopColor="#b9d6e2" />
           </linearGradient>
+          <linearGradient id="hcb-uniform" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#8b6cf0" />
+            <stop offset="100%" stopColor="#6a44d6" />
+          </linearGradient>
+          <linearGradient id="hcb-skin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#f6c491" />
+            <stop offset="100%" stopColor="#eda96f" />
+          </linearGradient>
           <radialGradient id="hcb-shadow" cx="50%" cy="50%" r="50%">
             <stop offset="0%" stopColor="#7a4a21" stopOpacity="0.28" />
             <stop offset="100%" stopColor="#7a4a21" stopOpacity="0" />
@@ -89,9 +97,6 @@ export default function HeroCarBackground({ className = "" }: Props) {
             <circle cx="562" cy="196" r="32" fill="#ffffff" stroke={TEAL} strokeWidth="6" />
             <path d="M562 179 V196 L575 204" fill="none" stroke="#e8641f" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
             <circle cx="562" cy="196" r="4" fill={TEAL} />
-            <text x="562" y="256" textAnchor="middle" fill={TEAL} fontSize="21" fontWeight="700" style={{ fontFamily: "inherit" }}>
-              ২ ঘণ্টা
-            </text>
           </g>
         </g>
 
@@ -159,68 +164,80 @@ export default function HeroCarBackground({ className = "" }: Props) {
         {/* walking path: van থেকে বাড়ির দরজার দিকে */}
         <path d="M296 375 Q390 364 500 375" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 10" opacity="0.4" />
 
-        {/* technician: clean premium character between van and house */}
+        {/* technician: professional branded character (Sami's reference style:
+            purple cap + zip jacket with logo, ID badge, tool bag with logo),
+            walking from the van toward the house door */}
         <motion.g
-          initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -30, y: -10 }}
+          initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -46, y: 0 }}
           animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 1.1, delay: reduceMotion ? 0 : 2.7, ease: "easeOut" }}
+          transition={{ duration: reduceMotion ? 0 : 1.6, delay: reduceMotion ? 0 : 2.6, ease: "easeOut" }}
         >
-          <g transform="translate(336 372) scale(1.22)">
-            <ellipse cx="2" cy="3" rx="34" ry="5" fill="url(#hcb-shadow)" />
-            {/* trousers: clean walking stride */}
-            <path d="M-4 -52 L-15 -26 L-19 -4" fill="none" stroke="#2c3550" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M7 -52 L15 -28 L24 -8" fill="none" stroke="#39435f" strokeWidth="12" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M-29 -2 h19 q5 0 4 5 h-23 Z" fill="#1d2430" />
-            <path d="M18 -6 h20 q5 1 4 7 h-24 Z" fill="#1d2430" />
-            {/* neck */}
-            <rect x="-5" y="-104" width="13" height="15" rx="6" fill="#e8a87c" />
-            {/* collar polo, brand purple */}
-            <path d="M-17 -96 q18-10 37 0 l4 44 q-22 8-45 0 Z" fill={PURPLE} />
-            <path d="M-9 -98 l10 11 l10-11 l6 5 l-16 16 l-16-16 Z" fill="#5b3fd1" />
-            <path d="M1 -83 v28" stroke="#ffffff" strokeWidth="3" opacity="0.7" />
-            {/* chest logo: transparent white icon directly on the purple polo */}
-            <image href={RABBIT_LOGO_ICON_WHITE} x="-15.5" y="-85" width="17" height="17" preserveAspectRatio="xMidYMid meet" />
-            {/* ID badge */}
-            <rect x="9" y="-80" width="12" height="16" rx="2.5" fill="#ffffff" />
-            <circle cx="15" cy="-74.5" r="3.2" fill="#f47c3c" />
-            <path d="M11.5 -67.5 h7" stroke="#9aa3b5" strokeWidth="2" strokeLinecap="round" />
-            <rect x="-19" y="-54" width="43" height="7" rx="3" fill="#2c3550" />
-            <rect x="-4" y="-54" width="10" height="7" rx="2" fill="#ffb25e" />
-            {/* left arm relaxed */}
-            <path d="M-15 -90 L-27 -64 L-22 -44" fill="none" stroke="#e8a87c" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M-15 -90 L-22 -72" stroke={PURPLE} strokeWidth="14" strokeLinecap="round" />
-            <circle cx="-22" cy="-43" r="5.2" fill="#f0b98a" />
-            {/* right arm down to toolbox handle */}
-            <path d="M17 -90 L31 -68 L35 -50" fill="none" stroke="#e8a87c" strokeWidth="9.5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M17 -90 L25 -74" stroke={PURPLE} strokeWidth="14" strokeLinecap="round" />
-            {/* professional toolbox: clean handle, lid, latches, logo badge */}
-            <g transform="translate(37 -48)">
-              <path d="M-9 0 v-7 q0-6 6-6 h12 q6 0 6 6 v7" fill="none" stroke="#22303c" strokeWidth="5" strokeLinecap="round" />
-              <circle cx="3" cy="-13" r="5.5" fill="#f0b98a" />
-              <rect x="-24" y="0" width="54" height="38" rx="8" fill="#232a4d" />
-              <rect x="-24" y="0" width="54" height="13" rx="6" fill="#2e3763" />
-              <rect x="-24" y="11" width="54" height="3" fill="#123c49" opacity="0.55" />
-              <rect x="-17" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
-              <rect x="15" y="7" width="8" height="11" rx="2" fill="#ffb25e" />
-              <image href={RABBIT_LOGO_ICON_WHITE} x="-7" y="17" width="20" height="18" preserveAspectRatio="xMidYMid meet" />
+          <g transform="translate(338 372) scale(1.24)">
+            <ellipse cx="4" cy="3" rx="36" ry="5" fill="url(#hcb-shadow)" />
+            <g className="hcb-walk">
+              {/* legs: clear walking stride toward the house (right) */}
+              <path d="M-3 -54 L-16 -30 L-24 -8" fill="none" stroke="#232a4d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M8 -54 L18 -32 L30 -14" fill="none" stroke="#2e3763" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
+              {/* shoes: back toe-off, front landing */}
+              <path d="M-34 -4 q12-4 20 0 q4 2 2 6 h-24 q-3-4 2-6" fill="#141824" />
+              <path d="M24 -12 h20 q6 1 5 7 h-27 q-2-6 2-7" fill="#141824" />
+              {/* neck */}
+              <rect x="-4" y="-106" width="13" height="16" rx="6" fill="#e8a87c" />
+              {/* purple zip jacket */}
+              <path d="M-19 -98 q21-11 42 0 l5 46 q-26 9-52 0 Z" fill="url(#hcb-uniform)" />
+              <path d="M-19 -98 q21-11 42 0 l1 10 q-22-9-44 0 Z" fill="#5b3fd1" opacity="0.55" />
+              {/* collar */}
+              <path d="M-10 -100 l12 12 l12-12 l7 6 l-19 18 l-19-18 Z" fill="#5b3fd1" />
+              {/* zipper */}
+              <path d="M2 -86 v32" stroke="#e9e2ff" strokeWidth="3.5" strokeLinecap="round" />
+              <rect x="-0.5" y="-84" width="5" height="8" rx="2" fill="#d9d0f7" />
+              {/* chest logo: white icon directly on the jacket */}
+              <image href={RABBIT_LOGO_ICON_WHITE} x="-17" y="-84" width="18" height="18" preserveAspectRatio="xMidYMid meet" />
+              {/* ID badge on lanyard */}
+              <path d="M12 -88 l4 12" stroke="#e9e2ff" strokeWidth="2.5" strokeLinecap="round" />
+              <rect x="10" y="-77" width="13" height="17" rx="2.5" fill="#ffffff" />
+              <circle cx="16.5" cy="-71.5" r="3.4" fill={PURPLE} />
+              <path d="M13 -64.5 h7" stroke="#9aa3b5" strokeWidth="2" strokeLinecap="round" />
+              {/* jacket hem + belt */}
+              <rect x="-23" y="-56" width="50" height="8" rx="3.5" fill="#232a4d" />
+              <rect x="-3" y="-56" width="11" height="8" rx="2" fill="#ffb25e" />
+              {/* left arm swung back (walking) */}
+              <path d="M-16 -92 L-30 -68 L-34 -48" fill="none" stroke="#e8a87c" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M-16 -92 L-26 -74" stroke="url(#hcb-uniform)" strokeWidth="15" strokeLinecap="round" />
+              <circle cx="-34" cy="-46" r="5.6" fill="#f0b98a" />
+              {/* right arm forward-down holding the tool bag */}
+              <path d="M19 -92 L33 -70 L38 -52" fill="none" stroke="#e8a87c" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
+              <path d="M19 -92 L28 -76" stroke="url(#hcb-uniform)" strokeWidth="15" strokeLinecap="round" />
+              {/* tool bag: navy, handle, latches, white logo */}
+              <g className="hcb-bag" transform="translate(40 -58)">
+                <path d="M-10 0 v-8 q0-7 7-7 h14 q7 0 7 7 v8" fill="none" stroke="#141824" strokeWidth="5.5" strokeLinecap="round" />
+                <circle cx="4" cy="-15" r="6" fill="#f0b98a" />
+                <rect x="-26" y="0" width="58" height="40" rx="9" fill="#232a4d" />
+                <rect x="-26" y="0" width="58" height="14" rx="7" fill="#2e3763" />
+                <rect x="-26" y="12" width="58" height="3" fill="#141824" opacity="0.5" />
+                <rect x="-18" y="8" width="8" height="11" rx="2" fill="#8b6cf0" />
+                <rect x="16" y="8" width="8" height="11" rx="2" fill="#8b6cf0" />
+                <image href={RABBIT_LOGO_ICON_WHITE} x="-7" y="18" width="21" height="19" preserveAspectRatio="xMidYMid meet" />
+              </g>
+              {/* head */}
+              <circle cx="-16" cy="-114" r="5.5" fill="#e8a87c" />
+              <circle cx="20" cy="-114" r="5.5" fill="#e8a87c" />
+              <ellipse cx="2" cy="-114" rx="18" ry="19" fill="url(#hcb-skin)" />
+              {/* hair at the sides under the cap */}
+              <path d="M-16 -118 q-1-12 8-16 l0 14 q-5 0-8 2 M20 -118 q1-12-8-16 l0 14 q5 0 8 2" fill="#1d1710" />
+              {/* purple cap with white logo, brim toward the house */}
+              <path d="M-17 -122 a19 16 0 0 1 38 0 Z" fill="url(#hcb-uniform)" />
+              <path d="M14 -124 h26 q8 0 7 8 h-33 Z" fill="#5b3fd1" />
+              <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="-137" width="15" height="15" preserveAspectRatio="xMidYMid meet" />
+              {/* face looking toward the house */}
+              <path d="M-8 -116 q4-2.5 8 0 M7 -116 q4-2.5 8 0" stroke="#1d1710" strokeWidth="2.6" strokeLinecap="round" fill="none" />
+              <circle cx="-3" cy="-111" r="2.6" fill="#1d1710" />
+              <circle cx="12" cy="-111" r="2.6" fill="#1d1710" />
+              <path d="M5 -110 q2.5 4 0 7" fill="none" stroke="#d18a52" strokeWidth="2.2" strokeLinecap="round" />
+              <path d="M-2 -100 q7 5.5 14 0" fill="none" stroke="#a85f33" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="-9" cy="-104" r="3.4" fill="#f2a56b" opacity="0.55" />
+              <circle cx="16" cy="-104" r="3.4" fill="#f2a56b" opacity="0.55" />
             </g>
-            {/* head: clean friendly face */}
-            <circle cx="-15" cy="-112" r="5" fill="#e8a87c" />
-            <circle cx="19" cy="-112" r="5" fill="#e8a87c" />
-            <ellipse cx="2" cy="-112" rx="17" ry="18" fill="#f0b98a" />
-            <path d="M-15 -116 q-1-13 10-16 l-2 12 q-5 1-8 4 M19 -116 q1-13-10-16 l2 12 q5 1 8 4" fill="#2c2118" />
-            {/* cap with real logo badge */}
-            <path d="M-16 -120 a18 15 0 0 1 36 0 Z" fill={PURPLE} />
-            <path d="M12 -122 h24 q7 0 6 7 h-30 Z" fill="#e8641f" />
-            <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="-134" width="14" height="14" preserveAspectRatio="xMidYMid meet" />
-            {/* brows, eyes, nose, smile */}
-            <path d="M-9 -114 q4-2.5 8 0 M6 -114 q4-2.5 8 0" stroke="#2c2118" strokeWidth="2.4" strokeLinecap="round" fill="none" />
-            <circle cx="-5" cy="-109" r="2.4" fill="#2c2118" />
-            <circle cx="10" cy="-109" r="2.4" fill="#2c2118" />
-            <path d="M3 -108 q2.5 4 0 7" fill="none" stroke="#d18a52" strokeWidth="2.2" strokeLinecap="round" />
-            <path d="M-4 -98 q6.5 5 13 0" fill="none" stroke="#a85f33" strokeWidth="2.8" strokeLinecap="round" />
-            <circle cx="-10" cy="-102" r="3.2" fill="#f2a56b" opacity="0.5" />
-            <circle cx="15" cy="-102" r="3.2" fill="#f2a56b" opacity="0.5" />
           </g>
         </motion.g>
       </svg>

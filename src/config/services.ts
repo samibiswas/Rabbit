@@ -33,7 +33,7 @@ export const SERVICE_CATEGORIES: ServiceCategory[] = [
       "en": "Keep your home and office tidy and running."
     },
     "description": {
-      "bn": "বাসা ও অফিস পরিষ্কার, নিরাপদ স্থানান্তর এবং নিয়মিত রক্ষণাবেক্ষণে পেশাদার সেবা।",
+      "bn": "আপনার বাড়ি ও অফিস রাখুন পরিষ্কার, সুন্দর ও সচল।",
       "en": "Professional home and office cleaning, safe relocation and regular maintenance services."
     }
   },
@@ -522,8 +522,8 @@ export const SERVICES: ServiceItem[] = [
     "categoryId": "home-repair-care",
     "image": "/images/services-new/water-purifier-servicing.svg",
     "title": {
-      "bn": "ওয়াটার ফিল্টার",
-      "en": "Water Filter Servicing"
+      "bn": "ওয়াটার পিউরিফায়ার",
+      "en": "Water Purifier"
     },
     "chipLabel": {
       "bn": "পিউরিফায়ার",
@@ -540,24 +540,16 @@ export const SERVICES: ServiceItem[] = [
     ],
     "tasks": [
       {
-        "bn": "ওয়াটার পিউরিফায়ার ইনস্টলেশন",
-        "en": "Water Purifier Installation"
+        "bn": "নতুন ওয়াটার পিউরিফায়ার স্থাপন",
+        "en": "New Water Purifier Installation"
       },
       {
-        "bn": "ফিল্টার ও কার্টিজ পরিবর্তন",
-        "en": "Filter & Cartridge Replacement"
+        "bn": "পানির সংযোগ ও ফিটিংস স্থাপন",
+        "en": "Water Connection & Fittings Installation"
       },
       {
-        "bn": "পানি লিকেজ পরীক্ষা",
-        "en": "Water Leakage Inspection"
-      },
-      {
-        "bn": "পানির প্রবাহ ও বিশুদ্ধকরণ সংক্রান্ত সমস্যা সমাধান",
-        "en": "Water Flow & Purification Problems"
-      },
-      {
-        "bn": "নিয়মিত সার্ভিসিং ও রক্ষণাবেক্ষণ",
-        "en": "Regular Servicing & Maintenance"
+        "bn": "ফিল্টার ও কার্টিজ সেটআপ এবং পরীক্ষা",
+        "en": "Filter & Cartridge Setup and Testing"
       }
     ],
     "demoStartingPriceBdt": "৳৪৫০",
@@ -590,24 +582,16 @@ export const SERVICES: ServiceItem[] = [
     ],
     "tasks": [
       {
-        "bn": "সিসি ক্যামেরা ইনস্টলেশন ও সেটআপ",
-        "en": "CC Camera Installation & Setup"
+        "bn": "নতুন সিসি ক্যামেরা স্থাপন ও ওয়্যারিং",
+        "en": "New CC Camera Installation & Wiring"
       },
       {
-        "bn": "DVR/NVR ও হার্ডডিস্ক সেটআপ",
-        "en": "DVR/NVR & Hard Disk Setup"
+        "bn": "DVR/NVR ও মনিটর সেটআপ",
+        "en": "DVR/NVR & Monitor Setup"
       },
       {
-        "bn": "মোবাইলে লাইভ ভিউ সেটআপ",
-        "en": "Mobile Live View Setup"
-      },
-      {
-        "bn": "ক্যামেরা সার্ভিসিং ও মেরামত",
-        "en": "Camera Servicing & Repair"
-      },
-      {
-        "bn": "ওয়্যারিং ও ক্যাবল ম্যানেজমেন্ট",
-        "en": "Wiring & Cable Management"
+        "bn": "মোবাইলে লাইভ দেখার সংযোগ স্থাপন",
+        "en": "Mobile Live View Connection Setup"
       }
     ],
     "demoStartingPriceBdt": "৳৫০০",
