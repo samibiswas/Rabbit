@@ -197,7 +197,7 @@ export function TechnicianPortalClient({
         {/* Sidebar */}
         <aside className="flex shrink-0 flex-col justify-between border-b border-[var(--border-color)] bg-[var(--bg-surface)] p-4 lg:w-64 lg:border-r lg:border-b-0 lg:p-5">
           <div>
-            <Link href="/technician" className="flex items-center gap-2.5 px-2 py-1">
+            <Link href="/technician" className="flex items-center gap-2.5 rounded-2xl bg-gradient-to-br from-[#7a5ae0] to-[#5f3fd1] px-3.5 py-3 shadow-md shadow-[#7a5ae0]/25">
               <Image
                 src={RABBIT_LOGO_ICON}
                 alt="Rabbit Service"
@@ -206,10 +206,10 @@ export function TechnicianPortalClient({
                 className="h-9 w-9 object-contain"
               />
               <div className="leading-tight">
-                <span className="font-display block text-base font-bold text-[var(--text-primary)]">
-                  Rabbit
+                <span className="font-display block text-base font-bold text-white">
+                  Rabbit Service
                 </span>
-                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[var(--text-muted)] uppercase">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-violet-200 uppercase">
                   TECH PORTAL
                 </span>
               </div>
@@ -310,6 +310,36 @@ export function TechnicianPortalClient({
           <main className="flex-1 p-5 sm:p-7">
             {activeTab === "overview" && (
               <div className="space-y-6">
+                {/* Greeting hero */}
+                <div className="overflow-hidden rounded-3xl bg-gradient-to-br from-[#7a5ae0] via-[#6a44d6] to-[#4a2f9e] p-6 text-white shadow-lg shadow-[#7a5ae0]/25 sm:p-7">
+                  <p className="text-xs font-semibold tracking-wide text-violet-200 uppercase">
+                    {pick({ bn: "টেকনিশিয়ান ড্যাশবোর্ড", en: "Technician Dashboard" })}
+                  </p>
+                  <h2 className="font-display mt-1.5 text-2xl font-bold">
+                    {pick({ bn: `আসসালামু আলাইকুম, ${tech.name}`, en: `Welcome, ${tech.name}` })}
+                  </h2>
+                  <p className="mt-1.5 max-w-xl text-sm text-violet-100">
+                    {pick({
+                      bn: "আজকের কাজ, নতুন রিকোয়েস্ট আর আপনার অবস্থা — সব এক জায়গায়। কাজের জন্য প্রস্তুত থাকলে Available করে রাখুন।",
+                      en: "Today's jobs, new requests and your status — all in one place. Stay Available when you are ready for work.",
+                    })}
+                  </p>
+                  <div className="mt-4 flex flex-wrap gap-2 text-xs font-semibold">
+                    <span className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">
+                      {pick({ bn: "চলমান কাজ", en: "Active jobs" })}: {fmtNum(myJobs.length)}
+                    </span>
+                    <span className="rounded-full bg-white/15 px-3 py-1.5 ring-1 ring-white/25">
+                      {pick({ bn: "নতুন রিকোয়েস্ট", en: "New requests" })}: {fmtNum(availableJobs.length)}
+                    </span>
+                    <span className="rounded-full bg-[#ffb25e] px-3 py-1.5 text-[#4a2a00]">
+                      {tech.availability === "available"
+                        ? pick({ bn: "● Available (প্রস্তুত)", en: "● Available" })
+                        : tech.availability === "busy"
+                          ? pick({ bn: "● Busy (ব্যস্ত)", en: "● Busy" })
+                          : pick({ bn: "● Offline (অফলাইন)", en: "● Offline" })}
+                    </span>
+                  </div>
+                </div>
                 {/* Availability Control */}
                 <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5">
                   <div>
@@ -375,13 +405,16 @@ export function TechnicianPortalClient({
                     return (
                       <div
                         key={i}
-                        className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 sm:p-5"
+                        className="relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 shadow-xs transition hover:shadow-md sm:p-5"
                       >
-                        <div className="flex items-center justify-between">
+                        <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7a5ae0] to-[#ffb25e]" aria-hidden="true" />
+                        <div className="flex items-center justify-between gap-2">
                           <span className="text-xs font-medium text-[var(--text-muted)]">
                             {pick(kpi.label)}
                           </span>
-                          <Icon className="h-4 w-4 text-[#7a5ae0] dark:text-violet-300" aria-hidden="true" />
+                          <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-[#7a5ae0]/12 text-[#7a5ae0] dark:bg-violet-500/20 dark:text-violet-300">
+                            <Icon className="h-4 w-4" aria-hidden="true" />
+                          </span>
                         </div>
                         <p className="font-display mt-2 text-2xl font-bold text-[var(--text-primary)]">
                           {kpi.val}

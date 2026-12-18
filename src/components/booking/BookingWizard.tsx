@@ -726,8 +726,7 @@ export function BookingWizard() {
                                     {pick(srv.title)}
                                   </span>
                                   <span className={`mt-1 block text-[11px] font-semibold ${active ? "text-white/85" : "text-[#7a5ae0] dark:text-violet-300"}`}>
-                                    {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
-                                    
+                                    {t.common.priceDiscussion}
                                   </span>
                                 </div>
                               </div>
@@ -776,8 +775,7 @@ export function BookingWizard() {
                             {pick(selectedService.title)}
                           </p>
                           <p className="text-[11px] font-semibold text-[#7a5ae0] dark:text-violet-300">
-                            {t.common.startingFrom} {selectedService.demoStartingPriceBdt}{" "}
-                            
+                            {t.common.priceDiscussion} • {t.common.priceOnRequest}
                           </p>
                         </div>
                       </div>

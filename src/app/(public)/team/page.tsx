@@ -107,7 +107,7 @@ export default function TeamPage() {
                   <strong className="text-[var(--text-primary)]">
                     {pick({ bn: "অভিজ্ঞতা:", en: "Experience:" })}
                   </strong>{" "}
-                  {member.experienceYears} {pick({ bn: "বছর", en: "years" })} • {pick(member.phone)}
+                  {member.experienceYears} {pick({ bn: "বছর", en: "years" })}
                 </p>
                 <p className="flex items-start gap-1.5">
                   <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#7a5ae0]" aria-hidden="true" />

@@ -29,9 +29,13 @@ export default function HeroCarBackground({ className = "" }: Props) {
       >
         <defs>
           <linearGradient id="hcb-van" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#ffa25e" />
-            <stop offset="55%" stopColor="#f47c3c" />
-            <stop offset="100%" stopColor="#e8641f" />
+            <stop offset="0%" stopColor="#9a7cf5" />
+            <stop offset="55%" stopColor="#7a5ae0" />
+            <stop offset="100%" stopColor="#5f3fd1" />
+          </linearGradient>
+          <linearGradient id="hcb-van-panel" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#ffc38f" />
+            <stop offset="100%" stopColor="#ff9e57" />
           </linearGradient>
           <linearGradient id="hcb-roof" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0%" stopColor="#f79a5f" />
@@ -114,7 +118,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
           {/* glossy highlight + side stripe */}
           <path d="M52 258 q90-14 190-6 v14 q-100-8-190 4 Z" fill="#ffffff" opacity="0.28" />
           <path d="M52 330 h290 v10 H52 Z" fill="#ffffff" opacity="0.22" />
-          <path d="M242 252 v102" stroke="#c65314" strokeWidth="3" opacity="0.55" />
+          <path d="M242 252 v102" stroke="#4a2f9e" strokeWidth="3" opacity="0.55" />
           {/* cab doorway, revealed when the door opens after the van stops */}
           <motion.path
             d="M248 258 h42 q14 0 24 14 l14 20 q6 9 6 20 v42 H248 Z"
@@ -137,19 +141,19 @@ export default function HeroCarBackground({ className = "" }: Props) {
             animate={reduceMotion ? { scaleX: 1 } : { scaleX: [1, 1, 0.34, 0.34, 1, 1] }}
             transition={{ duration: 6.2, times: [0, 0.355, 0.44, 0.62, 0.72, 1], ease: "easeInOut" }}
           >
-            <path d="M248 258 h42 q14 0 24 14 l14 20 q6 9 6 20 v42 H248 Z" fill="url(#hcb-van)" stroke="#c65314" strokeWidth="2.5" />
-            <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#c65314" strokeWidth="3" />
-            <rect x="256" y="310" width="20" height="6" rx="3" fill="#8a3d0d" opacity="0.7" />
+            <path d="M248 258 h42 q14 0 24 14 l14 20 q6 9 6 20 v42 H248 Z" fill="url(#hcb-van)" stroke="#4a2f9e" strokeWidth="2.5" />
+            <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#4a2f9e" strokeWidth="3" />
+            <rect x="256" y="310" width="20" height="6" rx="3" fill="#3c2780" opacity="0.7" />
           </motion.g>
           <rect x="322" y="282" width="10" height="20" rx="4" fill={TEAL} />
           {/* sliding-door panel line + chrome trim = premium finish */}
-          <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
-          <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
+          <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#4a2f9e" strokeWidth="2.5" opacity="0.45" />
+          <path d="M52 342 h290" stroke="#ffb25e" strokeWidth="3" opacity="0.9" />
           {/* Van livery: Sami's transparent PNG printed directly on the orange cargo
               body — no white panel/box. A thin cream pinstripe frames it like
               professional vehicle branding, logo centred with balanced margins. */}
-          <rect x="60" y="254" width="174" height="76" rx="13" fill="none" stroke="#fff3e2" strokeWidth="2" opacity="0.65" />
-          <rect x="64" y="258" width="166" height="68" rx="10" fill="none" stroke={PURPLE} strokeWidth="1.2" opacity="0.28" />
+          <rect x="58" y="252" width="178" height="82" rx="14" fill="url(#hcb-van-panel)" stroke="#fff3e2" strokeWidth="2" />
+          <rect x="63" y="257" width="168" height="72" rx="11" fill="none" stroke="#ffffff" strokeWidth="1.4" opacity="0.55" />
           <image
             href={RABBIT_LOGO_FULL}
             x="66"
@@ -157,17 +161,17 @@ export default function HeroCarBackground({ className = "" }: Props) {
             width="162"
             height="47"
             preserveAspectRatio="xMidYMid meet"
-            style={{ filter: "drop-shadow(0 1px 0 rgba(255,243,226,0.45))" }}
+            style={{ filter: "drop-shadow(0 1px 0 rgba(255,255,255,0.35))" }}
           />
-          <path d="M82 320 h130" stroke="#fff3e2" strokeWidth="3" strokeLinecap="round" opacity="0.85" />
+          <path d="M82 320 h130" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" opacity="0.8" />
           <path d="M82 320 h42" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" />
           {/* headlight, grille, bumper */}
           <path d="M326 316 h14 q4 8 0 16 h-14 Z" fill="#fff0b8" stroke="#d99a2b" strokeWidth="2" />
-          <path d="M330 338 h12 M330 345 h12" stroke="#8a3d0d" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
+          <path d="M330 338 h12 M330 345 h12" stroke="#3c2780" strokeWidth="3" strokeLinecap="round" opacity="0.6" />
           <path d="M312 354 h32 q6 0 6 6 v4 h-38 Z" fill="#d7dee5" />
           {/* wheel arches + alloy wheels */}
-          <path d="M84 354 a34 34 0 0 1 68 0 Z" fill="#7a3410" opacity="0.35" />
-          <path d="M254 354 a34 34 0 0 1 68 0 Z" fill="#7a3410" opacity="0.35" />
+          <path d="M84 354 a34 34 0 0 1 68 0 Z" fill="#33206e" opacity="0.4" />
+          <path d="M254 354 a34 34 0 0 1 68 0 Z" fill="#33206e" opacity="0.4" />
           {[
             [118, 356],
             [288, 356],

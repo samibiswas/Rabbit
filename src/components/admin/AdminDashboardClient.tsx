@@ -82,11 +82,14 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
           return (
             <div
               key={idx}
-              className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xs"
+              className="relative overflow-hidden rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-5 shadow-xs transition hover:shadow-md"
             >
+              <span className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#7a5ae0] to-[#ffb25e]" aria-hidden="true" />
               <div className="flex items-center justify-between text-xs text-[var(--text-muted)]">
-                <span className="inline-flex items-center gap-1.5 font-medium">
-                  <Icon className="h-3.5 w-3.5 text-[#7a5ae0] dark:text-violet-400" aria-hidden="true" />
+                <span className="inline-flex items-center gap-2 font-medium">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-xl bg-[#7a5ae0]/12 text-[#7a5ae0] dark:bg-violet-500/20 dark:text-violet-300">
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </span>
                   {card.label}
                 </span>
                 <MoreHorizontal className="h-4 w-4 opacity-50" aria-hidden="true" />

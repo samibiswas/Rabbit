@@ -27,6 +27,8 @@ export interface Dictionary {
     resetFilters: string;
     loading: string;
     startingFrom: string;
+    priceOnRequest: string;
+    priceDiscussion: string;
     demoLabel: string;
     estimatedTime: string;
     backToServices: string;
@@ -197,6 +199,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       resetFilters: "ফিল্টার রিসেট করুন",
       loading: "লোড হচ্ছে...",
       startingFrom: "শুরু",
+      priceOnRequest: "মূল্য জানতে কল করুন",
+      priceDiscussion: "মূল্য আলোচনা সাপেক্ষে",
       demoLabel: "(ডেমো)",
       estimatedTime: "সম্ভাব্য সময়",
       backToServices: "সব সার্ভিসে ফিরে যান",
@@ -380,6 +384,8 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       resetFilters: "Reset Filters",
       loading: "Loading...",
       startingFrom: "From",
+      priceOnRequest: "Call for Price",
+      priceDiscussion: "Price on discussion",
       demoLabel: "(Demo)",
       estimatedTime: "Estimated Time",
       backToServices: "Back to All Services",

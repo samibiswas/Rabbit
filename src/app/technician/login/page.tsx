@@ -59,8 +59,8 @@ export default function TechnicianLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#FAF3E8] px-4 py-12 dark:bg-[#0a0a0c]">
-      <div className="w-full max-w-md rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 shadow-xl sm:p-9">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#efe9ff] via-[#FAF3E8] to-[#ffe9d6] px-4 py-12 dark:from-[#17122b] dark:via-[#0a0a0c] dark:to-[#1d130a]">
+      <div className="w-full max-w-md relative overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-7 shadow-xl shadow-[#7a5ae0]/10 sm:p-9 before:absolute before:inset-x-0 before:top-0 before:h-1.5 before:bg-gradient-to-r before:from-[#7a5ae0] before:to-[#ffb25e]">
         <div className="flex items-center justify-center gap-2.5">
           <Image
             src={RABBIT_LOGO_ICON}

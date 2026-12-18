@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { ArrowRight, CalendarCheck, Check, Clock3, Eye, Share2 } from "lucide-react";
+import { ArrowRight, CalendarCheck, Check, Clock3, Eye, Phone, Share2 } from "lucide-react";
 import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
@@ -115,10 +115,13 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
             {pick(service.shortDescription)}
           </p>
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
-            <span className="font-semibold text-[#7a5ae0] dark:text-violet-300">
-              {t.common.startingFrom} {service.demoStartingPriceBdt}{" "}
-              
-            </span>
+            <a
+              href={SITE_CONFIG.contact.phoneHref}
+              className="relative z-10 inline-flex items-center gap-1.5 font-semibold text-[#7a5ae0] hover:underline dark:text-violet-300"
+            >
+              <Phone className="h-3.5 w-3.5" aria-hidden="true" />
+              {t.common.priceOnRequest}
+            </a>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-[#7a5ae0]/10 px-3 py-1 text-[12px] font-semibold tracking-wide text-[#7557d9] ring-1 ring-[#7a5ae0]/20 dark:bg-violet-400/10 dark:text-violet-200">
               <Clock3 className="h-3.5 w-3.5" aria-hidden="true" />
               {pick(service.demoDuration)}

@@ -81,7 +81,7 @@ export function AdminShell({
         <aside className="hidden w-64 shrink-0 flex-col justify-between border-r border-[var(--border-color)] bg-[var(--bg-surface)] p-5 lg:flex">
           <div>
             {/* Brand */}
-            <Link href="/admin" className="flex items-center gap-2.5 px-2 py-1">
+            <Link href="/admin" className="flex items-center gap-2.5 rounded-2xl bg-gradient-to-br from-[#7a5ae0] to-[#5f3fd1] px-3.5 py-3 shadow-md shadow-[#7a5ae0]/25">
               <Image
                 src={RABBIT_LOGO_ICON}
                 alt="Rabbit Service"
@@ -90,10 +90,10 @@ export function AdminShell({
                 className="h-9 w-9 object-contain"
               />
               <div className="leading-tight">
-                <span className="font-display block text-base font-bold text-[var(--text-primary)]">
-                  Rabbit
+                <span className="font-display block text-base font-bold text-white">
+                  Rabbit Service
                 </span>
-                <span className="block text-[10px] font-semibold tracking-[0.18em] text-[var(--text-muted)] uppercase">
+                <span className="block text-[10px] font-semibold tracking-[0.18em] text-violet-200 uppercase">
                   ADMIN PORTAL
                 </span>
               </div>
@@ -114,7 +114,7 @@ export function AdminShell({
                     href={item.href}
                     className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors ${
                       active
-                        ? "bg-[var(--bg-subtle)] font-semibold text-[#7a5ae0] dark:text-violet-300"
+                        ? "bg-[#7a5ae0] font-semibold text-white shadow-sm shadow-[#7a5ae0]/30"
                         : "text-[var(--text-muted)] hover:bg-[var(--bg-page)] hover:text-[var(--text-primary)]"
                     }`}
                   >

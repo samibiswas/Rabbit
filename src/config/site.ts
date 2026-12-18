@@ -19,8 +19,8 @@ export const SITE_CONFIG = {
     "Everything Your Home Needs.",
   ],
   demoNotice: {
-    bn: "নমুনা মূল্য প্রদর্শিত | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
-    en: "Sample prices shown | Repair • Maintenance • Technical Construction | 5-Day Free Service Guarantee",
+    bn: "মূল্য আলোচনা সাপেক্ষে | মেরামত • রক্ষণাবেক্ষণ • নির্মাণ কারিগরি সেবা | ৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
+    en: "Price on discussion | Repair • Maintenance • Technical Construction | 5-Day Free Service Guarantee",
   } satisfies LocalizedText,
   // আসল contact details (owner-confirmed)
   contact: {

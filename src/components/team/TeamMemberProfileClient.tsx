@@ -120,10 +120,13 @@ export function TeamMemberProfileClient({ member }: { member: TeamMember }) {
             <div className="rounded-2xl border border-[var(--border-color)] bg-[var(--bg-page)] p-4">
               <div className="flex items-center gap-2 text-xs text-[var(--text-muted)]">
                 <CheckCircle2 className="h-4 w-4 text-[#7a5ae0]" aria-hidden="true" />
-                <span>{pick({ bn: "মোবাইল", en: "Mobile" })}</span>
+                <span>{pick({ bn: "যোগাযোগ (অফিস)", en: "Contact (Office)" })}</span>
               </div>
-              <p className="font-display mt-1.5 text-xl font-bold text-[var(--text-primary)]">
-                {pick(member.phone)}
+              <a href={SITE_CONFIG.contact.phoneHref} className="font-display mt-1.5 block text-xl font-bold text-[var(--text-primary)] hover:text-[#7a5ae0]">
+                {SITE_CONFIG.contact.phoneDisplay}
+              </a>
+              <p className="mt-1 text-[11px] text-[var(--text-muted)]">
+                {pick({ bn: "টেকনিশিয়ান সম্পর্কে জানতে অফিসে কল করুন", en: "Call the office to reach this technician" })}
               </p>
             </div>
           </div>
