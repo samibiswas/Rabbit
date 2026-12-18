@@ -722,10 +722,10 @@ export function BookingWizard() {
                                   <ServiceIcon name={srv.iconName} className="h-4 w-4" />
                                 </div>
                                 <div className="min-w-0">
-                                  <span className="block text-xs font-bold text-[var(--text-primary)]">
+                                  <span className={`block text-xs font-bold ${active ? "text-white" : "text-[var(--text-primary)]"}`}>
                                     {pick(srv.title)}
                                   </span>
-                                  <span className="mt-1 block text-[11px] font-semibold text-[#7a5ae0] dark:text-violet-300">
+                                  <span className={`mt-1 block text-[11px] font-semibold ${active ? "text-white/85" : "text-[#7a5ae0] dark:text-violet-300"}`}>
                                     {t.common.startingFrom} {srv.demoStartingPriceBdt}{" "}
                                     
                                   </span>
@@ -733,7 +733,7 @@ export function BookingWizard() {
                               </div>
                               {active && (
                                 <CheckCircle2
-                                  className="h-5 w-5 shrink-0 text-[#7a5ae0] dark:text-violet-300"
+                                  className="h-5 w-5 shrink-0 text-white"
                                   aria-hidden="true"
                                 />
                               )}
