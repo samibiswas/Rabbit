@@ -84,6 +84,7 @@ export interface Dictionary {
     step1: string;
     step2: string;
     step3: string;
+    selectPropertyType: string;
     selectCategory: string;
     selectService: string;
     propertyAddressLabel: string;
@@ -269,8 +270,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       step1: "সার্ভিস নির্বাচন",
       step2: "প্রপার্টি তথ্য",
       step3: "গ্রাহকের তথ্য",
-      selectCategory: "১. সার্ভিস ক্যাটাগরি",
-      selectService: "২. নির্দিষ্ট সার্ভিস নির্বাচন করুন",
+      selectPropertyType: "১. প্রপার্টির ধরন নির্বাচন করুন",
+      selectCategory: "২. সার্ভিস ক্যাটাগরি",
+      selectService: "৩. নির্দিষ্ট সার্ভিস নির্বাচন করুন",
       propertyAddressLabel: "প্রপার্টির পূর্ণ ঠিকানা",
       propertyAddressPlaceholder: "বাড়ি নং, রোড, এলাকা ও ফ্লোর/ফ্ল্যাট নং লিখুন",
       preferredScheduleLabel: "পছন্দের তারিখ ও সময়",
@@ -454,8 +456,9 @@ export const DICTIONARIES: Record<Locale, Dictionary> = {
       step1: "Select Service",
       step2: "Property Details",
       step3: "Customer Info",
-      selectCategory: "1. Service Category",
-      selectService: "2. Select Specific Service",
+      selectPropertyType: "1. Select Property Type",
+      selectCategory: "2. Service Category",
+      selectService: "3. Select Specific Service",
       propertyAddressLabel: "Full Property Address",
       propertyAddressPlaceholder: "House/Flat no, road, area, and floor",
       preferredScheduleLabel: "Preferred Date & Time",

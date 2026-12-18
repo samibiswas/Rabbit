@@ -18,6 +18,7 @@ export function escapeCsvCell(value: string): string {
 }
 
 export const createBookingSchema = z.object({
+  property_type: z.enum(["residential", "commercial", "new-construction"]).default("residential"),
   service_slug: z.string().min(2).max(100),
   customer_name: z
     .string()

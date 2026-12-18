@@ -13,7 +13,10 @@ import {
   CheckCircle2,
   ChevronDown,
   Clock,
+  Building2,
   Copy,
+  HardHat,
+  Home,
   Loader2,
   Mail,
   MapPin,
@@ -32,7 +35,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { toBnDigits } from "@/lib/numerals";
 import { isValidBdPhone, normalizeBdPhone, toEnglishDigits } from "@/lib/phone";
 import { useI18n } from "@/lib/i18n/context";
-import type { ServiceCategoryId } from "@/types/booking";
+import type { PropertyType, ServiceCategoryId } from "@/types/booking";
 
 const DRAFT_STORAGE_KEY = "rabbit_booking_draft_v1";
 
@@ -45,6 +48,19 @@ const SCHEDULE_SLOTS: Array<{ id: ScheduleSlotId; label: { bn: string; en: strin
   { id: "evening", label: { bn: "বিকেল ৪–৮", en: "Evening 4–8" } },
   { id: "night", label: { bn: "সন্ধ্যা ৮–১০", en: "Night 8–10" } },
 ];
+ 
+const PROPERTY_OPTIONS: Array<{ id: PropertyType; icon: typeof Home }> = [
+  { id: "residential", icon: Home },
+  { id: "commercial", icon: Building2 },
+  { id: "new-construction", icon: HardHat },
+];
+
+// Property type অনুযায়ী category সাজানো: সবচেয়ে প্রাসঙ্গিক category আগে
+const CATEGORY_ORDER: Record<PropertyType, ServiceCategoryId[]> = {
+  residential: ["home-repair-care", "property-maintenance-support", "new-construction-installation"],
+  commercial: ["property-maintenance-support", "home-repair-care", "new-construction-installation"],
+  "new-construction": ["new-construction-installation", "home-repair-care", "property-maintenance-support"],
+};
 
 function createIdempotencyKey(): string {
   return typeof crypto !== "undefined" && crypto.randomUUID
@@ -89,6 +105,7 @@ function resolveInitialArea(rawArea: string): string {
 
 interface BookingDraft {
   step?: 1 | 2 | 3;
+  propertyType?: PropertyType;
   categoryId?: ServiceCategoryId;
   serviceSlug?: string;
   selectedArea?: string;
@@ -122,6 +139,11 @@ export function BookingWizard() {
   const emailRef = useRef<HTMLInputElement>(null);
 
   const [step, setStep] = useState<1 | 2 | 3>(preselected ? 2 : 1);
+  const [propertyType, setPropertyType] = useState<PropertyType>(
+    preselected?.categoryId === "new-construction-installation"
+      ? "new-construction"
+      : "residential"
+  );
   const [categoryId, setCategoryId] = useState<ServiceCategoryId>(
     preselected?.categoryId || "home-repair-care"
   );
@@ -173,6 +195,7 @@ export function BookingWizard() {
         const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
         if (raw) {
           const draft = JSON.parse(raw) as BookingDraft;
+          if (draft.propertyType) setPropertyType(draft.propertyType);
           if (draft.categoryId) setCategoryId(draft.categoryId);
           if (draft.serviceSlug && getServiceBySlug(draft.serviceSlug)) {
             setServiceSlug(draft.serviceSlug);
@@ -206,6 +229,7 @@ export function BookingWizard() {
       try {
         const draft: BookingDraft = {
           step,
+          propertyType,
           categoryId,
           serviceSlug,
           selectedArea,
@@ -227,6 +251,7 @@ export function BookingWizard() {
     draftLoaded,
     createdBooking,
     step,
+    propertyType,
     categoryId,
     serviceSlug,
     selectedArea,
@@ -264,17 +289,45 @@ export function BookingWizard() {
     });
   };
 
+  const orderedCategories = useMemo(
+    () =>
+      CATEGORY_ORDER[propertyType]
+        .map((id) => SERVICE_CATEGORIES.find((c) => c.id === id))
+        .filter((c): c is (typeof SERVICE_CATEGORIES)[number] => Boolean(c)),
+    [propertyType]
+  );
+
   const categoryServices = useMemo(
-    () => SERVICES.filter((s) => s.categoryId === categoryId),
-    [categoryId]
+    () =>
+      SERVICES.filter(
+        (s) => s.categoryId === categoryId && s.propertyTypes.includes(propertyType)
+      ),
+    [categoryId, propertyType]
   );
 
   const selectedService = getServiceBySlug(serviceSlug) || categoryServices[0];
 
   const handleCategoryChange = (nextCat: ServiceCategoryId) => {
     setCategoryId(nextCat);
-    const firstInCat = SERVICES.find((s) => s.categoryId === nextCat);
+    const firstInCat = SERVICES.find(
+      (s) => s.categoryId === nextCat && s.propertyTypes.includes(propertyType)
+    );
     if (firstInCat) setServiceSlug(firstInCat.slug);
+  };
+
+  const handlePropertyTypeChange = (nextType: PropertyType) => {
+    setPropertyType(nextType);
+    // প্রপার্টির ধরন অনুযায়ী সবচেয়ে প্রাসঙ্গিক category ও তার প্রথম service আসবে
+    for (const catId of CATEGORY_ORDER[nextType]) {
+      const first = SERVICES.find(
+        (s) => s.categoryId === catId && s.propertyTypes.includes(nextType)
+      );
+      if (first) {
+        setCategoryId(catId);
+        setServiceSlug(first.slug);
+        break;
+      }
+    }
   };
 
   const areaDisplay = useMemo(() => {
@@ -410,6 +463,7 @@ export function BookingWizard() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          property_type: propertyType,
           service_slug: selectedService.slug,
           customer_name: customerName.trim(),
           phone: normalizedPhone,
@@ -667,14 +721,45 @@ export function BookingWizard() {
                     transition={{ duration: 0.25 }}
                     className="space-y-4 sm:space-y-6"
                   >
-                    {/* Category Selector: Horizontal chip row on mobile, 3-col grid on sm+ */}
+                    {/* ১. Property Type Selector */}
+                    <div>
+                      <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
+                        {t.booking.selectPropertyType} *
+                      </label>
+                      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
+                        {PROPERTY_OPTIONS.map((opt) => {
+                          const Icon = opt.icon;
+                          const active = propertyType === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => handlePropertyTypeChange(opt.id)}
+                              aria-pressed={active}
+                              className={`flex flex-col items-center gap-1.5 rounded-2xl border px-2 py-3 text-center transition-all sm:flex-row sm:justify-center sm:gap-2 sm:p-3.5 ${
+                                active
+                                  ? "border-[#7a5ae0] bg-[#7a5ae0] text-white shadow-sm"
+                                  : "border-[var(--border-color)] bg-[var(--bg-page)] hover:bg-[var(--bg-subtle)]/50"
+                              }`}
+                            >
+                              <Icon className={`h-5 w-5 shrink-0 ${active ? "text-white" : "text-[#7a5ae0] dark:text-violet-300"}`} aria-hidden="true" />
+                              <span className={`text-[11px] font-bold leading-snug sm:text-xs ${active ? "text-white" : "text-[var(--text-primary)]"}`}>
+                                {t.propertyTypes[opt.id]}
+                              </span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    {/* ২. Category Selector: property type অনুযায়ী সাজানো */}
                     <div>
                       <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
                         {t.booking.selectCategory} *
                       </label>
                       <div className="relative">
                         <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-                          {SERVICE_CATEGORIES.map((cat) => (
+                          {orderedCategories.map((cat) => (
                             <button
                               key={cat.id}
                               type="button"
@@ -1212,6 +1297,7 @@ export function BookingWizard() {
                       {pick(selectedService.title)}
                     </p>
                     <p className="text-xs text-[var(--text-muted)]">
+                      {t.propertyTypes[propertyType]} •{" "}
                       {pick(SERVICE_CATEGORIES.find((cat) => cat.id === selectedService.categoryId)?.title || selectedService.title)}
                     </p>
                   </div>
