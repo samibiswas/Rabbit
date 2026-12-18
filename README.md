@@ -1,105 +1,77 @@
-# Rabbit Service — Home Maintenance & Property Solutions
+# Rabbit Service — আপনার প্রপার্টি, আমাদের সম্পূর্ণ দায়িত্ব
 
-A production-oriented, bilingual (**Bangla / English**) web platform for **Rabbit Service** built with **Next.js 15 (App Router)**, **React 19**, **TypeScript**, **Tailwind CSS v4**, **Auth.js (NextAuth v5)**, and **Google Sheets**.
+**একটি কলেই, সম্পত্তির সকল সমাধান। One Call. Complete Property Solutions.**
+
+🌐 Live: https://rabbit-delta-three.vercel.app/
+📦 Repository: https://github.com/samibiswas/Rabbit
+
+Rabbit Service-এর bilingual (বাংলা / English) web platform — home maintenance, cleaning, shifting, renovation ও property solutions-এর জন্য। Built with **Next.js 15 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**, deployed on **Vercel**.
 
 ---
 
 ## Key Features
 
-- **Bilingual (`bn` / `en`) & Theme System (`light` / `dark`)**
-  - Full Bangla and English UI dictionaries with persistent client preferences.
-  - Custom `Hind Siliguri`, `Poppins`, and `Bricolage Grotesque` typography via `next/font/google`.
-- **Service Catalogue & Property Solutions**
-  - 21 services across 3 categories (*Home Repair & Care*, *Property Maintenance & Support*, *New Construction & Installation*).
-  - Searchable and filterable `/services` catalogue, SSG-rendered `/services/[slug]` detail pages, `/solutions`, `/about`, `/team`, `/team/[id]`, and `/contact`.
-- **3-Step Online Booking & Protected Tracking**
-  - Guided 3-step booking flow (`/booking`) with Bengali/English phone normalization, idempotency protection, honeypot + Cloudflare Turnstile spam protection, and rate limiting.
-  - Cryptographically unique Booking IDs (`RS-XXXXXX`) and HMAC-SHA256-protected `/track-booking` status timeline (`Booking ID + Mobile Number`).
-- **Google Sheets Operational Backend**
-  - Server-only Google Sheets adapter (`Bookings` and `BookingTimeline` tabs) with targeted row lookups and automatic `.data/bookings.json` fallback in local development.
-- **Protected Admin Portal (`/admin`)**
-  - Auth.js session & `scrypt` password verification (`scripts/hash-password.mjs`), brute-force rate limiting, and fail-closed `ADMIN_ALLOWED_EMAILS` guard.
-  - SaaS-style dashboard, paginated/searchable bookings list, and status-update workflow with enforced transition rules.
-
----
+- **Bilingual UI (বাংলা / English) + light/dark theme**
+  - Premium typography: **Anek Bangla** (Bangla headlines), **Plus Jakarta Sans** (English), **Hind Siliguri** (body) — proper Bengali conjuncts, no broken glyphs.
+  - Animated hero: branded service van arrives, technician steps down and walks to the house.
+- **Service catalogue — 3 categories**
+  1. মেরামত ও টেকনিক্যাল সার্ভিস
+  2. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স
+  3. নতুন নির্মাণ, রেনোভেশন ও ইন্টেরিয়র
+  - Searchable/filterable `/services`, individual service pages, real 9-member technician team (`/team`), About, Contact.
+  - মানিকগঞ্জ first/default coverage; prices shown as “মূল্য জানতে কল করুন” (no public price list).
+  - Payment badges (display only): Cash, bKash, Nagad, Rocket, Card.
+- **Online booking & tracking**
+  - Guided booking starting with property type (আবাসিক / কমার্শিয়াল / নতুন নির্মাণ), category/service filtering by type.
+  - Booking ID + mobile number দিয়ে protected `/track-booking` status timeline.
+  - 5-day service guarantee terms in FAQ (same problem recurs → labour free; parts/travel extra).
+- **Admin & technician portals**
+  - Protected `/admin` dashboard: bookings, status workflow, and a website content editor.
+  - Technician portal for the field team.
+  - Admin setup is environment-based (no default password in code).
 
 ## Tech Stack
 
-- **Framework:** Next.js 15.5 (App Router, Turbopack dev)
-- **Language:** TypeScript (strict)
-- **UI & Motion:** React 19, Tailwind CSS v4, Framer Motion, Lucide Icons
-- **Validation & Security:** Zod, Node `crypto` (`scrypt` + `HMAC-SHA256`), Cloudflare Turnstile, Upstash Redis (`@upstash/ratelimit`)
-- **Database:** Google Sheets API (`googleapis`)
-- **Testing & Quality:** Vitest, ESLint (`eslint-config-next`), TypeScript (`tsc --noEmit`)
-
----
+- **Framework:** Next.js 15.5 (App Router) · React 19 · TypeScript (strict)
+- **UI & Motion:** Tailwind CSS v4 · Framer Motion · Lucide Icons
+- **Auth & Security:** Auth.js (NextAuth v5) · scrypt password hashing · Zod validation · rate limiting · HMAC-protected tracking
+- **Data:** Google Sheets adapter (server-only) with local fallback in development
+- **Quality:** Vitest · ESLint · `tsc --noEmit`
 
 ## Getting Started
 
-### 1. Install dependencies
 ```bash
 npm install
-```
-
-### 2. Configure environment variables
-Copy `.env.example` to `.env.local` and fill in your values:
-```bash
-cp .env.example .env.local
-```
-
-Generate an admin `scrypt` password hash:
-```bash
-node scripts/hash-password.mjs "YOUR_STRONG_PASSWORD"
-```
-
-> **Note:** In local development (`NODE_ENV !== "production"`), bookings fall back to `.data/bookings.json` when Google Sheets variables are not set. In production, all required variables in `.env.example` must be configured.
-
-### 3. Run development server
-```bash
+cp .env.example .env.local   # fill in your own values — never commit .env.local
 npm run dev
 ```
-Open [http://localhost:3000](http://localhost:3000) in your browser.
 
----
+Open http://localhost:3000
 
-## Available Scripts
+## Scripts
 
 | Command | Description |
 |---|---|
-| `npm run dev` | Start Next.js dev server with Turbopack |
-| `npm run build` | Build production bundle |
-| `npm run start` | Start production server |
-| `npm run typecheck` | Run TypeScript type checking (`tsc --noEmit`) |
-| `npm run lint` | Run ESLint across the codebase |
-| `npm run test` | Run Vitest unit tests |
+| `npm run dev` | Development server |
+| `npm run build` | Production build |
+| `npm run start` | Production server |
+| `npm run typecheck` | TypeScript check |
+| `npm run lint` | ESLint |
+| `npm run test` | Vitest unit tests |
 
 ---
 
-## Project Structure
+© Rabbit Service. All rights reserved.
 
-```text
-src/
-  app/
-    (public)/          # Public pages (Home, Services, Solutions, Team, About, Contact, Booking, Track)
-    admin/
-      (protected)/     # Auth-guarded Admin Dashboard, Bookings List, Booking Detail
-      login/           # Admin Login
-    api/               # Server-side route handlers (bookings, tracking, admin, auth)
-  components/          # Reusable UI, layout, booking, service, team, and admin components
-  config/              # Site configuration (SITE_CONFIG) and canonical service catalogue
-  lib/
-    auth/              # Auth.js configuration & scrypt password verification
-    google-sheets/     # Server-only Google Sheets & local dev store repository
-    i18n/              # Bilingual (bn/en) dictionaries & context
-    security/          # Rate limiting (Upstash/in-memory), IP extraction, Booking ID & HMAC helpers
-    validation/        # Zod schemas & CSV formula-injection escaping
-    env.ts             # Zod environment variable validation
-    phone.ts           # Bengali/English digit & BD phone normalization
-  types/               # Shared TypeScript types & booking status transition rules
-```
+## Production Environment
 
----
+সব environment variable-এর template ও ব্যাখ্যা: [`.env.example`](.env.example) ·
+Launch-এর বাকি কাজ: [`LAUNCH_CHECKLIST.md`](LAUNCH_CHECKLIST.md)
 
-## Pre-Launch Checklist
-
-Before deploying to production, complete every item in [LAUNCH_CHECKLIST.md](./LAUNCH_CHECKLIST.md) (replace demo contact details, pricing, team profiles, and set `SITE_CONFIG.isDemo = false`).
+Required in production: `AUTH_SECRET`, `ADMIN_ALLOWED_EMAILS`,
+`ADMIN_PASSWORD_HASH`, `GOOGLE_SHEETS_SPREADSHEET_ID`,
+`GOOGLE_SERVICE_ACCOUNT_EMAIL`, `GOOGLE_SERVICE_ACCOUNT_PRIVATE_KEY`,
+`TRACKING_SECRET_PEPPER`, `NEXT_PUBLIC_SITE_URL`.
+Recommended: Cloudflare Turnstile keys. Optional: Upstash Redis.
+কোনো আসল secret কখনো repo-তে commit করা যাবে না — Vercel Environment
+Variables-এ বসাতে হবে।

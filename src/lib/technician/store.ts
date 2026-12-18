@@ -14,6 +14,10 @@ interface TechnicianStoreData {
 let memoryFallback: TechnicianStoreData | null = null;
 
 function buildSeedData(): TechnicianStoreData {
+  // Production-এ demo technician account তৈরি হবে না — real account admin/apply flow দিয়ে আসবে।
+  if (process.env.NODE_ENV === "production") {
+    return { technicians: [], assignments: {} };
+  }
   const now = new Date().toISOString();
   return {
     technicians: [
@@ -60,7 +64,7 @@ async function readStore(): Promise<TechnicianStoreData> {
   try {
     const raw = await fs.readFile(TECH_DATA_FILE, "utf-8");
     const parsed = JSON.parse(raw) as TechnicianStoreData;
-    if (!Array.isArray(parsed.technicians) || parsed.technicians.length === 0) {
+    if (!Array.isArray(parsed.technicians)) {
       const seeded = buildSeedData();
       await writeStore(seeded);
       return seeded;

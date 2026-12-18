@@ -1,7 +1,7 @@
 import type { LocalizedText } from "@/types/booking";
 
 export const SITE_CONFIG = {
-  isDemo: true,
+  isDemo: false,
   brandName: "Rabbit Service",
   category: {
     en: "Home Maintenance & Property Solutions",

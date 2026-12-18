@@ -1088,11 +1088,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: ইলেকট্রিক, স্যানিটারি ও পানি সংক্রান্ত সমাধান। অভিজ্ঞতা: 4 বছর। সেবা এলাকা: সকল এলাকা।",
       "en": "Skills: Electrical, Sanitary & Water Solutions. Experience: 4 years. Service area: All Areas."
     },
-    "phone": {
-      "bn": "০১৭০৭৩৪১৫৫০",
-      "en": "01707341550"
-    },
-    "phoneHref": "tel:+8801707341550",
     "skills": [
       {
         "bn": "ইলেকট্রিক, স্যানিটারি ও পানি সংক্রান্ত সমাধান",
@@ -1119,11 +1114,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: থাই অ্যালুমিনিয়াম, SS ও গ্লাসের কাজ। অভিজ্ঞতা: 18 বছর। সেবা এলাকা: সকল এলাকা।",
       "en": "Skills: Thai Aluminium, SS & Glass Work. Experience: 18 years. Service area: All Areas."
     },
-    "phone": {
-      "bn": "০১৭২১২০২৯৯০",
-      "en": "01721202990"
-    },
-    "phoneHref": "tel:+8801721202990",
     "skills": [
       {
         "bn": "থাই অ্যালুমিনিয়াম, SS ও গ্লাসের কাজ",
@@ -1150,11 +1140,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: থাই অ্যালুমিনিয়াম ও গ্লাসের কাজ। অভিজ্ঞতা: 8 বছর। সেবা এলাকা: মানিকগঞ্জ।",
       "en": "Skills: Thai Aluminium & Glass Work. Experience: 8 years. Service area: Manikganj."
     },
-    "phone": {
-      "bn": "০১৭০৭১৩৭৩৯৫",
-      "en": "01707137395"
-    },
-    "phoneHref": "tel:+8801707137395",
     "skills": [
       {
         "bn": "থাই অ্যালুমিনিয়াম ও গ্লাসের কাজ",
@@ -1181,11 +1166,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: ইলেকট্রিক ও স্যানিটারি সেবা। অভিজ্ঞতা: 4 বছর। সেবা এলাকা: মানিকগঞ্জ।",
       "en": "Skills: Electrical & Sanitary Service. Experience: 4 years. Service area: Manikganj."
     },
-    "phone": {
-      "bn": "০১৭০১৮৯৬২৭০",
-      "en": "01701896270"
-    },
-    "phoneHref": "tel:+8801701896270",
     "skills": [
       {
         "bn": "ইলেকট্রিক ও স্যানিটারি সেবা",
@@ -1212,11 +1192,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: এসি ও ওয়াশিং মেশিন। অভিজ্ঞতা: 5 বছর। সেবা এলাকা: খিলগাঁও, মালিবাগ, রামপুরা।",
       "en": "Skills: AC & Washing Machine. Experience: 5 years. Service area: Khilgaon, Malibagh, Rampura."
     },
-    "phone": {
-      "bn": "০১৮৮৪১৭২৯৪",
-      "en": "0188417294"
-    },
-    "phoneHref": "tel:+880188417294",
     "skills": [
       {
         "bn": "এসি ও ওয়াশিং মেশিন",
@@ -1243,11 +1218,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: এসি, ফ্রিজ, ওয়াশিং মেশিন ও গিজার। অভিজ্ঞতা: 2 বছর। সেবা এলাকা: মানিকগঞ্জ।",
       "en": "Skills: AC, Fridge, Washing Machine & Geyser. Experience: 2 years. Service area: Manikganj."
     },
-    "phone": {
-      "bn": "০১৭০১৮৯৪৭১৯",
-      "en": "01701894719"
-    },
-    "phoneHref": "tel:+8801701894719",
     "skills": [
       {
         "bn": "এসি, ফ্রিজ, ওয়াশিং মেশিন ও গিজার",
@@ -1274,11 +1244,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: রং ও ওয়াল পেইন্টিং। অভিজ্ঞতা: 5 বছর। সেবা এলাকা: সকল এলাকা।",
       "en": "Skills: Painting & Wall Painting. Experience: 5 years. Service area: All Areas."
     },
-    "phone": {
-      "bn": "০১৬৩৩০১৪০৯৪",
-      "en": "01633014094"
-    },
-    "phoneHref": "tel:+8801633014094",
     "skills": [
       {
         "bn": "রং ও ওয়াল পেইন্টিং",
@@ -1299,8 +1264,6 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: রং ও ওয়াল পেইন্টিং। অভিজ্ঞতা: 7 বছর। সেবা এলাকা: মানিকগঞ্জ।",
       "en": "Skills: Painting & Wall Painting. Experience: 7 years. Service area: Manikganj."
     },
-    "phone": { "bn": "০১৭৫২৮৮৬৭৯৮", "en": "01752886798" },
-    "phoneHref": "tel:+8801752886798",
     "skills": [{ "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" }],
     "experienceYears": 7,
     "areas": { "bn": "মানিকগঞ্জ", "en": "Manikganj" }
@@ -1313,15 +1276,12 @@ export const TEAM_MEMBERS = [
       "bn": "দক্ষতা: রং ও ওয়াল পেইন্টিং। অভিজ্ঞতা: 6 বছর। সেবা এলাকা: মানিকগঞ্জ।",
       "en": "Skills: Painting & Wall Painting. Experience: 6 years. Service area: Manikganj."
     },
-    "phone": { "bn": "০১৬০৮০৩১৩৬৩", "en": "01608031363" },
-    "phoneHref": "tel:+8801608031363",
     "skills": [{ "bn": "রং ও ওয়াল পেইন্টিং", "en": "Painting & Wall Painting" }],
     "experienceYears": 6,
     "areas": { "bn": "মানিকগঞ্জ", "en": "Manikganj" }
   }
 ];
 
-export const DEMO_TEAM_MEMBERS = TEAM_MEMBERS;
 
 export function getServiceBySlug(slug: string): ServiceItem | undefined {
   return SERVICES.find((s) => s.slug === slug);

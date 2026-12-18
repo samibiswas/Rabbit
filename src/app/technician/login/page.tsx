@@ -5,8 +5,7 @@ import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, Lock, Mail, Sparkles, Wrench } from "lucide-react";
-import { SITE_CONFIG } from "@/config/site";
+import { ArrowLeft, Lock, Mail, Wrench } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 export default function TechnicianLoginPage() {
@@ -53,10 +52,6 @@ export default function TechnicianLoginPage() {
     }
   };
 
-  const fillDemoCredentials = () => {
-    setIdentifier("tech@rabbitservice.bd");
-    setPassword("rabbit1234");
-  };
 
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-gradient-to-br from-[#efe9ff] via-[#FAF3E8] to-[#ffe9d6] px-4 py-12 dark:from-[#17122b] dark:via-[#0a0a0c] dark:to-[#1d130a]">
@@ -91,28 +86,6 @@ export default function TechnicianLoginPage() {
           </p>
         </div>
 
-        {SITE_CONFIG.isDemo && (
-          <div className="mt-4 rounded-2xl border border-[#7a5ae0]/25 bg-[var(--bg-subtle)] p-3.5 text-xs">
-            <div className="flex items-center justify-between gap-2">
-              <div>
-                <p className="font-bold text-[#7a5ae0] dark:text-violet-300">
-                  {pick({ bn: "ডেমো টেকনিশিয়ান অ্যাকাউন্ট", en: "Demo Technician Account" })}
-                </p>
-                <p className="mt-0.5 text-[var(--text-muted)]">
-                  tech@rabbitservice.bd / rabbit1234
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={fillDemoCredentials}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#7a5ae0] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#7557d9]"
-              >
-                <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-                <span>{pick({ bn: "অটো ফিল", en: "Auto-Fill" })}</span>
-              </button>
-            </div>
-          </div>
-        )}
 
         {error && (
           <div
@@ -139,7 +112,7 @@ export default function TechnicianLoginPage() {
                 required
                 value={identifier}
                 onChange={(e) => setIdentifier(e.target.value)}
-                placeholder="tech@rabbitservice.bd"
+                placeholder="TECH-101 / email / phone"
                 className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-page)] py-2.5 pr-4 pl-10 text-sm text-[var(--text-primary)]"
               />
             </div>

@@ -27,7 +27,7 @@ const manrope = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-services.vercel.app";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-delta-three.vercel.app";
 
 export const viewport: Viewport = {
   width: "device-width",

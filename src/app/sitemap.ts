@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { TEAM_MEMBERS, SERVICES } from "@/config/services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-services.vercel.app";
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://rabbit-delta-three.vercel.app";
 
   const staticRoutes = [
     "",
