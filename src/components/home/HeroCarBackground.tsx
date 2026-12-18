@@ -164,79 +164,77 @@ export default function HeroCarBackground({ className = "" }: Props) {
         {/* walking path: van থেকে বাড়ির দরজার দিকে */}
         <path d="M296 375 Q390 364 500 375" fill="none" stroke={PURPLE} strokeWidth="3" strokeLinecap="round" strokeDasharray="1 10" opacity="0.4" />
 
-        {/* technician: professional branded character (Sami's reference style:
-            purple cap + zip jacket with logo, ID badge, tool bag with logo),
-            walking from the van toward the house door */}
+        {/* technician: natural-proportion side profile, clearly walking from
+            the van toward the house door — torso leaning forward, legs in a
+            stride, arms swinging, face turned toward the house */}
         <motion.g
-          initial={reduceMotion ? { opacity: 1, x: 0, y: 0 } : { opacity: 0, x: -46, y: 0 }}
-          animate={{ opacity: 1, x: 0, y: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 1.6, delay: reduceMotion ? 0 : 2.6, ease: "easeOut" }}
+          initial={reduceMotion ? { opacity: 1, x: 0 } : { opacity: 1, x: -84 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: reduceMotion ? 0 : 2.4, delay: reduceMotion ? 0 : 2.5, ease: "linear" }}
         >
-          <g transform="translate(338 372) scale(1.24)">
-            <ellipse cx="4" cy="3" rx="36" ry="5" fill="url(#hcb-shadow)" />
-            <g className="hcb-walk">
-              {/* legs: clear walking stride toward the house (right) */}
-              <path d="M-3 -54 L-16 -30 L-24 -8" fill="none" stroke="#232a4d" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M8 -54 L18 -32 L30 -14" fill="none" stroke="#2e3763" strokeWidth="13" strokeLinecap="round" strokeLinejoin="round" />
-              {/* shoes: back toe-off, front landing */}
-              <path d="M-34 -4 q12-4 20 0 q4 2 2 6 h-24 q-3-4 2-6" fill="#141824" />
-              <path d="M24 -12 h20 q6 1 5 7 h-27 q-2-6 2-7" fill="#141824" />
-              {/* neck */}
-              <rect x="-4" y="-106" width="13" height="16" rx="6" fill="#e8a87c" />
-              {/* purple zip jacket */}
-              <path d="M-19 -98 q21-11 42 0 l5 46 q-26 9-52 0 Z" fill="url(#hcb-uniform)" />
-              <path d="M-19 -98 q21-11 42 0 l1 10 q-22-9-44 0 Z" fill="#5b3fd1" opacity="0.55" />
-              {/* collar */}
-              <path d="M-10 -100 l12 12 l12-12 l7 6 l-19 18 l-19-18 Z" fill="#5b3fd1" />
-              {/* zipper */}
-              <path d="M2 -86 v32" stroke="#e9e2ff" strokeWidth="3.5" strokeLinecap="round" />
-              <rect x="-0.5" y="-84" width="5" height="8" rx="2" fill="#d9d0f7" />
-              {/* chest logo: white icon directly on the jacket */}
-              <image href={RABBIT_LOGO_ICON_WHITE} x="-17" y="-84" width="18" height="18" preserveAspectRatio="xMidYMid meet" />
-              {/* ID badge on lanyard */}
-              <path d="M12 -88 l4 12" stroke="#e9e2ff" strokeWidth="2.5" strokeLinecap="round" />
-              <rect x="10" y="-77" width="13" height="17" rx="2.5" fill="#ffffff" />
-              <circle cx="16.5" cy="-71.5" r="3.4" fill={PURPLE} />
-              <path d="M13 -64.5 h7" stroke="#9aa3b5" strokeWidth="2" strokeLinecap="round" />
-              {/* jacket hem + belt */}
-              <rect x="-23" y="-56" width="50" height="8" rx="3.5" fill="#232a4d" />
-              <rect x="-3" y="-56" width="11" height="8" rx="2" fill="#ffb25e" />
-              {/* left arm swung back (walking) */}
-              <path d="M-16 -92 L-30 -68 L-34 -48" fill="none" stroke="#e8a87c" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M-16 -92 L-26 -74" stroke="url(#hcb-uniform)" strokeWidth="15" strokeLinecap="round" />
-              <circle cx="-34" cy="-46" r="5.6" fill="#f0b98a" />
-              {/* right arm forward-down holding the tool bag */}
-              <path d="M19 -92 L33 -70 L38 -52" fill="none" stroke="#e8a87c" strokeWidth="10" strokeLinecap="round" strokeLinejoin="round" />
-              <path d="M19 -92 L28 -76" stroke="url(#hcb-uniform)" strokeWidth="15" strokeLinecap="round" />
-              {/* tool bag: navy, handle, latches, white logo */}
-              <g className="hcb-bag" transform="translate(40 -58)">
-                <path d="M-10 0 v-8 q0-7 7-7 h14 q7 0 7 7 v8" fill="none" stroke="#141824" strokeWidth="5.5" strokeLinecap="round" />
-                <circle cx="4" cy="-15" r="6" fill="#f0b98a" />
-                <rect x="-26" y="0" width="58" height="40" rx="9" fill="#232a4d" />
-                <rect x="-26" y="0" width="58" height="14" rx="7" fill="#2e3763" />
-                <rect x="-26" y="12" width="58" height="3" fill="#141824" opacity="0.5" />
-                <rect x="-18" y="8" width="8" height="11" rx="2" fill="#8b6cf0" />
-                <rect x="16" y="8" width="8" height="11" rx="2" fill="#8b6cf0" />
-                <image href={RABBIT_LOGO_ICON_WHITE} x="-7" y="18" width="21" height="19" preserveAspectRatio="xMidYMid meet" />
+          <g transform="translate(346 372) scale(1.24)">
+            <ellipse cx="4" cy="2" rx="42" ry="5" fill="url(#hcb-shadow)" />
+            <g>
+              <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.48s" begin="2.5s" repeatCount="indefinite" />
+              {/* far arm, swinging opposite the near leg */}
+              <g transform="rotate(-16 -2 -118)">
+                <animateTransform attributeName="transform" type="rotate" values="-16 -2 -118;18 -2 -118;-16 -2 -118" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+                <path d="M-2 -118 L-7 -94" stroke="#5b3fd1" strokeWidth="15" strokeLinecap="round" />
+                <path d="M-7 -94 L-4 -72" stroke="#dfa06f" strokeWidth="11" strokeLinecap="round" />
+                <circle cx="-4" cy="-69" r="5" fill="#e8a87c" />
               </g>
-              {/* head */}
-              <circle cx="-16" cy="-114" r="5.5" fill="#e8a87c" />
-              <circle cx="20" cy="-114" r="5.5" fill="#e8a87c" />
-              <ellipse cx="2" cy="-114" rx="18" ry="19" fill="url(#hcb-skin)" />
-              {/* hair at the sides under the cap */}
-              <path d="M-16 -118 q-1-12 8-16 l0 14 q-5 0-8 2 M20 -118 q1-12-8-16 l0 14 q5 0 8 2" fill="#1d1710" />
-              {/* purple cap with white logo, brim toward the house */}
-              <path d="M-17 -122 a19 16 0 0 1 38 0 Z" fill="url(#hcb-uniform)" />
-              <path d="M14 -124 h26 q8 0 7 8 h-33 Z" fill="#5b3fd1" />
-              <image href={RABBIT_LOGO_ICON_WHITE} x="-5" y="-137" width="15" height="15" preserveAspectRatio="xMidYMid meet" />
-              {/* face looking toward the house */}
-              <path d="M-8 -116 q4-2.5 8 0 M7 -116 q4-2.5 8 0" stroke="#1d1710" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-              <circle cx="-3" cy="-111" r="2.6" fill="#1d1710" />
-              <circle cx="12" cy="-111" r="2.6" fill="#1d1710" />
-              <path d="M5 -110 q2.5 4 0 7" fill="none" stroke="#d18a52" strokeWidth="2.2" strokeLinecap="round" />
-              <path d="M-2 -100 q7 5.5 14 0" fill="none" stroke="#a85f33" strokeWidth="3" strokeLinecap="round" />
-              <circle cx="-9" cy="-104" r="3.4" fill="#f2a56b" opacity="0.55" />
-              <circle cx="16" cy="-104" r="3.4" fill="#f2a56b" opacity="0.55" />
+              {/* far leg */}
+              <g transform="rotate(-22 -3 -72)">
+                <animateTransform attributeName="transform" type="rotate" values="-22 -3 -72;20 -3 -72;-22 -3 -72" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+                <path d="M-3 -74 L1 -40 L-1 -8" fill="none" stroke="#1c2342" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M-7 -7 h17 q6 1 5 6 h-23 q-3-5 1-6" fill="#10131e" />
+              </g>
+              {/* near leg */}
+              <g transform="rotate(20 1 -72)">
+                <animateTransform attributeName="transform" type="rotate" values="20 1 -72;-22 1 -72;20 1 -72" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+                <path d="M1 -74 L6 -40 L4 -8" fill="none" stroke="#2e3763" strokeWidth="15.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M-2 -7 h18 q6 1 5 6 h-24 q-3-5 1-6" fill="#141824" />
+              </g>
+              {/* torso: purple polo, leaning toward the house */}
+              <path d="M-13 -124 q15-7 29-2 l5 16 q3 22-3 40 l-31 2 q-5-28 0-56 Z" fill="url(#hcb-uniform)" />
+              <path d="M14 -122 q6 24 2 48 l-7 1 q5-26 1-50 Z" fill="#5b3fd1" opacity="0.45" />
+              {/* polo collar */}
+              <path d="M-3 -128 l9 9 l8-7 l4 6 l-12 11 l-13-12 Z" fill="#5b3fd1" />
+              {/* chest logo */}
+              <image href={RABBIT_LOGO_ICON_WHITE} x="7" y="-112" width="11" height="11" preserveAspectRatio="xMidYMid meet" />
+              {/* waistband / belt */}
+              <path d="M-7 -74 h24 l-1 8 h-24 Z" fill="#232a4d" />
+              <rect x="4" y="-74" width="8" height="7" rx="1.5" fill="#ffb25e" />
+              {/* neck */}
+              <path d="M1 -132 h10 l1 12 h-12 Z" fill="#e0a173" />
+              {/* head in profile, looking toward the house door */}
+              <path d="M-7 -146 q1-11 12-12 q11 0 14 10 l5 6 q1 3-3 4 l-1 5 q0 4-4 5 l-2 4 q-8 4-15 0 q-8-5-7-14 Z" fill="url(#hcb-skin)" />
+              {/* hair at the back under the cap */}
+              <path d="M-7 -150 q-2 10 1 18 l5-2 q-3-8-1-15 Z" fill="#1d1710" />
+              <ellipse cx="3" cy="-139" rx="3.2" ry="4.4" fill="#e8a87c" />
+              <path d="M11 -144 q4-2 8-1" stroke="#1d1710" strokeWidth="2.4" strokeLinecap="round" fill="none" />
+              <circle cx="15" cy="-140" r="2" fill="#1d1710" />
+              <path d="M13 -130 q4 3 8 1" fill="none" stroke="#a85f33" strokeWidth="2.4" strokeLinecap="round" />
+              {/* purple cap, brim pointing toward the house, white logo */}
+              <path d="M-9 -148 a16 13 0 0 1 31-3 l1 5 h-32 Z" fill="url(#hcb-uniform)" />
+              <path d="M18 -148 h19 q7 1 6 7 h-26 Z" fill="#5b3fd1" />
+              <image href={RABBIT_LOGO_ICON_WHITE} x="-3" y="-160" width="12" height="12" preserveAspectRatio="xMidYMid meet" />
+              {/* near arm carrying the tool bag, gentle swing */}
+              <g transform="rotate(4 9 -118)">
+                <animateTransform attributeName="transform" type="rotate" values="4 9 -118;-5 9 -118;4 9 -118" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+                <path d="M9 -118 L15 -95" stroke="url(#hcb-uniform)" strokeWidth="16" strokeLinecap="round" />
+                <image href={RABBIT_LOGO_ICON_WHITE} x="6" y="-114" width="10" height="10" preserveAspectRatio="xMidYMid meet" />
+                <path d="M15 -95 L18 -76" stroke="#f0b98a" strokeWidth="11.5" strokeLinecap="round" />
+                {/* tool bag */}
+                <path d="M8 -68 v-6 q0-6 6-6 h9 q6 0 6 6 v6" fill="none" stroke="#141824" strokeWidth="5" strokeLinecap="round" />
+                <circle cx="18" cy="-75" r="5.4" fill="#f0b98a" />
+                <rect x="-3" y="-68" width="44" height="34" rx="8" fill="#232a4d" />
+                <rect x="-3" y="-68" width="44" height="12" rx="6" fill="#2e3763" />
+                <rect x="-3" y="-57" width="44" height="3" fill="#141824" opacity="0.5" />
+                <rect x="4" y="-61" width="7" height="10" rx="2" fill="#8b6cf0" />
+                <rect x="27" y="-61" width="7" height="10" rx="2" fill="#8b6cf0" />
+                <image href={RABBIT_LOGO_ICON_WHITE} x="11" y="-52" width="17" height="15" preserveAspectRatio="xMidYMid meet" />
+              </g>
             </g>
           </g>
         </motion.g>

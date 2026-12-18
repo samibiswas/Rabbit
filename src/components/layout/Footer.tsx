@@ -8,6 +8,7 @@ import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle,
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
+import { PaymentMethods } from "@/components/ui/PaymentMethods";
 
 export function Footer() {
   const pathname = usePathname();
@@ -180,7 +181,10 @@ export function Footer() {
             </div>
           </div>
 
-          <div className="mt-10 border-t border-white/10 pt-6 text-center text-xs text-slate-400">
+          <div className="mt-10 flex justify-center border-t border-white/10 pt-6">
+            <PaymentMethods dark />
+          </div>
+          <div className="mt-6 text-center text-xs text-slate-400">
             <p>{t.footer.copyright}</p>
           </div>
         </div>

@@ -29,6 +29,7 @@ import {
 } from "lucide-react";
 import { TurnstileWidget } from "@/components/booking/TurnstileWidget";
 import { ServiceIcon } from "@/components/ui/ServiceIcon";
+import { PaymentMethods } from "@/components/ui/PaymentMethods";
 import { getServiceBySlug, SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { toBnDigits } from "@/lib/numerals";
@@ -1377,6 +1378,10 @@ export function BookingWizard() {
             <p className="mt-1.5 text-xs leading-relaxed text-slate-300 sm:mt-2">
               {pick(SITE_CONFIG.guarantee.summary)}
             </p>
+          </div>
+
+          <div className="rounded-3xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-4 sm:p-6">
+            <PaymentMethods compact />
           </div>
         </aside>
       </div>

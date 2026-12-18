@@ -12,6 +12,7 @@ import {
 import { RabbitButtonLink } from "@/components/ui/RabbitButton";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
+import { PaymentMethods } from "@/components/ui/PaymentMethods";
 
 export default function ContactPage() {
   const { t, pick } = useI18n();
@@ -140,6 +141,9 @@ export default function ContactPage() {
               <Link href="/track-booking" className="rabbit-btn-outline text-sm">
                 {t.nav.trackBooking}
               </Link>
+            </div>
+            <div className="mt-6 border-t border-[var(--border-color)] pt-5">
+              <PaymentMethods />
             </div>
           </div>
 
