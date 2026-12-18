@@ -41,11 +41,11 @@
 
 /* Technician story: hidden in the van, appears in the doorway, steps down,
    pauses, walks to the house and stands still in front of it. */
-.hcb-tech{opacity:1;transform:translate(74px,0);animation:hcb-tech 6.2s ease-in-out forwards}
+.hcb-tech{opacity:1;transform:translate(88px,0);animation:hcb-tech 6.2s ease-in-out forwards}
 @keyframes hcb-tech{
   0%,38%{opacity:0;transform:translate(-88px,-22px)}
   44%{opacity:1;transform:translate(-88px,-22px)}
   56%,62%{opacity:1;transform:translate(-54px,0)}
-  100%{opacity:1;transform:translate(74px,0)}
+  100%{opacity:1;transform:translate(88px,0)}
 }
 @media (prefers-reduced-motion:reduce){.hcb-tech{animation:none}}

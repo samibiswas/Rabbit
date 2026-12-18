@@ -79,9 +79,9 @@ export default function HeroCarBackground({ className = "" }: Props) {
           <rect x="384" y="232" width="66" height="66" rx="6" fill="url(#hcb-glass)" stroke={TEAL} strokeWidth="6" />
           <path d="M417 232 V298 M384 265 H450" stroke={TEAL} strokeWidth="5" />
           <path d="M450 232 l-14 14 M450 246 l-20 4 M436 246 l-2 16" stroke="#7fa3b5" strokeWidth="2.5" strokeLinecap="round" fill="none" />
-          {/* door */}
-          <rect x="492" y="262" width="52" height="110" rx="8" fill={TEAL} />
-          <rect x="502" y="274" width="32" height="40" rx="5" fill="#ffffff" opacity="0.14" />
+          {/* door: tall enough for the technician to walk through */}
+          <rect x="492" y="218" width="52" height="154" rx="8" fill={TEAL} />
+          <rect x="502" y="232" width="32" height="58" rx="5" fill="#ffffff" opacity="0.14" />
           <circle cx="532" cy="324" r="5" fill="#ffd9a8" />
           {/* AC unit with drip = problem cue */}
           <g>
@@ -191,7 +191,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
             the van toward the house door — torso leaning forward, legs in a
             stride, arms swinging, face turned toward the house */}
         <g className="hcb-tech">
-          <g transform="translate(346 372) scale(1.24)">
+          <g transform="translate(346 372) scale(0.94)">
             <ellipse cx="4" cy="2" rx="42" ry="5" fill="url(#hcb-shadow)" />
             <g>
               {!reduceMotion && <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.39s" begin="3.85s" repeatCount="6" fill="freeze" />}
