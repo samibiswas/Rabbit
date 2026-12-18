@@ -411,6 +411,13 @@ td, th, input, .tabular-nums {
   transition: opacity 0.35s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.faq-prm-a-line {
+  margin: 0;
+}
+.faq-prm-a-line + .faq-prm-a-line {
+  margin-top: 10px;
+}
+
 .faq-prm-item.is-open .faq-prm-a-inner {
   opacity: 1;
   transform: translateY(0);

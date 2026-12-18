@@ -163,7 +163,7 @@ export function AdminDashboardClient({ bookings }: { bookings: AdminBookingView[
                             {b.service_name}
                           </h3>
                           <p className="font-mono text-[11px] font-semibold text-[var(--text-muted)]">
-                            {b.booking_id} • {b.property_type}
+                            {b.booking_id}{b.property_type ? ` • ${b.property_type}` : ""}
                           </p>
                         </div>
                       </div>

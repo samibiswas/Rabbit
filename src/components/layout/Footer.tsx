@@ -4,7 +4,7 @@ import Image from "next/image";
 import { RABBIT_LOGO_FULL_WHITE } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { CalendarCheck, Clock, Facebook, Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
+import { CalendarCheck, Clock, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
@@ -62,18 +62,18 @@ export function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Facebook"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ae0] hover:bg-[#7a5ae0] hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm transition-transform hover:scale-105"
                 >
-                  <Facebook className="h-4 w-4" aria-hidden="true" />
+                  <Image src="/images/brands/facebook.svg" alt="" width={24} height={24} className="h-6 w-6" />
                 </a>
                 <a
                   href={SITE_CONFIG.contact.instagramHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Rabbit Service Instagram"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-white/10 text-slate-200 transition-colors hover:border-[#7a5ae0] hover:bg-[#7a5ae0] hover:text-white"
+                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white shadow-sm transition-transform hover:scale-105"
                 >
-                  <Instagram className="h-4 w-4" aria-hidden="true" />
+                  <Image src="/images/brands/instagram.svg" alt="" width={24} height={24} className="h-6 w-6" />
                 </a>
               </div>
             </div>

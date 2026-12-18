@@ -104,7 +104,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
         <motion.g
           initial={reduceMotion ? { x: -48 } : { x: -470 }}
           animate={{ x: -48 }}
-          transition={{ duration: reduceMotion ? 0 : 2.6, ease: [0.16, 0.8, 0.28, 1] }}
+          transition={{ duration: reduceMotion ? 0 : 2.2, ease: [0.16, 0.8, 0.28, 1] }}
         >
           <ellipse cx="205" cy="372" rx="165" ry="10" fill="url(#hcb-shadow)" />
           {/* cargo body with rounded premium shape */}
@@ -115,10 +115,33 @@ export default function HeroCarBackground({ className = "" }: Props) {
           <path d="M52 258 q90-14 190-6 v14 q-100-8-190 4 Z" fill="#ffffff" opacity="0.28" />
           <path d="M52 330 h290 v10 H52 Z" fill="#ffffff" opacity="0.22" />
           <path d="M242 252 v102" stroke="#c65314" strokeWidth="3" opacity="0.55" />
-          {/* cab window + mirror */}
-          <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#c65314" strokeWidth="3" />
+          {/* cab doorway, revealed when the door opens after the van stops */}
+          <motion.path
+            d="M248 258 h42 q14 0 24 14 l14 20 q6 9 6 20 v42 H248 Z"
+            fill="#26313d"
+            initial={{ opacity: 0 }}
+            animate={reduceMotion ? { opacity: 0 } : { opacity: [0, 0, 1, 1, 0, 0] }}
+            transition={{ duration: 6.2, times: [0, 0.355, 0.44, 0.62, 0.72, 1], ease: "easeInOut" }}
+          />
+          <motion.rect
+            x="292" y="350" width="46" height="8" rx="4" fill={TEAL}
+            initial={{ opacity: 0 }}
+            animate={reduceMotion ? { opacity: 0 } : { opacity: [0, 0, 1, 1, 0, 0] }}
+            transition={{ duration: 6.2, times: [0, 0.38, 0.46, 0.62, 0.72, 1], ease: "easeInOut" }}
+          />
+          {/* cab door panel: swings open (scaleX toward its hinge), then closes */}
+          <motion.g
+            className="hcb-door"
+            style={{ transformBox: "view-box", transformOrigin: "248px 306px" }}
+            initial={{ scaleX: 1 }}
+            animate={reduceMotion ? { scaleX: 1 } : { scaleX: [1, 1, 0.34, 0.34, 1, 1] }}
+            transition={{ duration: 6.2, times: [0, 0.355, 0.44, 0.62, 0.72, 1], ease: "easeInOut" }}
+          >
+            <path d="M248 258 h42 q14 0 24 14 l14 20 q6 9 6 20 v42 H248 Z" fill="url(#hcb-van)" stroke="#c65314" strokeWidth="2.5" />
+            <path d="M254 264 h26 q13 0 22 12 l16 22 h-64 Z" fill="url(#hcb-glass)" stroke="#c65314" strokeWidth="3" />
+            <rect x="256" y="310" width="20" height="6" rx="3" fill="#8a3d0d" opacity="0.7" />
+          </motion.g>
           <rect x="322" y="282" width="10" height="20" rx="4" fill={TEAL} />
-          <rect x="256" y="310" width="20" height="6" rx="3" fill="#8a3d0d" opacity="0.7" />
           {/* sliding-door panel line + chrome trim = premium finish */}
           <rect x="56" y="250" width="182" height="100" rx="12" fill="none" stroke="#c65314" strokeWidth="2.5" opacity="0.45" />
           <path d="M52 342 h290" stroke="#ffd9a8" strokeWidth="3" opacity="0.8" />
@@ -167,31 +190,27 @@ export default function HeroCarBackground({ className = "" }: Props) {
         {/* technician: natural-proportion side profile, clearly walking from
             the van toward the house door — torso leaning forward, legs in a
             stride, arms swinging, face turned toward the house */}
-        <motion.g
-          initial={reduceMotion ? { opacity: 1, x: 0 } : { opacity: 1, x: -84 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: reduceMotion ? 0 : 2.4, delay: reduceMotion ? 0 : 2.5, ease: "linear" }}
-        >
+        <g className="hcb-tech">
           <g transform="translate(346 372) scale(1.24)">
             <ellipse cx="4" cy="2" rx="42" ry="5" fill="url(#hcb-shadow)" />
             <g>
-              <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.48s" begin="2.5s" repeatCount="indefinite" />
+              {!reduceMotion && <animateTransform attributeName="transform" type="translate" values="0 0;0 -3;0 0" dur="0.39s" begin="3.85s" repeatCount="6" fill="freeze" />}
               {/* far arm, swinging opposite the near leg */}
-              <g transform="rotate(-16 -2 -118)">
-                <animateTransform attributeName="transform" type="rotate" values="-16 -2 -118;18 -2 -118;-16 -2 -118" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+              <g transform="rotate(0 -2 -118)">
+                {!reduceMotion && <animateTransform attributeName="transform" type="rotate" values="0 -2 -118;18 -2 -118;0 -2 -118;-18 -2 -118;0 -2 -118" dur="0.78s" begin="3.85s" repeatCount="3" fill="freeze" />}
                 <path d="M-2 -118 L-7 -94" stroke="#5b3fd1" strokeWidth="15" strokeLinecap="round" />
                 <path d="M-7 -94 L-4 -72" stroke="#dfa06f" strokeWidth="11" strokeLinecap="round" />
                 <circle cx="-4" cy="-69" r="5" fill="#e8a87c" />
               </g>
               {/* far leg */}
-              <g transform="rotate(-22 -3 -72)">
-                <animateTransform attributeName="transform" type="rotate" values="-22 -3 -72;20 -3 -72;-22 -3 -72" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+              <g transform="rotate(0 -3 -72)">
+                {!reduceMotion && <animateTransform attributeName="transform" type="rotate" values="0 -3 -72;-22 -3 -72;0 -3 -72;22 -3 -72;0 -3 -72" dur="0.78s" begin="3.85s" repeatCount="3" fill="freeze" />}
                 <path d="M-3 -74 L1 -40 L-1 -8" fill="none" stroke="#1c2342" strokeWidth="15" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M-7 -7 h17 q6 1 5 6 h-23 q-3-5 1-6" fill="#10131e" />
               </g>
               {/* near leg */}
-              <g transform="rotate(20 1 -72)">
-                <animateTransform attributeName="transform" type="rotate" values="20 1 -72;-22 1 -72;20 1 -72" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+              <g transform="rotate(0 1 -72)">
+                {!reduceMotion && <animateTransform attributeName="transform" type="rotate" values="0 1 -72;22 1 -72;0 1 -72;-22 1 -72;0 1 -72" dur="0.78s" begin="3.85s" repeatCount="3" fill="freeze" />}
                 <path d="M1 -74 L6 -40 L4 -8" fill="none" stroke="#2e3763" strokeWidth="15.5" strokeLinecap="round" strokeLinejoin="round" />
                 <path d="M-2 -7 h18 q6 1 5 6 h-24 q-3-5 1-6" fill="#141824" />
               </g>
@@ -220,8 +239,8 @@ export default function HeroCarBackground({ className = "" }: Props) {
               <path d="M18 -148 h19 q7 1 6 7 h-26 Z" fill="#5b3fd1" />
               <image href={RABBIT_LOGO_ICON_WHITE} x="-3" y="-160" width="12" height="12" preserveAspectRatio="xMidYMid meet" />
               {/* near arm carrying the tool bag, gentle swing */}
-              <g transform="rotate(4 9 -118)">
-                <animateTransform attributeName="transform" type="rotate" values="4 9 -118;-5 9 -118;4 9 -118" dur="0.96s" begin="2.5s" repeatCount="indefinite" />
+              <g transform="rotate(0 9 -118)">
+                {!reduceMotion && <animateTransform attributeName="transform" type="rotate" values="0 9 -118;-6 9 -118;0 9 -118;6 9 -118;0 9 -118" dur="0.78s" begin="3.85s" repeatCount="3" fill="freeze" />}
                 <path d="M9 -118 L15 -95" stroke="url(#hcb-uniform)" strokeWidth="16" strokeLinecap="round" />
                 <image href={RABBIT_LOGO_ICON_WHITE} x="6" y="-114" width="10" height="10" preserveAspectRatio="xMidYMid meet" />
                 <path d="M15 -95 L18 -76" stroke="#f0b98a" strokeWidth="11.5" strokeLinecap="round" />
@@ -237,7 +256,7 @@ export default function HeroCarBackground({ className = "" }: Props) {
               </g>
             </g>
           </g>
-        </motion.g>
+        </g>
       </svg>
     </div>
   );

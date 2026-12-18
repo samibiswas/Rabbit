@@ -40,7 +40,15 @@ export function FaqAccordion({ items }: { items: FaqItem[] }) {
               aria-labelledby={`faq-q-${idx}`}
             >
               <div className="faq-prm-a-clip">
-                <div className="faq-prm-a-inner">{pick(item.a)}</div>
+                <div className="faq-prm-a-inner">
+                  {pick(item.a)
+                    .split("\n")
+                    .map((line, lineIdx) => (
+                      <p key={lineIdx} className="faq-prm-a-line">
+                        {line}
+                      </p>
+                    ))}
+                </div>
               </div>
             </div>
           </div>

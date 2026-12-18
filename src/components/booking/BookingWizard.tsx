@@ -7,7 +7,6 @@ import { AnimatePresence, motion } from "framer-motion";
 import {
   ArrowLeft,
   ArrowRight,
-  Building2,
   Calendar,
   CalendarCheck,
   Check,
@@ -15,8 +14,6 @@ import {
   ChevronDown,
   Clock,
   Copy,
-  HardHat,
-  Home,
   Loader2,
   Mail,
   MapPin,
@@ -35,7 +32,7 @@ import { SITE_CONFIG } from "@/config/site";
 import { toBnDigits } from "@/lib/numerals";
 import { isValidBdPhone, normalizeBdPhone, toEnglishDigits } from "@/lib/phone";
 import { useI18n } from "@/lib/i18n/context";
-import type { PropertyType, ServiceCategoryId } from "@/types/booking";
+import type { ServiceCategoryId } from "@/types/booking";
 
 const DRAFT_STORAGE_KEY = "rabbit_booking_draft_v1";
 
@@ -92,7 +89,6 @@ function resolveInitialArea(rawArea: string): string {
 
 interface BookingDraft {
   step?: 1 | 2 | 3;
-  propertyType?: PropertyType;
   categoryId?: ServiceCategoryId;
   serviceSlug?: string;
   selectedArea?: string;
@@ -126,9 +122,6 @@ export function BookingWizard() {
   const emailRef = useRef<HTMLInputElement>(null);
 
   const [step, setStep] = useState<1 | 2 | 3>(preselected ? 2 : 1);
-  const [propertyType, setPropertyType] = useState<PropertyType>(
-    preselected?.propertyTypes[0] || "residential"
-  );
   const [categoryId, setCategoryId] = useState<ServiceCategoryId>(
     preselected?.categoryId || "home-repair-care"
   );
@@ -180,7 +173,6 @@ export function BookingWizard() {
         const raw = sessionStorage.getItem(DRAFT_STORAGE_KEY);
         if (raw) {
           const draft = JSON.parse(raw) as BookingDraft;
-          if (draft.propertyType) setPropertyType(draft.propertyType);
           if (draft.categoryId) setCategoryId(draft.categoryId);
           if (draft.serviceSlug && getServiceBySlug(draft.serviceSlug)) {
             setServiceSlug(draft.serviceSlug);
@@ -214,7 +206,6 @@ export function BookingWizard() {
       try {
         const draft: BookingDraft = {
           step,
-          propertyType,
           categoryId,
           serviceSlug,
           selectedArea,
@@ -236,7 +227,6 @@ export function BookingWizard() {
     draftLoaded,
     createdBooking,
     step,
-    propertyType,
     categoryId,
     serviceSlug,
     selectedArea,
@@ -420,7 +410,6 @@ export function BookingWizard() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          property_type: propertyType,
           service_slug: selectedService.slug,
           customer_name: customerName.trim(),
           phone: normalizedPhone,
@@ -678,53 +667,6 @@ export function BookingWizard() {
                     transition={{ duration: 0.25 }}
                     className="space-y-4 sm:space-y-6"
                   >
-                    {/* Property Type Segmented Control */}
-                    <div>
-                      <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
-                        {t.booking.selectPropertyType} *
-                      </label>
-                      <div className="grid grid-cols-3 gap-2 sm:gap-2.5">
-                        {(
-                          [
-                            {
-                              id: "residential",
-                              icon: Home,
-                              shortLabel: { bn: "আবাসিক", en: "Home" },
-                            },
-                            {
-                              id: "commercial",
-                              icon: Building2,
-                              shortLabel: { bn: "কমার্শিয়াল", en: "Office" },
-                            },
-                            {
-                              id: "new-construction",
-                              icon: HardHat,
-                              shortLabel: { bn: "নতুন নির্মাণ", en: "New Build" },
-                            },
-                          ] as const
-                        ).map((pt) => {
-                          const Icon = pt.icon;
-                          const active = propertyType === pt.id;
-                          return (
-                            <button
-                              key={pt.id}
-                              type="button"
-                              onClick={() => setPropertyType(pt.id)}
-                              className={`flex min-h-[44px] flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-2.5 text-center text-xs font-semibold transition-all sm:flex-row sm:justify-start sm:gap-2.5 sm:px-4 sm:py-3.5 sm:text-left ${
-                                active
-                                  ? "border-[#7a5ae0] bg-[#7a5ae0] text-white shadow-sm"
-                                  : "border-[var(--border-color)] bg-[var(--bg-page)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
-                              }`}
-                            >
-                              <Icon className="h-4 w-4 shrink-0" aria-hidden="true" />
-                              <span className="sm:hidden">{pick(pt.shortLabel)}</span>
-                              <span className="hidden sm:inline">{t.propertyTypes[pt.id]}</span>
-                            </button>
-                          );
-                        })}
-                      </div>
-                    </div>
-
                     {/* Category Selector: Horizontal chip row on mobile, 3-col grid on sm+ */}
                     <div>
                       <label className="mb-2 block text-sm font-bold text-[var(--text-primary)]">
@@ -1272,7 +1214,7 @@ export function BookingWizard() {
                       {pick(selectedService.title)}
                     </p>
                     <p className="text-xs text-[var(--text-muted)]">
-                      {t.propertyTypes[propertyType]}
+                      {pick(SERVICE_CATEGORIES.find((cat) => cat.id === selectedService.categoryId)?.title || selectedService.title)}
                     </p>
                   </div>
                 </div>

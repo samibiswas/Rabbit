@@ -12,9 +12,8 @@ function WhatsAppIcon() {
 
 function FacebookIcon() {
   return (
-    <svg viewBox="0 0 32 32" className="h-7 w-7 fill-current" aria-hidden="true">
-      <path d="M18.6 29v-9.4h3.2l.5-3.7h-3.7v-2.4c0-1.1.3-1.8 1.9-1.8h2V8.4c-.3 0-1.5-.1-2.8-.1-2.8 0-4.7 1.7-4.7 4.8v2.8H11.8v3.7H15V29h3.6Z" />
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src="/images/brands/facebook.svg" alt="" width={34} height={34} style={{ width: 34, height: 34 }} />
   );
 }
 
@@ -45,7 +44,7 @@ const buttons = [
   {
     label: "Facebook",
     href: SITE_CONFIG.contact.facebookHref,
-    bg: "#1877f2",
+    bg: "#ffffff",
     icon: <FacebookIcon />,
     external: true,
   },

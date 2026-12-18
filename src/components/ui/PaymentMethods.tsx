@@ -1,17 +1,27 @@
 "use client";
 
-import { Banknote, CreditCard } from "lucide-react";
+import Image from "next/image";
+import { Banknote } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
 /**
  * Payment methods we accept — display only, no online payment is taken here.
- * Brand-coloured name badges so customers can recognise each method at a glance.
+ * Official brand logos on clean white badges so customers recognise each
+ * method at a glance.
  */
+const LOGOS = [
+  { src: "/images/brands/bkash.svg", label: "bKash", width: 64 },
+  { src: "/images/brands/nagad.svg", label: "Nagad", width: 58 },
+  { src: "/images/brands/rocket.svg", label: "Rocket", width: 52 },
+  { src: "/images/brands/visa.svg", label: "Visa", width: 44 },
+  { src: "/images/brands/mastercard.svg", label: "Mastercard", width: 40 },
+] as const;
+
 export function PaymentMethods({ dark = false, compact = false }: { dark?: boolean; compact?: boolean }) {
   const { pick } = useI18n();
 
   const badge =
-    "inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-[13px] font-extrabold shadow-sm ring-1 ring-black/5";
+    "inline-flex h-10 items-center gap-1.5 rounded-xl bg-white px-3 shadow-sm ring-1 ring-black/5";
 
   return (
     <div>
@@ -20,24 +30,23 @@ export function PaymentMethods({ dark = false, compact = false }: { dark?: boole
       </p>
       <div className={`flex flex-wrap items-center gap-2 ${compact ? "mt-2" : "mt-3"}`}>
         <span className={badge} title="Cash on Delivery">
-          <Banknote className="h-4 w-4 text-emerald-600" aria-hidden="true" />
-          <span className="text-emerald-700">{pick({ bn: "নগদ টাকা", en: "Cash" })}</span>
-        </span>
-        <span className={badge} title="bKash">
-          <span className="rounded bg-[#E2136E] px-1.5 py-0.5 leading-none text-white">bKash</span>
-        </span>
-        <span className={badge} title="Nagad">
-          <span className="rounded bg-gradient-to-r from-[#F6921E] to-[#ED1C24] px-1.5 py-0.5 leading-none text-white">
-            {pick({ bn: "নগদ", en: "Nagad" })}
+          <Banknote className="h-5 w-5 text-emerald-600" aria-hidden="true" />
+          <span className="text-[13px] font-extrabold text-emerald-700">
+            {pick({ bn: "নগদ টাকা", en: "Cash" })}
           </span>
         </span>
-        <span className={badge} title="Rocket">
-          <span className="rounded bg-[#8C3494] px-1.5 py-0.5 leading-none text-white">Rocket</span>
-        </span>
-        <span className={badge} title="Card">
-          <CreditCard className="h-4 w-4 text-[#1A1F71]" aria-hidden="true" />
-          <span className="text-[#1A1F71]">{pick({ bn: "কার্ড", en: "Card" })}</span>
-        </span>
+        {LOGOS.map((logo) => (
+          <span key={logo.label} className={badge} title={logo.label}>
+            <Image
+              src={logo.src}
+              alt={logo.label}
+              width={logo.width}
+              height={28}
+              className="h-7 w-auto object-contain"
+              style={{ maxWidth: logo.width }}
+            />
+          </span>
+        ))}
       </div>
     </div>
   );

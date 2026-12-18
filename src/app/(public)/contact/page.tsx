@@ -106,8 +106,16 @@ export default function ContactPage() {
             </div>
 
             <div className="mt-4 flex flex-wrap gap-2 border-t border-[var(--border-color)] pt-4">
-              <a href={SITE_CONFIG.contact.facebookHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#1877f2] px-4 py-2 text-xs font-bold text-white">Facebook</a>
-              <a href={SITE_CONFIG.contact.instagramHref} target="_blank" rel="noopener noreferrer" className="rounded-full bg-[#7a5ae0] px-4 py-2 text-xs font-bold text-white">Instagram</a>
+              <a href={SITE_CONFIG.contact.facebookHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#0866FF] shadow-sm ring-1 ring-black/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/brands/facebook.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
+                Facebook
+              </a>
+              <a href={SITE_CONFIG.contact.instagramHref} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-[#D300C5] shadow-sm ring-1 ring-black/10">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/images/brands/instagram.svg" alt="" width={18} height={18} className="h-[18px] w-[18px]" />
+                Instagram
+              </a>
             </div>
             <div className="mt-4 border-t border-[var(--border-color)] pt-4">
               <p className="mb-2 text-xs font-semibold text-[var(--text-muted)]">

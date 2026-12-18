@@ -68,7 +68,8 @@ export interface BookingRecord {
   created_at: string;
   updated_at: string;
   status: BookingStatus;
-  property_type: PropertyType;
+  /** Legacy column: blank for bookings created after the form stopped asking. */
+  property_type: PropertyType | "";
   service_category: string;
   service_slug: string;
   service_name: string;

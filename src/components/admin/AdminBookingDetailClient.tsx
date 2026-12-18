@@ -114,12 +114,14 @@ export function AdminBookingDetailClient({
                   </dd>
                 </div>
               )}
-              <div className="rounded-xl bg-[var(--bg-page)] p-3.5">
-                <dt className="text-xs text-[var(--text-muted)]">{t.admin.fieldPropertyType}</dt>
-                <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
-                  {booking.property_type}
-                </dd>
-              </div>
+              {booking.property_type && (
+                <div className="rounded-xl bg-[var(--bg-page)] p-3.5">
+                  <dt className="text-xs text-[var(--text-muted)]">{t.admin.fieldPropertyType}</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--text-primary)]">
+                    {booking.property_type}
+                  </dd>
+                </div>
+              )}
               <div className="rounded-xl bg-[var(--bg-page)] p-3.5 sm:col-span-2">
                 <dt className="text-xs text-[var(--text-muted)]">{t.admin.fieldAddress}</dt>
                 <dd className="mt-0.5 font-medium text-[var(--text-primary)]">

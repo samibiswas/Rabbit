@@ -31,7 +31,6 @@ describe("phone normalization", () => {
 describe("validation schemas & CSV escaping", () => {
   it("validates createBookingSchema with Bengali phone digits", () => {
     const parsed = createBookingSchema.safeParse({
-      property_type: "residential",
       service_slug: "ac-servicing-repair",
       customer_name: "Test Customer",
       phone: "০১৭১২৩৪৫৬৭৮",

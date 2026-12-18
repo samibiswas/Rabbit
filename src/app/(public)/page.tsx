@@ -41,8 +41,8 @@ export default function HomePage() {
     {
       q: { bn: "Rabbit Service কী কী ধরনের সেবা প্রদান করে?", en: "What types of services does Rabbit Service provide?" },
       a: {
-        bn: "Rabbit Service-এর সেবাসমূহ তিনটি প্রধান বিভাগে বিন্যস্ত: ০১. মেরামত ও টেকনিক্যাল সার্ভিস: এসি, ফ্রিজ, ইলেকট্রিক্যাল ও প্লাম্বিংসহ বিভিন্ন কারিগরি মেরামত ও ফিটিংস স্থাপন। ০২. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স: বাসা ও অফিস পরিচ্ছন্নতা, স্থানান্তর এবং নিয়মিত রক্ষণাবেক্ষণ। ০৩. নির্মাণ, রেনোভেশন ও ইন্টেরিয়র: নতুন নির্মাণ, সংস্কার, আধুনিকায়ন ও ইন্টেরিয়র ডিজাইন। বাসা থেকে অফিস, আপনার প্রপার্টির প্রতিটি প্রয়োজনের জন্য এক ঠিকানায় পূর্ণাঙ্গ ও নির্ভরযোগ্য সেবা—Rabbit Service।",
-        en: "Rabbit Service services are organised into three main categories: 01. Repair & Technical Services, 02. Cleaning, Shifting & Maintenance, 03. Construction, Renovation & Interior. From home to office, complete and reliable service for every property need at one address — Rabbit Service.",
+        bn: "Rabbit Service-এর সেবাসমূহ তিনটি প্রধান বিভাগে বিন্যস্ত:\n০১. মেরামত ও টেকনিক্যাল সার্ভিস: এসি, ফ্রিজ, ইলেকট্রিক্যাল ও প্লাম্বিংসহ বিভিন্ন কারিগরি মেরামত ও ফিটিংস স্থাপন।\n০২. ক্লিনিং, শিফটিং ও মেইনটেন্যান্স: বাসা ও অফিস পরিচ্ছন্নতা, স্থানান্তর এবং নিয়মিত রক্ষণাবেক্ষণ।\n০৩. নির্মাণ, রেনোভেশন ও ইন্টেরিয়র: নতুন নির্মাণ, সংস্কার, আধুনিকায়ন ও ইন্টেরিয়র ডিজাইন।\nবাসা থেকে অফিস, আপনার প্রপার্টির প্রতিটি প্রয়োজনের জন্য এক ঠিকানায় পূর্ণাঙ্গ ও নির্ভরযোগ্য সেবা—Rabbit Service।",
+        en: "Rabbit Service services are organised into three main categories:\n01. Repair & Technical Services.\n02. Cleaning, Shifting & Maintenance.\n03. Construction, Renovation & Interior.\nFrom home to office, complete and reliable service for every property need at one address — Rabbit Service.",
       },
     },
     {

@@ -20,7 +20,7 @@
   }
 }
 
-.hcb-wheel{transform-box:fill-box; transform-origin:center; animation:hcb-spin 2.6s cubic-bezier(.12,.6,.3,1) forwards}
+.hcb-wheel{transform-box:fill-box; transform-origin:center; animation:hcb-spin 2.2s cubic-bezier(.12,.6,.3,1) forwards}
 @keyframes hcb-spin{to{transform:rotate(1080deg)}}
 .hcb-drip{animation:hcb-drip 1.6s ease-in infinite}
 .hcb-drip2{animation-delay:.8s}
@@ -35,3 +35,17 @@
 @keyframes hcb-bob{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 .hcb-bag{transform-box:fill-box;transform-origin:50% 0;animation:hcb-sway 0.9s ease-in-out 4.2s infinite alternate}
 @keyframes hcb-sway{from{transform:rotate(-2deg)}to{transform:rotate(2.5deg)}}
+
+/* cab door hinge for the open/close swing */
+.hcb-door{transform-box:view-box;transform-origin:248px 306px}
+
+/* Technician story: hidden in the van, appears in the doorway, steps down,
+   pauses, walks to the house and stands still in front of it. */
+.hcb-tech{opacity:1;transform:translate(74px,0);animation:hcb-tech 6.2s ease-in-out forwards}
+@keyframes hcb-tech{
+  0%,38%{opacity:0;transform:translate(-88px,-22px)}
+  44%{opacity:1;transform:translate(-88px,-22px)}
+  56%,62%{opacity:1;transform:translate(-54px,0)}
+  100%{opacity:1;transform:translate(74px,0)}
+}
+@media (prefers-reduced-motion:reduce){.hcb-tech{animation:none}}

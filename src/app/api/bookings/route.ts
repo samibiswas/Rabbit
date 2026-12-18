@@ -131,7 +131,9 @@ export async function POST(req: NextRequest) {
       created_at: now,
       updated_at: now,
       status: "Pending",
-      property_type: data.property_type,
+      // Property type is no longer asked in the booking form; keep the
+      // legacy sheet column blank for new bookings.
+      property_type: "",
       service_category: category?.title.en || service.categoryId,
       service_slug: service.slug,
       service_name: service.title.en,

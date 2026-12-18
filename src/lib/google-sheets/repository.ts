@@ -86,7 +86,7 @@ function rowToBooking(row: string[]): BookingRecord {
     created_at: row[1] || "",
     updated_at: row[2] || "",
     status: (row[3] as BookingStatus) || "Pending",
-    property_type: (row[4] as BookingRecord["property_type"]) || "residential",
+    property_type: (row[4] as BookingRecord["property_type"]) || "",
     service_category: row[5] || "",
     service_slug: row[6] || "",
     service_name: row[7] || "",
