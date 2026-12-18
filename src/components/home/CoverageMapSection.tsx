@@ -6,10 +6,14 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Hand, MapPin } from "lucide-react";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
+import { useContentOverrides } from "@/lib/content-overrides";
 
 export function CoverageMapSection() {
   const { locale, t, pick } = useI18n();
-  const areas = SITE_CONFIG.contact.coverageAreas;
+  const overrides = useContentOverrides();
+  const areas = overrides.contact?.areasBn
+    ? overrides.contact.areasBn.split(",").map((s) => s.trim()).filter(Boolean).map((bn) => ({ bn, en: bn }))
+    : SITE_CONFIG.contact.coverageAreas;
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [mapActive, setMapActive] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);

@@ -12,10 +12,12 @@ function getAllowedEmails(): string[] {
 }
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
-  trustHost: process.env.AUTH_TRUST_HOST === "true",
+  trustHost: true,
+  secret: process.env.AUTH_SECRET,
   session: { strategy: "jwt", maxAge: 60 * 60 * 8 },
   pages: {
     signIn: "/admin/login",
+    error: "/admin/login",
   },
   providers: [
     Credentials({

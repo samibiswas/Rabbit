@@ -8,6 +8,8 @@ import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import type { ServiceItem } from "@/types/booking";
+import { useContentOverrides } from "@/lib/content-overrides";
+import { useEffect } from "react";
 
 function getServiceImageFallback(service: ServiceItem): string {
   if (service.categoryId === "property-maintenance-support") {
@@ -31,7 +33,12 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
   const { t, pick } = useI18n();
   const [copied, setCopied] = useState(false);
   const fallbackSrc = getServiceImageFallback(service);
+  const overrides = useContentOverrides();
+  const ov = overrides.services?.[service.slug];
+  const title = { bn: ov?.titleBn || service.title.bn, en: ov?.titleEn || service.title.en };
+  const desc = { bn: ov?.descBn || service.shortDescription.bn, en: ov?.descEn || service.shortDescription.en };
   const [imgSrc, setImgSrc] = useState(service.image || fallbackSrc);
+  useEffect(() => { if (ov?.image) setImgSrc(ov.image); }, [ov?.image]);
 
   const handleShare = async (e: React.MouseEvent) => {
     e.preventDefault();
@@ -60,7 +67,7 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
         <div className="relative h-52 w-full overflow-hidden bg-[var(--bg-subtle)] sm:h-56">
           <Image
             src={imgSrc}
-            alt={pick(service.title)}
+            alt={pick(title)}
             fill
             sizes="(max-width: 640px) 85vw, (max-width: 1024px) 50vw, 33vw"
             onError={() => {
@@ -108,11 +115,11 @@ export function ServiceCard({ service }: { service: ServiceItem }) {
               href={`/services/${service.slug}`}
               className="after:absolute after:inset-0 focus:outline-none"
             >
-              {pick(service.title)}
+              {pick(title)}
             </Link>
           </h3>
           <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)]">
-            {pick(service.shortDescription)}
+            {pick(desc)}
           </p>
           <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-xs font-medium text-[var(--text-muted)]">
             <a

@@ -9,10 +9,12 @@ import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import { PaymentMethods } from "@/components/ui/PaymentMethods";
+import { useContentOverrides } from "@/lib/content-overrides";
 
 export function Footer() {
   const pathname = usePathname();
   const { t, pick } = useI18n();
+  const overrides = useContentOverrides();
   const featuredServices = SERVICES.slice(0, 2);
   const hideMobileStickyBar = pathname === "/booking" || pathname === "/track-booking";
   const showMobileBar = !hideMobileStickyBar;
@@ -160,18 +162,18 @@ export function Footer() {
                 <li className="flex items-center gap-2.5">
                   <Phone className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
                   <a href={SITE_CONFIG.contact.phoneHref} className="hover:text-violet-300">
-                    {SITE_CONFIG.contact.phoneDisplay}
+                    {overrides.contact?.phoneDisplay || SITE_CONFIG.contact.phoneDisplay}
                   </a>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <a href={`mailto:${SITE_CONFIG.contact.email}`} className="hover:text-violet-300">
-                    {SITE_CONFIG.contact.email}
+                  <a href={`mailto:${overrides.contact?.email || SITE_CONFIG.contact.email}`} className="hover:text-violet-300">
+                    {overrides.contact?.email || SITE_CONFIG.contact.email}
                   </a>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />
-                  <span>{pick(SITE_CONFIG.contact.address)}</span>
+                  <span>{overrides.contact?.addressBn || pick(SITE_CONFIG.contact.address)}</span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Clock className="h-4 w-4 shrink-0 text-violet-400" aria-hidden="true" />

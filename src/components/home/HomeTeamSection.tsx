@@ -7,6 +7,7 @@ import { TEAM_MEMBERS } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import { toBnDigits } from "@/lib/numerals";
+import { useContentOverrides } from "@/lib/content-overrides";
 
 function getInitials(name: string): string {
   const words = name.replace(/^(Md\.|মো\.)\s*/i, "").trim().split(/\s+/);
@@ -20,6 +21,7 @@ function getInitials(name: string): string {
 export function HomeTeamSection() {
   const { locale, pick } = useI18n();
   const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
+  const overrides = useContentOverrides();
   const featured = TEAM_MEMBERS.slice(0, 4);
 
   const trackRef = useRef<HTMLDivElement>(null);
@@ -70,13 +72,13 @@ export function HomeTeamSection() {
               <div>
                 {/* Dark Navy Top Header */}
                 <div className="flex items-center gap-3 bg-[#232838] px-4 py-3.5 text-white sm:py-4">
-                  <img src={`/images/team/${member.id}.svg`} alt={pick(member.name)} className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/70 sm:h-12 sm:w-12" loading="lazy" />
+                  <img src={overrides.team?.[member.id]?.image || `/images/team/${member.id}.svg`} alt={overrides.team?.[member.id]?.nameBn || pick(member.name)} className="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/70 sm:h-12 sm:w-12" loading="lazy" />
                   <div className="min-w-0">
                     <span className="block font-mono text-xs font-semibold text-violet-300">
                       {member.id}
                     </span>
                     <h3 className="font-display truncate text-sm font-bold">
-                      {pick(member.name)}
+                      {overrides.team?.[member.id]?.nameBn || pick(member.name)}
                     </h3>
                   </div>
                 </div>

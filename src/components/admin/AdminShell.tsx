@@ -15,6 +15,7 @@ import {
   LogOut,
   Menu,
   Search,
+  PenSquare,
   UserRound,
   X,
 } from "lucide-react";
@@ -58,6 +59,12 @@ export function AdminShell({
       label: pick({ bn: "চলমান কাজ", en: "In Progress" }),
       icon: Loader2,
       exact: false,
+    },
+    {
+      href: "/admin/content",
+      label: pick({ bn: "ওয়েবসাইট কনটেন্ট", en: "Website Content" }),
+      icon: PenSquare,
+      exact: true,
     },
     {
       href: "/admin/bookings?status=Completed",

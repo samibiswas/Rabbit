@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Baloo_Da_2, Hind_Siliguri, Manrope } from "next/font/google";
+import { Anek_Bangla, Hind_Siliguri, Plus_Jakarta_Sans } from "next/font/google";
 import { I18nProvider } from "@/lib/i18n/context";
 import { ThemeProvider } from "@/lib/theme/context";
 import "./globals.css";
@@ -11,8 +11,8 @@ const hindSiliguri = Hind_Siliguri({
   display: "swap",
 });
 
-// Display: Baloo Da 2 — heavy rounded bold Bangla headlines (Sami's reference style, proper conjuncts)
-const balooDa = Baloo_Da_2({
+// Display: Anek Bangla — premium professional Bangla headlines, proper conjuncts
+const balooDa = Anek_Bangla({
   subsets: ["bengali", "latin"],
   weight: ["500", "600", "700", "800"],
   variable: "--font-anek-bangla",
@@ -20,7 +20,7 @@ const balooDa = Baloo_Da_2({
 });
 
 // Clean Latin companion for English words, prices and numbers
-const manrope = Manrope({
+const manrope = Plus_Jakarta_Sans({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
   variable: "--font-manrope",

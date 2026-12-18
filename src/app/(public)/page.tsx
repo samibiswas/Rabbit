@@ -29,10 +29,12 @@ import { SERVICE_CATEGORIES, SERVICES } from "@/config/services";
 import { SITE_CONFIG } from "@/config/site";
 import { useI18n } from "@/lib/i18n/context";
 import { toBnDigits } from "@/lib/numerals";
+import { useContentOverrides } from "@/lib/content-overrides";
 
 export default function HomePage() {
   const { locale, t, pick } = useI18n();
   const fmtNum = (val: string | number) => (locale === "bn" ? toBnDigits(val) : String(val));
+  const overrides = useContentOverrides();
   const popularServices = SERVICES.filter((s) => s.popular).slice(0, 6);
   const popularTrackRef = useRef<HTMLDivElement>(null);
   const scrollPopular = (dir: number) => popularTrackRef.current?.scrollBy({ left: dir * 320, behavior: "smooth" });
@@ -123,7 +125,7 @@ export default function HomePage() {
         <div className="hcb-content mx-auto mt-1 max-w-7xl px-4 sm:px-6 lg:mt-0 lg:px-8">
           <div className="max-w-2xl">
             <h1 className="font-display text-[1.85rem] leading-[1.22] font-extrabold text-[#15181e] sm:text-6xl sm:leading-[1.12]">
-              {t.home.heroTitle}
+              {overrides.hero?.headingBn && locale === "bn" ? overrides.hero.headingBn : overrides.hero?.headingEn && locale === "en" ? overrides.hero.headingEn : t.home.heroTitle}
             </h1>
 
             <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-[#5a6470] sm:mt-4 sm:line-clamp-none sm:text-lg">
@@ -243,7 +245,7 @@ export default function HomePage() {
               >
                 {cat.image && (
                   <div className="relative h-24 w-full overflow-hidden sm:h-52">
-                    <Image src={cat.image} alt={pick(cat.title)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center" />
+                    <Image src={overrides.categories?.[cat.id]?.image || cat.image} alt={overrides.categories?.[cat.id]?.titleBn || pick(cat.title)} fill sizes="(max-width:768px) 100vw, 33vw" className="object-cover object-center" />
                   </div>
                 )}
                 <div className="flex flex-1 flex-col p-3 pb-0 md:p-6 md:pb-0">
@@ -256,10 +258,10 @@ export default function HomePage() {
                     </span>
                   </div>
                   <h3 className="font-display mt-2 min-h-10 text-sm font-bold leading-snug md:mt-4 md:min-h-14 md:text-xl text-[var(--text-primary)]">
-                    {pick(cat.title)}
+                    {overrides.categories?.[cat.id]?.titleBn || pick(cat.title)}
                   </h3>
                   <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-[var(--text-muted)] md:mt-2 md:line-clamp-3 md:min-h-[4.5rem] md:text-sm">
-                    {pick(cat.description)}
+                    {overrides.categories?.[cat.id]?.descBn || pick(cat.description)}
                   </p>
                 </div>
 

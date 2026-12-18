@@ -5,7 +5,7 @@ import { RABBIT_LOGO_ICON } from "@/lib/brand-logo";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Lock, Mail, ShieldCheck } from "lucide-react";
 import { useI18n } from "@/lib/i18n/context";
 
@@ -16,6 +16,12 @@ export default function AdminLoginPage() {
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [setupDone, setSetupDone] = useState<boolean | null>(null);
+  useEffect(() => {
+    fetch("/api/admin/setup-status").then((r) => r.json()).then((d) => setSetupDone(Boolean(d.configured))).catch(() => setSetupDone(null));
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("error")) setError("Admin setup এখনো সম্পূর্ণ হয়নি। নিচের নির্দেশনা দেখুন।");
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -80,6 +86,11 @@ export default function AdminLoginPage() {
           <p className="mt-1.5 text-xs text-[var(--text-muted)]">{t.admin.loginSubtitle}</p>
         </div>
 
+        {setupDone === false && (
+          <div role="alert" className="mt-5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-200">
+            <strong>Admin setup এখনো সম্পূর্ণ হয়নি।</strong> Vercel-এ AUTH_SECRET, ADMIN_ALLOWED_EMAILS আর ADMIN_PASSWORD_HASH বসানো হয়নি, তাই এখন login করা যাবে না। Admin email আর password ঠিক করে দিলে setup করে দেওয়া হবে।
+          </div>
+        )}
         {error && (
           <div
             role="alert"
