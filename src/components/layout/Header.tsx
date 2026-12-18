@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { RABBIT_LOGO_FULL, RABBIT_LOGO_FULL_WHITE, RABBIT_LOGO_ICON, RABBIT_LOGO_ICON_WHITE } from "@/lib/brand-logo";
+import { RABBIT_LOGO_FULL, RABBIT_LOGO_FULL_WHITE } from "@/lib/brand-logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -72,17 +72,17 @@ export function Header() {
               <Image
                 src={RABBIT_LOGO_FULL}
                 alt="Rabbit Service"
-                width={720}
-                height={218}
-                className="h-8 object-contain dark:hidden sm:h-9" style={{ width: 132, height: "auto" }}
+                width={1065}
+                height={311}
+                className="h-auto w-[138px] object-contain dark:hidden sm:w-[152px]"
                 priority
               />
               <Image
                 src={RABBIT_LOGO_FULL_WHITE}
                 alt="Rabbit Service"
                 width={720}
-                height={218}
-                className="hidden h-8 object-contain dark:block sm:h-9" style={{ width: 132, height: "auto" }}
+                height={213}
+                className="hidden h-auto w-[138px] object-contain dark:block sm:w-[152px]"
                 priority
               />
             </span>
@@ -181,24 +181,21 @@ export function Header() {
           }`}
         >
           <div className="flex items-center justify-between border-b border-[var(--border-color)] pb-4">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center">
               <Image
-                src={RABBIT_LOGO_ICON}
+                src={RABBIT_LOGO_FULL}
                 alt="Rabbit Service"
-                width={32}
-                height={32}
-                className="h-8 w-8 object-contain dark:hidden"
+                width={1065}
+                height={311}
+                className="h-auto w-[152px] object-contain dark:hidden"
               />
               <Image
-                src={RABBIT_LOGO_ICON_WHITE}
+                src={RABBIT_LOGO_FULL_WHITE}
                 alt="Rabbit Service"
-                width={32}
-                height={32}
-                className="hidden h-8 w-8 object-contain dark:block"
+                width={720}
+                height={213}
+                className="hidden h-auto w-[152px] object-contain dark:block"
               />
-              <span className="font-display text-base font-bold text-[var(--text-primary)]">
-                Rabbit Service
-              </span>
             </div>
             <button
               type="button"
