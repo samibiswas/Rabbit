@@ -56,8 +56,8 @@ export const SITE_CONFIG = {
   },
   guarantee: {
     title: {
-      bn: "৫ দিনের সার্ভিস গ্যারান্টি",
-      en: "5-Day Service Guarantee",
+      bn: "৫ দিনের ফ্রি সার্ভিস গ্যারান্টি",
+      en: "5-Day Free Service Guarantee",
     } satisfies LocalizedText,
     summary: {
       bn: "Rabbit Service প্রতিটি কাজের মান নিশ্চিত করতে প্রতিশ্রুতিবদ্ধ। সার্ভিস সম্পন্ন হওয়ার পর ৫ দিনের মধ্যে একই সমস্যা পুনরায় দেখা দিলে এবং তা দুর্ঘটনাজনিত না হলে, Rabbit Service কোনো অতিরিক্ত লেবার চার্জ ছাড়াই ফলো-আপ টেকনিশিয়ান সার্ভিস প্রদান করবে।",

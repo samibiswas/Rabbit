@@ -146,6 +146,26 @@ export default function HomePage() {
               </RabbitButtonLink>
             </div>
 
+            <Link
+              href="/about#guarantee"
+              className="mt-5 flex max-w-lg items-center gap-3 rounded-2xl border border-[#7a5ae0]/25 bg-white/80 p-3.5 shadow-sm backdrop-blur-xs transition hover:border-[#7a5ae0]/50 hover:shadow-md sm:mt-6 sm:p-4"
+            >
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#7a5ae0] text-white">
+                <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+              </span>
+              <span>
+                <span className="font-display block text-base font-extrabold text-[#232838] sm:text-lg">
+                  {pick({ bn: "৫ দিনের ফ্রি সার্ভিস গ্যারান্টি", en: "5-Day Free Service Guarantee" })}
+                </span>
+                <span className="mt-0.5 block text-xs leading-relaxed text-[#5a6470] sm:text-sm">
+                  {pick({
+                    bn: "৫ দিনের মধ্যে একই সমস্যা ফিরলে টেকনিশিয়ানের লেবার চার্জ সম্পূর্ণ ফ্রি (শর্ত প্রযোজ্য)।",
+                    en: "If the same problem returns within 5 days, technician labour is completely free (terms apply).",
+                  })}
+                </span>
+              </span>
+            </Link>
+
             <div className="mt-10 hidden max-w-lg grid-cols-3 gap-6 border-t border-[#e3ddd2] pt-6 sm:grid">
               <div>
                 <p className="font-display text-2xl font-bold text-[#7a5ae0]">
@@ -331,8 +351,11 @@ export default function HomePage() {
       <section className="mx-auto max-w-7xl px-4 pt-14 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 items-center gap-8 overflow-hidden rounded-3xl border border-[var(--border-color)] bg-[#232838] text-white lg:grid-cols-12">
           <div className="p-7 sm:p-10 lg:col-span-7">
-            <h2 className="font-display text-2xl font-bold sm:text-3xl">
+            <p className="text-xs font-bold tracking-wider text-violet-300 uppercase">
               {t.home.guaranteeHeading}
+            </p>
+            <h2 className="font-display mt-2 text-2xl font-extrabold sm:text-3xl">
+              {pick(SITE_CONFIG.guarantee.title)}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
               {pick({
@@ -343,6 +366,14 @@ export default function HomePage() {
             <p className="mt-2 text-sm leading-relaxed text-slate-300">
               {pick(SITE_CONFIG.guarantee.summary)}
             </p>
+            <ul className="mt-4 space-y-2 text-sm text-slate-200">
+              {SITE_CONFIG.guarantee.terms.map((term, i) => (
+                <li key={i} className="flex gap-2">
+                  <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-violet-300" aria-hidden="true" />
+                  <span>{pick(term)}</span>
+                </li>
+              ))}
+            </ul>
             <div className="mt-6 flex flex-wrap gap-3">
               <RabbitButtonLink href="/about#guarantee" icon={ShieldCheck}>
                 {t.common.learnMore}
